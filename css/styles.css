@@ -687,3 +687,160 @@ body {
     .hero-subtitle { font-size: 1.3rem; }
     .kanji-seal { display: none; }
 }
+/* --- PANTEÓN DE 4 SILUETAS FLOTANTES --- */
+.pantheon-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    align-items: end;
+    margin-top: 2rem;
+}
+
+.deity-silhouette {
+    text-decoration: none;
+    color: var(--ivory);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    cursor: pointer;
+    animation: deityFloat 5.5s ease-in-out infinite;
+}
+
+/* Desfase sutil en la flotación para que parezcan flotar orgánicamente */
+.deity-silhouette:nth-child(2) { animation-delay: 1.2s; }
+.deity-silhouette:nth-child(3) { animation-delay: 2.4s; }
+.deity-silhouette:nth-child(4) { animation-delay: 3.6s; }
+
+.silhouette-stage {
+    position: relative;
+    width: 100%;
+    height: 410px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 0.5rem;
+}
+
+/* Silueta en reposo: penumbra espectral con contorno rojo Torii */
+.silhouette-stage img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: 
+        brightness(0.28) 
+        contrast(1.35) 
+        drop-shadow(0 0 12px rgba(224, 25, 51, 0.55));
+    transition: transform 0.55s ease, filter 0.55s ease;
+}
+
+/* Al pasar el cursor: se ilumina como con la linterna + aura dorada/bermellón */
+.deity-silhouette:hover .silhouette-stage img {
+    transform: translateY(-10px) scale(1.04);
+    filter: 
+        brightness(1.05) 
+        contrast(1.1) 
+        drop-shadow(0 0 18px var(--gold-bright)) 
+        drop-shadow(0 0 32px rgba(255, 36, 66, 0.75));
+}
+
+/* Manifiesto flotante que emerge al pasar el cursor */
+.deity-manifesto {
+    position: absolute;
+    inset: auto 0 12px 0;
+    background: linear-gradient(180deg, rgba(7, 0, 1, 0.88) 0%, rgba(38, 3, 7, 0.96) 100%);
+    border: 1px solid var(--gold-bright);
+    padding: 1rem 0.9rem;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.9), 0 0 20px var(--gold-glow);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    z-index: 4;
+}
+
+.deity-silhouette:hover .deity-manifesto {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.deity-manifesto p {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--ivory);
+    margin-bottom: 0.6rem;
+}
+
+.invoke-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold-bright);
+    text-shadow: 0 0 8px var(--gold-glow);
+}
+
+/* Título y eje curatorial debajo de cada silueta */
+.deity-label {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    width: 100%;
+    border-top: 1px solid rgba(216, 180, 103, 0.35);
+    transition: border-color 0.4s ease;
+}
+
+.deity-silhouette:hover .deity-label {
+    border-color: var(--gold-bright);
+}
+
+.deity-num {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 2.2px;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+}
+
+.deity-label h3 {
+    font-family: var(--font-title);
+    font-size: 1.65rem;
+    font-weight: 400;
+    color: var(--ivory);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    transition: color 0.35s ease, text-shadow 0.35s ease;
+}
+
+.deity-silhouette:hover .deity-label h3 {
+    color: var(--gold-bright);
+    text-shadow: 0 0 16px var(--gold-glow);
+}
+
+@keyframes deityFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+/* Responsivo para tablet y celular */
+@media (max-width: 1024px) {
+    .pantheon-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3rem 1.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .pantheon-grid {
+        grid-template-columns: 1fr;
+    }
+    .silhouette-stage {
+        height: 360px;
+    }
+    /* En celular (sin hover), dejamos el manifiesto visible debajo o semitransparente */
+    .deity-manifesto {
+        position: relative;
+        opacity: 1;
+        transform: none;
+        margin-top: 0.8rem;
+    }
+}
