@@ -687,79 +687,44 @@ body {
     .hero-subtitle { font-size: 1.3rem; }
     .kanji-seal { display: none; }
 }
-/* --- PANTEÓN MONUMENTAL CON RECORRIDO HORIZONTAL OCULTO --- */
+/* --- PANTEÓN MONUMENTAL CON TRÍADA CENTRADA Y SCROLL MINIMALISTA --- */
 .pantheon-section {
-    max-width: 100%;
-    padding-left: 0;
-    padding-right: 0;
-    overflow: hidden;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-left: 2rem;
+    padding-right: 2rem;
 }
 
 .pantheon-section .section-header {
-    max-width: 900px;
+    max-width: 850px;
     margin: 0 auto 2.5rem;
-    padding: 0 2rem;
 }
 
-.pantheon-controls {
-    max-width: 1200px;
-    margin: 0 auto 1.5rem;
-    padding: 0 2rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 1.5rem;
+.pantheon-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
 }
 
-.scroll-hint {
-    font-size: 0.78rem;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    color: var(--gold);
-    opacity: 0.85;
-}
-
-.scroll-sigil {
-    background: linear-gradient(135deg, #e01933 0%, #9e0b1f 100%);
-    border: 1px solid var(--gold-bright);
-    color: var(--gold-bright);
-    width: 38px;
-    height: 38px;
-    font-size: 1rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 0 14px var(--gold-glow);
-    transition: all 0.3s ease;
-}
-
-.scroll-sigil:hover {
-    background: linear-gradient(135deg, #ff2442 0%, #bd0e26 100%);
-    color: #fff;
-    box-shadow: 0 0 22px rgba(255, 230, 163, 0.8);
-    transform: scale(1.08);
-}
-
-/* Carril horizontal con barra de scroll invisible */
+/* Carril donde caben exactamente 3 esculturas centradas al iniciar */
 .pantheon-track {
     display: flex;
-    gap: 3.5rem;
+    gap: 3rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
-    padding: 2rem 8vw 3rem;
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE/Edge */
+    padding: 2rem 0 2.5rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
 .pantheon-track::-webkit-scrollbar {
-    display: none; /* Chrome, Safari, Opera */
+    display: none;
 }
 
 .deity-silhouette {
-    flex: 0 0 360px;
-    scroll-snap-align: center;
+    flex: 0 0 calc((100% - 6rem) / 3);
+    scroll-snap-align: start;
     text-decoration: none;
     color: var(--ivory);
     display: flex;
@@ -775,36 +740,32 @@ body {
 .deity-silhouette:nth-child(3) { animation-delay: 2.6s; }
 .deity-silhouette:nth-child(4) { animation-delay: 3.9s; }
 
-/* Altura monumental unificada para que todas impongan como Dionisio */
 .silhouette-stage {
     position: relative;
     width: 100%;
-    height: 520px;
+    height: 490px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
 }
 
-/* Tono equilibrado: se distinguen los relieves y texturas desde el inicio */
 .silhouette-stage img {
     height: 100%;
     width: auto;
     max-width: 100%;
     object-fit: contain;
     filter: 
-        brightness(0.76) 
+        brightness(0.78) 
         contrast(1.16) 
         drop-shadow(0 0 16px rgba(224, 25, 51, 0.55));
     transition: transform 0.55s ease, filter 0.55s ease;
 }
 
-/* Tratamiento especial para Ishtar para suavizar los bordes de su estela de piedra */
 .deity-stele .silhouette-stage img {
     -webkit-mask-image: radial-gradient(ellipse 88% 92% at 50% 50%, black 76%, transparent 100%);
     mask-image: radial-gradient(ellipse 88% 92% at 50% 50%, black 76%, transparent 100%);
 }
 
-/* Al pasar el cursor: iluminación total y aura dorada/bermellón */
 .deity-silhouette:not(.deity-sealed):hover .silhouette-stage img {
     transform: translateY(-10px) scale(1.03);
     filter: 
@@ -814,21 +775,24 @@ body {
         drop-shadow(0 0 36px rgba(255, 36, 66, 0.78));
 }
 
-/* --- CUARTA SILUETA (LILITH): COMPLETAMENTE OSCURA / MISTERIO --- */
+/* --- CUARTA SILUETA (LILITH): ESCALA COMPENSADA + SOMBRA SELLADA --- */
 .deity-sealed {
     cursor: not-allowed;
 }
 
 .deity-sealed .silhouette-stage img {
+    transform: scale(1.24);
+    transform-origin: bottom center;
     filter: 
         brightness(0) 
-        drop-shadow(0 0 18px rgba(224, 25, 51, 0.5));
+        drop-shadow(0 0 18px rgba(224, 25, 51, 0.55));
 }
 
 .deity-sealed:hover .silhouette-stage img {
+    transform: translateY(-8px) scale(1.27);
     filter: 
         brightness(0) 
-        drop-shadow(0 0 26px rgba(255, 36, 66, 0.85));
+        drop-shadow(0 0 28px rgba(255, 36, 66, 0.85));
 }
 
 .deity-sealed .deity-label h3 {
@@ -858,7 +822,7 @@ body {
 }
 
 .deity-manifesto p {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     line-height: 1.55;
     color: var(--ivory);
     margin-bottom: 0.65rem;
@@ -866,14 +830,13 @@ body {
 
 .invoke-tag {
     display: inline-block;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 2.2px;
     color: var(--gold-bright);
     text-shadow: 0 0 8px var(--gold-glow);
 }
 
-/* Título y eje curatorial debajo */
 .deity-label {
     margin-top: 1.4rem;
     padding-top: 1rem;
@@ -888,7 +851,7 @@ body {
 
 .deity-num {
     display: block;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     letter-spacing: 2.4px;
     color: var(--gold);
     margin-bottom: 0.35rem;
@@ -896,7 +859,7 @@ body {
 
 .deity-label h3 {
     font-family: var(--font-title);
-    font-size: 1.85rem;
+    font-size: 1.8rem;
     font-weight: 400;
     color: var(--ivory);
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
@@ -908,17 +871,88 @@ body {
     text-shadow: 0 0 16px var(--gold-glow);
 }
 
+/* --- NAVEGACIÓN MINIMALISTA DEL ALTAR --- */
+.pantheon-nav-minimal {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.8rem;
+}
+
+.minimal-arrow {
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-size: 1.8rem;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.2rem 0.6rem;
+    opacity: 0.75;
+    transition: opacity 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.minimal-arrow:hover {
+    opacity: 1;
+    color: var(--gold-bright);
+    text-shadow: 0 0 12px var(--gold-glow);
+    transform: scale(1.15);
+}
+
+.minimal-track-line {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    position: relative;
+}
+
+.minimal-track-line::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(216, 180, 103, 0.35);
+    z-index: 0;
+}
+
+.minimal-dot {
+    position: relative;
+    z-index: 1;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--bg-darker);
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    transition: all 0.35s ease;
+}
+
+.minimal-dot.active {
+    background: var(--gold-bright);
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 12px var(--gold-bright);
+    transform: scale(1.25);
+}
+
 @keyframes deityFloat {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-10px); }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 950px) {
     .deity-silhouette {
-        flex: 0 0 290px;
+        flex: 0 0 calc((100% - 2rem) / 2);
     }
     .silhouette-stage {
         height: 420px;
+    }
+}
+
+@media (max-width: 650px) {
+    .deity-silhouette {
+        flex: 0 0 85%;
     }
     .deity-manifesto {
         position: relative;
