@@ -816,11 +816,11 @@ body {
 
 .deity-sealed .silhouette-stage img {
     position: absolute;
-    bottom: -18px;
+    bottom: -22px;
     left: 50%;
     transform: translateX(-50%);
     max-width: none;
-    height: 435px;
+    height: 495px;
     width: auto;
     margin-bottom: 0;
     filter: 
