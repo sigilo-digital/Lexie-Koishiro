@@ -449,33 +449,60 @@
 
     <!-- SCRIPT PARA DESPLAZAMIENTO MINIMALISTA DEL PANTEÓN -->
     <script>
-        const track = document.getElementById('pantheon-track');
-        const prevBtn = document.getElementById('pantheon-prev');
-        const nextBtn = document.getElementById('pantheon-next');
-        const dots = document.querySelectorAll('.minimal-dot');
+        (function() {
+            const track = document.getElementById('pantheon-track');
+            const prevBtn = document.getElementById('pantheon-prev');
+            const nextBtn = document.getElementById('pantheon-next');
+            const lineContainer = document.querySelector('.minimal-track-line');
+            const cards = track ? track.querySelectorAll('.deity-silhouette') : [];
 
-        if (track && prevBtn && nextBtn) {
+            if (!track || !prevBtn || !nextBtn || !lineContainer || !cards.length) return;
+
+            function buildDots() {
+                const isMobile = window.innerWidth <= 850;
+                const count = isMobile ? cards.length : 2;
+                lineContainer.innerHTML = '';
+
+                for (let i = 0; i < count; i++) {
+                    const dot = document.createElement('span');
+                    dot.className = 'minimal-dot' + (i === 0 ? ' active' : '');
+                    dot.addEventListener('click', () => {
+                        if (isMobile) {
+                            cards[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                        } else {
+                            track.scrollTo({ left: i === 0 ? 0 : track.scrollWidth, behavior: 'smooth' });
+                        }
+                    });
+                    lineContainer.appendChild(dot);
+                }
+            }
+
+            buildDots();
+            window.addEventListener('resize', buildDots);
+
             prevBtn.addEventListener('click', () => {
-                track.scrollTo({ left: 0, behavior: 'smooth' });
+                const step = window.innerWidth <= 850 ? cards[0].offsetWidth + 20 : track.scrollWidth;
+                track.scrollBy({ left: -step, behavior: 'smooth' });
             });
 
             nextBtn.addEventListener('click', () => {
-                track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
-            });
-
-            dots.forEach(dot => {
-                dot.addEventListener('click', () => {
-                    const target = dot.dataset.index === '0' ? 0 : track.scrollWidth;
-                    track.scrollTo({ left: target, behavior: 'smooth' });
-                });
+                const step = window.innerWidth <= 850 ? cards[0].offsetWidth + 20 : track.scrollWidth;
+                track.scrollBy({ left: step, behavior: 'smooth' });
             });
 
             track.addEventListener('scroll', () => {
-                const isAtEnd = track.scrollLeft > 80;
-                dots[0].classList.toggle('active', !isAtEnd);
-                dots[1].classList.toggle('active', isAtEnd);
-            });
-        }
+                const dots = lineContainer.querySelectorAll('.minimal-dot');
+                if (window.innerWidth <= 850) {
+                    const cardWidth = cards[0].offsetWidth + 20;
+                    const activeIdx = Math.min(dots.length - 1, Math.round(track.scrollLeft / cardWidth));
+                    dots.forEach((d, idx) => d.classList.toggle('active', idx === activeIdx));
+                } else {
+                    const isAtEnd = track.scrollLeft > 80;
+                    if (dots[0]) dots[0].classList.toggle('active', !isAtEnd);
+                    if (dots[1]) dots[1].classList.toggle('active', isAtEnd);
+                }
+            }, { passive: true });
+        })();
     </script>
 
     <!-- SCRIPT DEL SANTUARIO CIFRADO -->
