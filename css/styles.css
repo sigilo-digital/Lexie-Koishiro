@@ -138,6 +138,7 @@ body {
 .hero {
     position: relative;
     width: 100%;
+    max-height: 840px;
     background-color: var(--bg-darker);
     overflow: hidden;
     cursor: crosshair;
@@ -206,9 +207,9 @@ body {
 .hero-content {
     position: absolute;
     left: 7%;
-    top: 15%;
+    top: 10%;
     z-index: 3;
-    max-width: 480px;
+    max-width: 470px;
     pointer-events: auto;
 }
 
@@ -291,8 +292,18 @@ body {
     text-shadow: 0 0 12px var(--gold-glow);
 }
 
+.hero-manifesto-line {
+    margin-top: 1rem;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    max-width: 410px;
+    border-left: 1px solid rgba(216, 180, 103, 0.45);
+    padding-left: 0.95rem;
+}
+
 .hero-actions {
-    margin-top: 2.1rem;
+    margin-top: 1.9rem;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -312,7 +323,7 @@ body {
 .kanji-seal {
     position: absolute;
     right: 2.5rem;
-    top: 16%;
+    top: 14%;
     z-index: 3;
     display: flex;
     flex-direction: column;
@@ -923,6 +934,7 @@ body {
     /* 2. HERO INMERSIVO (MANTIENE LA ATMÓSFERA DE CUEVA DE ESCRITORIO) */
     .hero {
         position: relative;
+        max-height: none;
         min-height: 92svh;
         display: flex;
         flex-direction: column;
@@ -1012,6 +1024,10 @@ body {
     .hero-subtitle {
         font-size: 1.05rem;
         letter-spacing: 1.5px;
+    }
+
+    .hero-manifesto-line {
+        display: none;
     }
 
     .hero-actions {
