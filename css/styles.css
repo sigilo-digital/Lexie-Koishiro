@@ -931,7 +931,7 @@ body {
         background-color: var(--bg-darker);
     }
 
-    ..hero-media::after {
+    .hero-media::after {
         content: "";
         position: absolute;
         inset: 0;
