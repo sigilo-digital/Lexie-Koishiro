@@ -24,7 +24,6 @@ html {
 }
 
 body {
-    /* Fusión suave desde el negro de la portada hacia el rojo oscuro atmosférico */
     background-color: var(--bg-crimson);
     background-image: 
         radial-gradient(ellipse 80% 45% at 50% 45%, rgba(110, 8, 22, 0.38) 0%, transparent 75%),
@@ -34,7 +33,7 @@ body {
     line-height: 1.6;
 }
 
-/* --- ENCABEZADO EN NEGRO OBSIDIANA SIN LÍNEA DIVISORIA --- */
+/* --- ENCABEZADO EN NEGRO OBSIDIANA CON AUTO-HIDE --- */
 .navbar {
     background-color: rgba(7, 0, 1, 0.94);
     backdrop-filter: blur(10px);
@@ -43,6 +42,11 @@ body {
     position: sticky;
     top: 0;
     z-index: 100;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
+}
+
+.navbar.nav-hidden {
+    transform: translateY(-100%);
 }
 
 .nav-container {
@@ -88,75 +92,41 @@ body {
     text-shadow: 0 0 8px var(--cyber-red);
 }
 
-/* Todos los botones de trayectoria rellenos en rojo Torii con halo dorado */
+.mobile-menu-btn {
+    display: none;
+}
+
+.nav-drawer {
+    display: contents;
+}
+
+/* Enlaces de navegación minimalistas sin caja roja para jerarquizar el botón del Altar */
 .nav-links {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.85rem;
+    gap: 1.4rem;
 }
 
 .nav-links a {
     position: relative;
-    color: #fffaf2;
-    font-weight: 500;
+    color: var(--ivory);
+    font-weight: 400;
     text-decoration: none;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     text-transform: uppercase;
-    letter-spacing: 1.8px;
-    padding: 0.52rem 1rem;
-    border: 1px solid var(--gold-bright);
-    background: linear-gradient(135deg, #e01933 0%, #9e0b1f 100%);
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
-    box-shadow: 
-        0 4px 14px rgba(0, 0, 0, 0.75),
-        0 0 16px var(--gold-glow),
-        inset 0 1px 0 rgba(255, 230, 163, 0.45);
-    transition: all 0.35s ease;
+    letter-spacing: 3px;
+    padding: 0.5rem 0.9rem;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: #ffffff;
-    border-color: #ffffff;
-    background: linear-gradient(135deg, #ff2442 0%, #bd0e26 100%);
-    box-shadow: 
-        0 0 22px rgba(255, 230, 163, 0.75),
-        0 0 30px rgba(255, 36, 66, 0.65);
-    transform: translateY(-1px);
-}
-
-.nav-socials {
-    display: flex;
-    gap: 0.75rem;
-}
-
-.nav-socials a {
-    color: #fffaf2;
-    text-decoration: none;
-    font-size: 0.82rem;
-    padding: 0.48rem 0.72rem;
-    border: 1px solid var(--gold-bright);
-    background: linear-gradient(135deg, #e01933 0%, #9e0b1f 100%);
-    box-shadow: 0 0 14px var(--gold-glow);
-    transition: all 0.35s ease;
-}
-
-.nav-socials a:hover {
-    color: #ffffff;
-    border-color: #ffffff;
-    background: linear-gradient(135deg, #ff2442 0%, #bd0e26 100%);
-    box-shadow: 0 0 20px rgba(255, 230, 163, 0.75);
-    transform: translateY(-1px);
-} 
-
-/* Transición suave para ocultar/mostrar la barra */
-.navbar {
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
-}
-
-.navbar.nav-hidden {
-    transform: translateY(-100%);
+    color: var(--gold-bright);
+    text-shadow: 0 0 12px var(--gold-glow);
 }
 
 /* Evita que los títulos queden debajo de la barra al navegar por anclas */
@@ -176,7 +146,6 @@ body {
     align-items: center;
 }
 
-/* Filete dorado degradado en la base del Hero */
 .hero::after {
     content: "";
     position: absolute;
@@ -214,7 +183,6 @@ body {
     mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 86%, transparent 100%);
 }
 
-/* Linterna calibrada sobre tu rostro y haz interactivo */
 .cave-flashlight {
     display: block;
     position: absolute;
@@ -238,22 +206,10 @@ body {
 .hero-content {
     position: absolute;
     left: 7%;
-    top: 12%;
+    top: 15%;
     z-index: 3;
     max-width: 480px;
     pointer-events: auto;
-}
-
-.cyber-tag {
-    display: inline-block;
-    font-size: 0.78rem;
-    letter-spacing: 3.5px;
-    color: var(--cyber-red);
-    background: rgba(7, 0, 1, 0.88);
-    border: 1px solid rgba(255, 36, 66, 0.45);
-    padding: 0.35rem 0.9rem;
-    margin-bottom: 1.1rem;
-    text-shadow: 0 0 10px rgba(255, 36, 66, 0.75);
 }
 
 /* --- TÍTULO CON EFECTO GLITCH ESPECTRAL --- */
@@ -335,16 +291,6 @@ body {
     text-shadow: 0 0 12px var(--gold-glow);
 }
 
-.hero-manifesto {
-    margin-top: 1.4rem;
-    font-size: 1rem;
-    color: var(--text-muted);
-    line-height: 1.7;
-    border-left: 2px solid var(--gold);
-    background: linear-gradient(90deg, rgba(130, 10, 24, 0.22) 0%, transparent 100%);
-    padding: 0.65rem 1.1rem;
-}
-
 .hero-actions {
     margin-top: 2.1rem;
     display: flex;
@@ -383,7 +329,6 @@ body {
         0 0 0 4px rgba(216, 180, 103, 0.45),
         0 0 25px rgba(185, 15, 35, 0.4),
         inset 0 0 14px rgba(216, 180, 103, 0.2);
-    pointer-events: none;
     animation: sealAura 4.5s infinite ease-in-out;
 }
 
@@ -423,11 +368,12 @@ body {
     }
 }
 
-/* --- TODOS LOS BOTONES DE ACCIÓN RELLENOS EN ROJO TORII + HALO DORADO --- */
+/* --- BOTÓN DE ACCIÓN PRINCIPAL EN ROJO TORII + HALO DORADO --- */
 .btn-gold {
     position: relative;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.9rem;
     padding: 0.95rem 2.4rem;
     border: 1px solid var(--gold-bright);
@@ -475,7 +421,7 @@ body {
     transform: rotate(-90deg);
 }
 
-/* --- SECCIONES Y FICHAS TÉCNICAS EN ROJO TORII --- */
+/* --- SECCIONES GENERALES --- */
 .main-content {
     max-width: 1200px;
     margin: 0 auto;
@@ -514,194 +460,6 @@ body {
     margin-top: 0.5rem;
 }
 
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 2.5rem;
-}
-
-/* Fichas técnicas en rojo Torii lacado con borde y halo dorado */
-.work-item {
-    border: 1px solid rgba(216, 180, 103, 0.65);
-    background: linear-gradient(180deg, #960a1d 0%, #57040f 100%);
-    position: relative;
-    box-shadow: 
-        0 14px 35px rgba(0, 0, 0, 0.8),
-        0 0 20px rgba(216, 180, 103, 0.18);
-    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
-}
-
-.work-item:hover {
-    border-color: var(--gold-bright);
-    transform: translateY(-5px);
-    box-shadow: 
-        0 18px 42px rgba(0, 0, 0, 0.88), 
-        0 0 28px var(--gold-glow),
-        0 0 35px rgba(255, 36, 66, 0.35);
-}
-
-.work-image {
-    width: 100%;
-    height: 360px;
-    overflow: hidden;
-    background-color: #070001;
-    border-bottom: 1px solid rgba(216, 180, 103, 0.5);
-}
-
-.work-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: contrast(1.08) saturate(0.95);
-    transition: transform 0.6s ease, filter 0.6s ease;
-}
-
-.work-item:hover .work-image img {
-    transform: scale(1.05);
-    filter: contrast(1.14) saturate(1.08);
-}
-
-.work-info {
-    padding: 1.8rem;
-}
-
-.work-year {
-    display: block;
-    font-size: 0.82rem;
-    letter-spacing: 2.2px;
-    text-transform: uppercase;
-    color: var(--gold-bright);
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
-    margin-bottom: 0.45rem;
-}
-
-.work-info h3 {
-    font-family: var(--font-title);
-    font-size: 1.55rem;
-    font-weight: 400;
-    margin-bottom: 0.75rem;
-    color: #ffffff;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-}
-
-.work-info p {
-    color: var(--ivory);
-    font-size: 1rem;
-    opacity: 0.92;
-}
-
-/* --- SEMBLANZA (CON FILETE DORADO DE LUJO) --- */
-.bio-section {
-    position: relative;
-    margin-top: 6rem;
-    padding: 5rem 2rem;
-    text-align: center;
-    background: radial-gradient(circle at center, rgba(133, 9, 25, 0.32) 0%, transparent 75%);
-}
-
-.bio-section::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 10%;
-    right: 10%;
-    height: 2px;
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(216, 180, 103, 0.45) 22%,
-        var(--gold-bright) 50%,
-        rgba(216, 180, 103, 0.45) 78%,
-        transparent 100%
-    );
-    box-shadow: 0 0 14px var(--gold-glow);
-}
-
-.bio-section::after {
-    content: "✦";
-    position: absolute;
-    top: -13px;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: #240207;
-    padding: 0 0.8rem;
-    color: var(--gold-bright);
-    font-size: 1.1rem;
-    text-shadow: 0 0 12px var(--gold-bright);
-}
-
-.bio-container {
-    max-width: 750px;
-    margin: 0 auto;
-}
-
-.bio-container h2 {
-    font-family: var(--font-title);
-    font-size: 2.7rem;
-    font-weight: 400;
-    margin-bottom: 1.5rem;
-    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
-}
-
-.bio-container h2 em {
-    color: var(--gold-bright);
-    font-style: normal;
-}
-
-.bio-container p {
-    font-size: 1.15rem;
-    color: var(--ivory);
-    margin-bottom: 2.2rem;
-}
-
-/* --- PIE DE PÁGINA --- */
-.footer {
-    padding: 3rem 2rem;
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    background-color: var(--bg-darker);
-    border-top: 1px solid rgba(216, 180, 103, 0.35);
-}
-
-.footer-links {
-    margin-top: 0.8rem;
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-}
-
-.footer-links a {
-    color: var(--gold);
-    text-decoration: none;
-    transition: color 0.3s, text-shadow 0.3s;
-}
-
-.footer-links a:hover {
-    color: var(--gold-bright);
-    text-shadow: 0 0 8px var(--gold-glow);
-}
-
-/* --- RESPONSIVO PARA CELULARES --- */
-@media (max-width: 850px) {
-    .navbar { padding: 1rem; }
-    .nav-container { flex-direction: column; gap: 1rem; }
-    .nav-links { flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
-    .hero { flex-direction: column; }
-    .hero-media { width: 100%; -webkit-mask-image: none; mask-image: none; }
-    .cave-flashlight { display: none; }
-    .hero-content { 
-        position: relative; 
-        left: auto; 
-        top: auto; 
-        padding: 2.5rem 1.5rem; 
-        max-width: 100%;
-    }
-    .hero h1 { font-size: 3.4rem; }
-    .hero-subtitle { font-size: 1.3rem; }
-    .kanji-seal { display: none; }
-}
-
 /* --- PANTEÓN MONUMENTAL CON TRÍADA CENTRADA Y SCROLL MINIMALISTA --- */
 .pantheon-section {
     max-width: 1360px;
@@ -715,7 +473,6 @@ body {
     margin: 0 auto 2.5rem;
 }
 
-/* Difuminado invisible en los bordes izquierdo y derecho del carril */
 .pantheon-viewport {
     position: relative;
     width: 100%;
@@ -736,7 +493,6 @@ body {
     );
 }
 
-/* Eliminar cualquier borde o línea de foco del navegador al hacer clic/deslizar */
 .pantheon-track,
 .deity-silhouette,
 .deity-silhouette:focus,
@@ -745,7 +501,6 @@ body {
     border: none;
 }
 
-/* Carril espaciado para que las alas de Lilith respiren en equilibrio con las demás */
 .pantheon-track {
     display: flex;
     gap: 3.8rem;
@@ -763,7 +518,7 @@ body {
 
 .deity-silhouette {
     flex: 0 0 calc((100% - 7.6rem) / 3);
-    min-width: 0; /* Impide que las alas de Lilith ensanchen su columna, línea dorada o ficha */
+    min-width: 0;
     scroll-snap-align: start;
     text-decoration: none;
     color: var(--ivory);
@@ -789,7 +544,6 @@ body {
     justify-content: center;
 }
 
-/* Asegura que las esculturas siempre queden detrás de las fichas emergentes */
 .silhouette-stage img {
     position: relative;
     z-index: 1;
@@ -804,7 +558,6 @@ body {
     transition: transform 0.55s ease, filter 0.55s ease;
 }
 
-/* Eliminamos la máscara radial de Ishtar para que no deje líneas fantasma en los bordes */
 .deity-stele .silhouette-stage img {
     -webkit-mask-image: none;
     mask-image: none;
@@ -819,7 +572,7 @@ body {
         drop-shadow(0 0 36px rgba(255, 36, 66, 0.78));
 }
 
-/* --- CUARTA SILUETA (LILITH): ALAS FLOTANTES SIN DEFORMAR EL ANCHO DE SU COLUMNA --- */
+/* --- CUARTA SILUETA (LILITH) --- */
 .deity-sealed {
     cursor: not-allowed;
 }
@@ -854,7 +607,8 @@ body {
     color: var(--cyber-red);
     text-shadow: 0 0 14px rgba(255, 36, 66, 0.7);
 }
-/* Manifiestos flotantes uniformes: mismo tamaño y alineación exacta en las 4 deidades */
+
+/* Manifiestos flotantes uniformes */
 .deity-manifesto {
     position: absolute;
     left: 0;
@@ -1002,39 +756,102 @@ body {
     50% { transform: translateY(-10px); }
 }
 
-@media (max-width: 950px) {
-    .deity-silhouette {
-        flex: 0 0 calc((100% - 2rem) / 2);
-    }
-    .silhouette-stage {
-        height: 420px;
-    }
+/* --- SEMBLANZA --- */
+.bio-section {
+    position: relative;
+    margin-top: 6rem;
+    padding: 5rem 2rem;
+    text-align: center;
+    background: radial-gradient(circle at center, rgba(133, 9, 25, 0.32) 0%, transparent 75%);
 }
 
-@media (max-width: 650px) {
-    .deity-silhouette {
-        flex: 0 0 85%;
-    }
-    .deity-manifesto {
-        position: relative;
-        opacity: 1;
-        transform: none;
-        margin-top: 0.8rem;
-    }
-}
-/* En escritorio, el botón hamburguesa permanece oculto y el drawer fluye en línea */
-.mobile-menu-btn {
-    display: none;
+.bio-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(216, 180, 103, 0.45) 22%,
+        var(--gold-bright) 50%,
+        rgba(216, 180, 103, 0.45) 78%,
+        transparent 100%
+    );
+    box-shadow: 0 0 14px var(--gold-glow);
 }
 
-.nav-drawer {
-    display: contents;
+.bio-section::after {
+    content: "✦";
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #240207;
+    padding: 0 0.8rem;
+    color: var(--gold-bright);
+    font-size: 1.1rem;
+    text-shadow: 0 0 12px var(--gold-bright);
+}
+
+.bio-container {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.bio-container h2 {
+    font-family: var(--font-title);
+    font-size: 2.7rem;
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
+}
+
+.bio-container h2 em {
+    color: var(--gold-bright);
+    font-style: normal;
+}
+
+.bio-container p {
+    font-size: 1.15rem;
+    color: var(--ivory);
+    margin-bottom: 2.2rem;
+}
+
+/* --- PIE DE PÁGINA --- */
+.footer {
+    padding: 3rem 2rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    background-color: var(--bg-darker);
+    border-top: 1px solid rgba(216, 180, 103, 0.35);
+}
+
+.footer-links {
+    margin-top: 0.8rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.footer-links a {
+    color: var(--gold);
+    text-decoration: none;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--gold-bright);
+    text-shadow: 0 0 8px var(--gold-glow);
 }
 
 /* =========================================================
-   ADAPTACIÓN MÓVIL Y TABLET (<= 820px)
+   ADAPTACIÓN MÓVIL Y TABLET (<= 850px) — ÚNICO BLOQUE LIMPIO
    ========================================================= */
-@media (max-width: 820px) {
+@media (max-width: 850px) {
     /* 1. NAVBAR COMPACTA EN 1 SOLA FILA */
     .navbar {
         padding: 0.65rem 1rem;
@@ -1076,8 +893,8 @@ body {
         width: 100%;
         flex-direction: column;
         align-items: center;
-        gap: 1rem;
-        padding: 1.2rem 0 0.8rem;
+        gap: 0.8rem;
+        padding: 1.1rem 0 0.7rem;
         border-top: 1px solid rgba(216, 180, 103, 0.25);
         background: rgba(7, 0, 1, 0.98);
     }
@@ -1090,20 +907,14 @@ body {
         display: flex;
         flex-direction: column;
         width: 100%;
-        gap: 0.65rem;
+        gap: 0.4rem;
     }
 
     .nav-links a {
         width: 100%;
         text-align: center;
-        padding: 0.7rem 1rem;
-        font-size: 0.78rem;
-    }
-
-    .nav-socials {
-        display: flex;
-        justify-content: center;
-        gap: 0.8rem;
+        padding: 0.75rem 1rem;
+        font-size: 0.85rem;
     }
 
     /* 2. HERO PORTADA PROPORCIONADA */
@@ -1116,29 +927,45 @@ body {
     }
 
     .hero-media {
-        height: 56vh;
+        height: 54vh;
         width: 100%;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 82%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 82%, transparent 100%);
     }
 
     .hero-img {
+        height: 100%;
+        object-fit: cover;
         object-position: center top;
+        -webkit-mask-image: none;
+        mask-image: none;
     }
 
+    .cave-flashlight {
+        display: none;
+    }
+
+    /* Sello vertical visible y accesible para triple toque en móvil */
     .kanji-seal {
+        display: flex;
         top: 5.2rem;
         right: 0.85rem;
-        transform: scale(0.85);
+        transform: scale(0.82);
         transform-origin: top right;
     }
 
     .hero-content {
-        padding: 1.5rem 1.4rem 2.4rem;
+        position: relative;
+        left: auto;
+        top: auto;
+        padding: 1.2rem 1.4rem 2.4rem;
         text-align: center;
         width: 100%;
+        max-width: 100%;
     }
 
     .glitch-title {
-        font-size: clamp(2.5rem, 11vw, 3.4rem);
+        font-size: clamp(2.6rem, 11vw, 3.5rem);
         line-height: 1.05;
         margin-bottom: 0.6rem;
     }
@@ -1154,6 +981,7 @@ body {
         flex-direction: column;
         align-items: center;
         gap: 0.75rem;
+        margin-top: 1.2rem;
     }
 
     .btn-gold {
@@ -1162,7 +990,6 @@ body {
         padding: 0.85rem 1.2rem;
         font-size: 0.78rem;
         letter-spacing: 2.5px;
-        text-align: center;
     }
 
     .cave-hint {
@@ -1171,8 +998,12 @@ body {
     }
 
     /* 3. PANTEÓN ESCÉNICO: CARRUSEL TÁCTIL SIN ENCIMAMIENTOS */
+    .main-content {
+        padding: 3.5rem 0;
+    }
+
     .section-block {
-        padding: 3.5rem 1rem;
+        padding: 2.5rem 1rem;
         scroll-margin-top: 65px;
     }
 
@@ -1192,6 +1023,8 @@ body {
 
     .pantheon-viewport {
         overflow: visible;
+        -webkit-mask-image: none;
+        mask-image: none;
     }
 
     .pantheon-track {
@@ -1200,21 +1033,12 @@ body {
         scroll-snap-type: x mandatory;
         gap: 1.25rem;
         padding: 1rem 7.5vw 1.5rem;
-        scrollbar-width: none;
     }
 
-    .pantheon-track::-webkit-scrollbar {
-        display: none;
-    }
-
-    /* Cada deidad ocupa 85% del ancho del celular */
     .deity-silhouette {
         flex: 0 0 85vw;
         max-width: 340px;
         scroll-snap-align: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
     }
 
     .silhouette-stage {
@@ -1227,7 +1051,10 @@ body {
         justify-content: flex-start;
     }
 
-    .silhouette-stage img {
+    .silhouette-stage img,
+    .deity-sealed .silhouette-stage img {
+        position: static;
+        transform: none;
         height: 240px;
         width: auto;
         max-width: 85%;
@@ -1235,17 +1062,19 @@ body {
         margin-bottom: 1rem;
     }
 
-    /* Manifiesto debajo de la escultura (no encimado) para lectura limpia en móvil */
+    .deity-sealed:hover .silhouette-stage img {
+        transform: translateY(-6px) scale(1.03);
+    }
+
     .deity-manifesto {
         position: static;
         transform: none;
         opacity: 1;
         width: 100%;
-        min-width: 0;
+        min-height: auto;
         padding: 1.1rem 1rem;
         background: rgba(12, 1, 3, 0.9);
         border: 1px solid rgba(216, 180, 103, 0.45);
-        box-sizing: border-box;
     }
 
     .deity-manifesto p {
@@ -1256,7 +1085,6 @@ body {
 
     .deity-label {
         margin-top: 1rem;
-        text-align: center;
         width: 100%;
     }
 
@@ -1266,11 +1094,13 @@ body {
     }
 
     /* 4. SEMBLANZA, FOOTER Y SANTUARIO OCULTO EN MÓVIL */
-    .bio-container {
-        padding: 0 0.75rem;
+    .bio-section {
+        margin-top: 3rem;
+        padding: 3.5rem 1.2rem;
     }
 
     .footer-content {
+        display: flex;
         flex-direction: column;
         text-align: center;
         gap: 0.6rem;
