@@ -229,6 +229,7 @@
 <body>
 
     <!-- ENCABEZADO CYBER-PAGANO -->
+    <!-- ENCABEZADO CYBER-PAGANO -->
     <header class="navbar">
         <div class="nav-container">
             <a href="#" class="brand-box">
@@ -236,21 +237,24 @@
                 <span class="brand-symbol">⛩ ✦ ⛩</span>
             </a>
 
-            <nav class="nav-links">
-                <a href="#sobre-mi">Sobre mí</a>
-                <a href="#talleres">Pedagogía & Talleres</a>
-                <a href="#portafolio">Portafolio</a>
-                <a href="#eventos">Eventos</a>
-                <a href="#contacto">Contacto</a>
-            </nav>
+            <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Abrir menú">☰</button>
 
-            <div class="nav-socials">
-                <a href="https://instagram.com" target="_blank" aria-label="Instagram">IG</a>
-                <a href="mailto:tu-correo@ejemplo.com" aria-label="Correo">✉</a>
+            <div class="nav-drawer" id="nav-drawer">
+                <nav class="nav-links">
+                    <a href="#sobre-mi">Sobre mí</a>
+                    <a href="#talleres">Pedagogía & Talleres</a>
+                    <a href="#portafolio">Portafolio</a>
+                    <a href="#eventos">Eventos</a>
+                    <a href="#contacto">Contacto</a>
+                </nav>
+
+                <div class="nav-socials">
+                    <a href="https://instagram.com" target="_blank" aria-label="Instagram">IG</a>
+                    <a href="mailto:tu-correo@ejemplo.com" aria-label="Correo">✉</a>
+                </div>
             </div>
         </div>
     </header>
-
     <!-- HERO: ESTAMPA UKIYO-E CYBER-PAGANA -->
     <section class="hero" id="hero-cave">
         <div class="hero-media">
@@ -570,5 +574,24 @@
         }, { passive: true });
     })();
 </script>
+<!-- SCRIPT MENÚ MÓVIL -->
+    <script>
+        (function() {
+            const menuBtn = document.getElementById('mobile-menu-toggle');
+            const navDrawer = document.getElementById('nav-drawer');
+            if (menuBtn && navDrawer) {
+                menuBtn.addEventListener('click', () => {
+                    const isOpen = navDrawer.classList.toggle('open');
+                    menuBtn.textContent = isOpen ? '✕' : '☰';
+                });
+                navDrawer.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navDrawer.classList.remove('open');
+                        menuBtn.textContent = '☰';
+                    });
+                });
+            }
+        })();
+    </script>
 </body>
 </html>
