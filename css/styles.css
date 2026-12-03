@@ -849,54 +849,57 @@ body {
 }
 
 /* =========================================================
-   ADAPTACIÓN MÓVIL Y TABLET (<= 850px) — ÚNICO BLOQUE LIMPIO
+   ADAPTACIÓN MÓVIL INMERSIVA (<= 850px)
    ========================================================= */
 @media (max-width: 850px) {
-    /* 1. NAVBAR COMPACTA EN 1 SOLA FILA */
+    /* 1. NAVBAR EN UNA SOLA FILA REAL */
     .navbar {
-        padding: 0.65rem 1rem;
+        padding: 0.7rem 1.1rem;
     }
 
     .nav-container {
         display: flex;
+        flex-direction: row;
         align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
-        gap: 0.5rem;
+        gap: 0;
     }
 
     .brand-box {
-        padding: 0.45rem 0.9rem;
+        padding: 0.38rem 0.75rem;
     }
 
     .brand-name {
-        font-size: 0.88rem;
-        letter-spacing: 3px;
+        font-size: 0.82rem;
+        letter-spacing: 2.5px;
+    }
+
+    .brand-symbol {
+        font-size: 0.7rem;
     }
 
     .mobile-menu-btn {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 42px;
-        height: 42px;
-        background: rgba(25, 2, 5, 0.9);
+        width: 40px;
+        height: 40px;
+        background: rgba(18, 1, 3, 0.9);
         border: 1px solid var(--gold);
         color: var(--gold-bright);
-        font-size: 1.25rem;
+        font-size: 1.2rem;
         cursor: pointer;
     }
 
-    /* Cortina desplegable oscura al tocar ☰ */
     .nav-drawer {
         display: none;
         width: 100%;
         flex-direction: column;
         align-items: center;
-        gap: 0.8rem;
-        padding: 1.1rem 0 0.7rem;
+        padding: 1rem 0 0.5rem;
+        margin-top: 0.7rem;
         border-top: 1px solid rgba(216, 180, 103, 0.25);
-        background: rgba(7, 0, 1, 0.98);
     }
 
     .nav-drawer.open {
@@ -907,36 +910,55 @@ body {
         display: flex;
         flex-direction: column;
         width: 100%;
-        gap: 0.4rem;
+        gap: 0.25rem;
     }
 
     .nav-links a {
         width: 100%;
         text-align: center;
-        padding: 0.75rem 1rem;
-        font-size: 0.85rem;
+        padding: 0.7rem 1rem;
+        font-size: 0.82rem;
     }
 
-    /* 2. HERO PORTADA PROPORCIONADA */
+    /* 2. HERO INMERSIVO (MANTIENE LA ATMÓSFERA DE CUEVA DE ESCRITORIO) */
     .hero {
-        min-height: 100svh;
-        padding-top: 4.5rem;
+        position: relative;
+        min-height: 92svh;
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
+        align-items: flex-start;
+        background-color: var(--bg-darker);
     }
 
     .hero-media {
-        height: 54vh;
+        position: absolute;
+        inset: 0;
         width: 100%;
-        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 82%, transparent 100%);
-        mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 82%, transparent 100%);
+        height: 100%;
+        z-index: 1;
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.85) 0%,
+            black 30%,
+            rgba(0, 0, 0, 0.35) 72%,
+            transparent 100%
+        );
+        mask-image: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.85) 0%,
+            black 30%,
+            rgba(0, 0, 0, 0.35) 72%,
+            transparent 100%
+        );
     }
 
     .hero-img {
+        width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: center top;
+        object-position: 58% 18%;
+        filter: contrast(1.12) brightness(0.82) saturate(1.08);
         -webkit-mask-image: none;
         mask-image: none;
     }
@@ -945,80 +967,86 @@ body {
         display: none;
     }
 
-    /* Sello vertical visible y accesible para triple toque en móvil */
+    /* Sello vertical visible y elegante en la penumbra derecha */
     .kanji-seal {
-        display: flex;
-        top: 5.2rem;
-        right: 0.85rem;
+        display: flex !important;
+        position: absolute;
+        top: 1.4rem;
+        right: 1rem;
+        z-index: 4;
+        padding: 0.7rem 0.45rem;
         transform: scale(0.82);
         transform-origin: top right;
     }
 
     .hero-content {
         position: relative;
+        z-index: 3;
         left: auto;
         top: auto;
-        padding: 1.2rem 1.4rem 2.4rem;
-        text-align: center;
         width: 100%;
-        max-width: 100%;
+        padding: 8rem 1.5rem 2.8rem;
+        text-align: left;
+        background: linear-gradient(
+            to top,
+            #070001 18%,
+            rgba(7, 0, 1, 0.82) 55%,
+            transparent 100%
+        );
     }
 
     .glitch-title {
-        font-size: clamp(2.6rem, 11vw, 3.5rem);
-        line-height: 1.05;
-        margin-bottom: 0.6rem;
+        font-size: clamp(2.9rem, 13vw, 3.8rem);
+        line-height: 0.98;
+        margin-bottom: 0.65rem;
     }
 
     .hero-subtitle {
-        font-size: 0.95rem;
-        letter-spacing: 2px;
-        margin-bottom: 1.3rem;
+        font-size: 1.05rem;
+        letter-spacing: 1.5px;
     }
 
     .hero-actions {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.75rem;
-        margin-top: 1.2rem;
+        margin-top: 1.5rem;
+        align-items: flex-start;
+        gap: 0.85rem;
     }
 
     .btn-gold {
-        width: 100%;
-        max-width: 280px;
-        padding: 0.85rem 1.2rem;
+        padding: 0.85rem 1.6rem;
         font-size: 0.78rem;
-        letter-spacing: 2.5px;
+        letter-spacing: 2.2px;
     }
 
     .cave-hint {
-        font-size: 0.7rem;
-        letter-spacing: 2px;
+        display: none;
     }
 
-    /* 3. PANTEÓN ESCÉNICO: CARRUSEL TÁCTIL SIN ENCIMAMIENTOS */
+    /* 3. PANTEÓN ESCÉNICO: TARJETAS CENTRADAS SIN BORDES CORTADOS */
     .main-content {
         padding: 3.5rem 0;
     }
 
-    .section-block {
-        padding: 2.5rem 1rem;
-        scroll-margin-top: 65px;
+    .pantheon-section {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .pantheon-section .section-header {
+        padding: 0 1.5rem;
+        margin-bottom: 1.5rem;
     }
 
     .section-header h2,
     .bio-container h2 {
-        font-size: clamp(1.9rem, 8vw, 2.5rem);
-        line-height: 1.2;
-        margin-bottom: 0.9rem;
+        font-size: 2.15rem;
+        line-height: 1.18;
     }
 
     .section-header p,
     .bio-container p {
-        font-size: 0.95rem;
-        line-height: 1.7;
-        padding: 0 0.5rem;
+        font-size: 0.96rem;
+        line-height: 1.68;
     }
 
     .pantheon-viewport {
@@ -1031,97 +1059,110 @@ body {
         display: flex;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
-        gap: 1.25rem;
-        padding: 1rem 7.5vw 1.5rem;
+        gap: 1.2rem;
+        padding: 1rem 10vw 1.5rem;
     }
 
     .deity-silhouette {
-        flex: 0 0 85vw;
-        max-width: 340px;
+        flex: 0 0 80vw;
+        max-width: 320px;
         scroll-snap-align: center;
+        animation: none;
     }
 
     .silhouette-stage {
         width: 100%;
         height: auto;
-        min-height: 360px;
+        min-height: 0;
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: flex-start;
     }
 
     .silhouette-stage img,
     .deity-sealed .silhouette-stage img {
         position: static;
         transform: none;
-        height: 240px;
+        height: 250px;
         width: auto;
-        max-width: 85%;
+        max-width: 88%;
         object-fit: contain;
-        margin-bottom: 1rem;
+        margin-bottom: 1.2rem;
     }
 
     .deity-sealed:hover .silhouette-stage img {
-        transform: translateY(-6px) scale(1.03);
+        transform: none;
     }
 
+    /* Caja de manifiesto limpia y completamente dentro del margen */
     .deity-manifesto {
         position: static;
         transform: none;
         opacity: 1;
         width: 100%;
-        min-height: auto;
+        min-height: 145px;
         padding: 1.1rem 1rem;
-        background: rgba(12, 1, 3, 0.9);
-        border: 1px solid rgba(216, 180, 103, 0.45);
+        margin: 0 auto;
+        background: linear-gradient(180deg, rgba(7, 0, 1, 0.92) 0%, rgba(38, 3, 7, 0.96) 100%);
+        border: 1px solid rgba(216, 180, 103, 0.65);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.85), 0 0 14px rgba(216, 180, 103, 0.18);
     }
 
     .deity-manifesto p {
-        font-size: 0.85rem;
+        font-size: 0.84rem;
         line-height: 1.55;
         margin-bottom: 0.65rem;
     }
 
     .deity-label {
-        margin-top: 1rem;
+        margin-top: 1.1rem;
+        padding-top: 0.85rem;
         width: 100%;
     }
 
     .deity-label h3 {
-        font-size: 1.55rem;
+        font-size: 1.6rem;
+    }
+
+    /* 4. SEMBLANZA Y FOOTER */
+    .bio-section {
+        margin-top: 3rem;
+        padding: 3.5rem 1.5rem;
+    }
+
+    .bio-section .btn-gold {
+        padding: 0.85rem 1.4rem;
+        font-size: 0.76rem;
         letter-spacing: 2px;
     }
 
-    /* 4. SEMBLANZA, FOOTER Y SANTUARIO OCULTO EN MÓVIL */
-    .bio-section {
-        margin-top: 3rem;
-        padding: 3.5rem 1.2rem;
+    .footer {
+        padding: 2.2rem 1.2rem;
     }
 
     .footer-content {
         display: flex;
         flex-direction: column;
-        text-align: center;
         gap: 0.6rem;
         font-size: 0.82rem;
     }
 
+    /* 5. SANTUARIO OCULTO EN MÓVIL */
     .sanctuary-chamber {
-        padding: 2.6rem 1.3rem 2rem;
+        padding: 2.5rem 1.3rem 2rem;
     }
 
     .sanctuary-deity-frame {
-        height: 290px;
+        height: 270px;
     }
 
     .sanctuary-title {
-        font-size: 2.1rem;
+        font-size: 2rem;
         letter-spacing: 5px;
     }
 
     .sanctuary-vow {
-        font-size: 0.96rem;
+        font-size: 0.94rem;
         line-height: 1.75;
     }
 }
