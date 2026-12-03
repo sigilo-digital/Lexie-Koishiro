@@ -13,7 +13,9 @@
     --font-body: 'Space Grotesk', sans-serif;
 }
 
-html {
+html, body {
+    max-width: 100%;
+    overflow-x: clip;
     scroll-behavior: smooth;
 }
 
@@ -868,9 +870,11 @@ body {
    ADAPTACIÓN MÓVIL INMERSIVA (<= 850px)
    ========================================================= */
 @media (max-width: 850px) {
-    /* 1. NAVBAR EN UNA SOLA FILA REAL */
+    /* 1. NAVBAR EN UNA SOLA FILA REAL Y SIN BLUR PESADO */
     .navbar {
         padding: 0.7rem 1.1rem;
+        backdrop-filter: none;
+        background-color: rgba(7, 0, 1, 0.97);
     }
 
     .nav-container {
@@ -1052,9 +1056,10 @@ body {
         display: none;
     }
 
-    /* 3. PANTEÓN ESCÉNICO: TARJETAS CENTRADAS SIN BORDES CORTADOS */
+    /* 3. PANTEÓN ESCÉNICO: TARJETAS CENTRADAS SIN CORTAR PANTALLA DERECHA */
     .main-content {
         padding: 3.5rem 0;
+        overflow: hidden;
     }
 
     .pantheon-section {
@@ -1080,7 +1085,8 @@ body {
     }
 
     .pantheon-viewport {
-        overflow: visible;
+        overflow: hidden;
+        width: 100%;
         -webkit-mask-image: none;
         mask-image: none;
     }
@@ -1175,6 +1181,12 @@ body {
         flex-direction: column;
         gap: 0.6rem;
         font-size: 0.82rem;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        word-break: break-word;
+        padding: 0 0.5rem;
     }
 
     /* 5. SANTUARIO OCULTO EN MÓVIL */
