@@ -687,6 +687,7 @@ body {
     .hero-subtitle { font-size: 1.3rem; }
     .kanji-seal { display: none; }
 }
+
 /* --- PANTEÓN MONUMENTAL CON TRÍADA CENTRADA Y SCROLL MINIMALISTA --- */
 .pantheon-section {
     max-width: 1280px;
@@ -730,7 +731,7 @@ body {
     border: none;
 }
 
-/* Añadimos aire arriba y a los lados para que los halos nunca se corten */
+/* Carril donde caben exactamente 3 esculturas centradas al iniciar, con aire para los halos */
 .pantheon-track {
     display: flex;
     gap: 3rem;
@@ -738,17 +739,6 @@ body {
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     padding: 3.5rem 2.5rem 2.5rem;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-}
-/* Carril donde caben exactamente 3 esculturas centradas al iniciar */
-.pantheon-track {
-    display: flex;
-    gap: 3rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    padding: 2rem 0 2.5rem;
     scrollbar-width: none;
     -ms-overflow-style: none;
 }
@@ -824,7 +814,7 @@ body {
 }
 
 .deity-sealed:hover .silhouette-stage img {
-    transform: translateY(-8px) scale(1.27);
+    transform: translateY(-8px) scale(1.52);
     filter: 
         brightness(0) 
         drop-shadow(0 0 28px rgba(255, 36, 66, 0.85));
