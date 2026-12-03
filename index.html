@@ -66,18 +66,25 @@
 
     <!-- GALERÍA DE PERFORMANCES Y OBRA -->
     <main class="main-content">
-        <section id="portafolio" class="section-block">
+        <section id="portafolio" class="section-block pantheon-section">
             <div class="section-header">
                 <span class="ornament">✦</span>
                 <h2>Panteón Escénico <em>&</em> Archivo Ritual</h2>
-                <p>Mi investigación corporal se articula en cuatro fuerzas. Acércate a cada silueta para revelar su manifiesto o invócala para entrar a su archivo de obras.</p>
+                <p>Mi investigación corporal se articula en cuatro fuerzas. Recorre el santuario horizontalmente, acércate a cada deidad para revelar su manifiesto o invócala para entrar a su archivo.</p>
             </div>
 
-            <div class="pantheon-grid">
+            <!-- Controles sutiles para deslizar de izquierda a derecha -->
+            <div class="pantheon-controls">
+                <button class="scroll-sigil" id="pantheon-prev" aria-label="Anterior">←</button>
+                <span class="scroll-hint">✦ Desliza para recorrer el altar ✦</span>
+                <button class="scroll-sigil" id="pantheon-next" aria-label="Siguiente">→</button>
+            </div>
+
+            <div class="pantheon-track" id="pantheon-track">
                 <!-- I. TEZCATLIPOCA -->
                 <a href="tezcatlipoca.html" class="deity-silhouette">
                     <div class="silhouette-stage">
-                        <img src="img/tezcatlipoca.png" alt="Silueta de Tezcatlipoca">
+                        <img src="img/tezcatlipoca.png" alt="Escultura de Tezcatlipoca">
                         <div class="deity-manifesto">
                             <p>«Excavación de la memoria prehispánica, el territorio y la herida colonial encarnada. El cuerpo como espejo humeante de donde venimos.»</p>
                             <span class="invoke-tag">✦ Entrar al archivo</span>
@@ -92,7 +99,7 @@
                 <!-- II. DIONISIO -->
                 <a href="dionysos.html" class="deity-silhouette">
                     <div class="silhouette-stage">
-                        <img src="img/dionysos.png" alt="Silueta de Dionisio">
+                        <img src="img/dionysos.png" alt="Escultura de Dionisio">
                         <div class="deity-manifesto">
                             <p>«Dionisíacas, rituales festivos y dispositivos colectivos donde la frontera entre performer y espectador se disuelve en el trance.»</p>
                             <span class="invoke-tag">✦ Entrar al archivo</span>
@@ -104,10 +111,10 @@
                     </div>
                 </a>
 
-                <!-- III. ISHTAR -->
-                <a href="ishtar.html" class="deity-silhouette">
+                <!-- III. ISHTAR (Estela en relieve) -->
+                <a href="ishtar.html" class="deity-silhouette deity-stele">
                     <div class="silhouette-stage">
-                        <img src="img/ishtar.png" alt="Silueta de Ishtar">
+                        <img src="img/ishtar.png" alt="Relieve de Ishtar">
                         <div class="deity-manifesto">
                             <p>«El despojo como acto sagrado. Burlesque ritual, seducción escénica y el poder magnético de la mirada.»</p>
                             <span class="invoke-tag">✦ Entrar al archivo</span>
@@ -119,20 +126,20 @@
                     </div>
                 </a>
 
-                <!-- IV. LILITH -->
-                <a href="asmodeo.html" class="deity-silhouette">
+                <!-- IV. ENTIDAD SELLADA (LILITH - POR REVELARSE) -->
+                <div class="deity-silhouette deity-sealed" aria-label="Entidad sellada próximamente">
                     <div class="silhouette-stage">
-                        <img src="img/lilith.png" alt="Silueta de Lilith">
-                        <div class="deity-manifesto">
-                            <p>«Exploración radical sobre la carne, el sexo, el umbral del pudor y la política del erotismo sin filtros.»</p>
-                            <span class="invoke-tag">✦ Entrar al archivo</span>
+                        <img src="img/lilith.png" alt="Silueta oculta">
+                        <div class="deity-manifesto sealed-manifesto">
+                            <p>«Umbral en gestación. Esta fuerza aún habita en la sombra y pronto será revelada en el altar.»</p>
+                            <span class="invoke-tag">⛩ Sello Cerrado</span>
                         </div>
                     </div>
                     <div class="deity-label">
-                        <span class="deity-num">IV // CARNE & EROTISMO</span>
-                        <h3>Lilith</h3>
+                        <span class="deity-num">IV // PRÓXIMA DEIDAD</span>
+                        <h3>？？？</h3>
                     </div>
-                </a>
+                </div>
             </div>
         </section>
         <!-- SECCIÓN SOBRE MÍ / SEMBLANZA -->
