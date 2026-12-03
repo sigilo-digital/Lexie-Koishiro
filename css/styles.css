@@ -148,6 +148,20 @@ body {
     background: linear-gradient(135deg, #ff2442 0%, #bd0e26 100%);
     box-shadow: 0 0 20px rgba(255, 230, 163, 0.75);
     transform: translateY(-1px);
+} 
+
+/* Transición suave para ocultar/mostrar la barra */
+.navbar {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
+}
+
+.navbar.nav-hidden {
+    transform: translateY(-100%);
+}
+
+/* Evita que los títulos queden debajo de la barra al navegar por anclas */
+.section-block {
+    scroll-margin-top: 90px;
 }
 
 /* --- HERO: NEGRO OBSIDIANA PURO CON FUSIÓN INVISIBLE --- */
