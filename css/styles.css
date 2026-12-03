@@ -700,12 +700,47 @@ body {
     margin: 0 auto 2.5rem;
 }
 
+/* Difuminado invisible en los bordes izquierdo y derecho del carril */
 .pantheon-viewport {
     position: relative;
     width: 100%;
     overflow: hidden;
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 4%,
+        black 96%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 4%,
+        black 96%,
+        transparent 100%
+    );
 }
 
+/* Eliminar cualquier borde o línea de foco del navegador al hacer clic/deslizar */
+.pantheon-track,
+.deity-silhouette,
+.deity-silhouette:focus,
+.deity-silhouette:active {
+    outline: none;
+    border: none;
+}
+
+/* Añadimos aire arriba y a los lados para que los halos nunca se corten */
+.pantheon-track {
+    display: flex;
+    gap: 3rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 3.5rem 2.5rem 2.5rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
 /* Carril donde caben exactamente 3 esculturas centradas al iniciar */
 .pantheon-track {
     display: flex;
@@ -781,7 +816,7 @@ body {
 }
 
 .deity-sealed .silhouette-stage img {
-    transform: scale(1.24);
+    transform: scale(1.48);
     transform-origin: bottom center;
     filter: 
         brightness(0) 
