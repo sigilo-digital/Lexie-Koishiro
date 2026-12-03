@@ -550,5 +550,25 @@
             closeXBtn.addEventListener('click', closeAllSecret);
         })();
     </script>
+    <!-- SCRIPT PARA OCULTAR LA BARRA AL BAJAR AL ALTAR -->
+<script>
+    (function() {
+        const navbar = document.querySelector('.navbar');
+        let lastScrollY = window.scrollY;
+
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+
+            // Si bajamos más allá de 120px, oculta la barra; si subimos, reaparece
+            if (currentScrollY > 120 && currentScrollY > lastScrollY) {
+                navbar.classList.add('nav-hidden');
+            } else {
+                navbar.classList.remove('nav-hidden');
+            }
+
+            lastScrollY = currentScrollY;
+        }, { passive: true });
+    })();
+</script>
 </body>
 </html>
