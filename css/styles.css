@@ -749,6 +749,7 @@ body {
 
 .deity-silhouette {
     flex: 0 0 calc((100% - 7.6rem) / 3);
+    min-width: 0; /* Impide que las alas de Lilith ensanchen su columna, línea dorada o ficha */
     scroll-snap-align: start;
     text-decoration: none;
     color: var(--ivory);
@@ -804,7 +805,7 @@ body {
         drop-shadow(0 0 36px rgba(255, 36, 66, 0.78));
 }
 
-/* --- CUARTA SILUETA (LILITH): PROPORCIONADA Y NIVELADA CON DIONISIO E ISHTAR --- */
+/* --- CUARTA SILUETA (LILITH): ALAS FLOTANTES SIN DEFORMAR EL ANCHO DE SU COLUMNA --- */
 .deity-sealed {
     cursor: not-allowed;
 }
@@ -814,18 +815,21 @@ body {
 }
 
 .deity-sealed .silhouette-stage img {
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
     max-width: none;
     height: 435px;
     width: auto;
-    margin-bottom: -18px;
-    transform: none;
+    margin-bottom: 0;
     filter: 
         brightness(0) 
         drop-shadow(0 0 18px rgba(224, 25, 51, 0.55));
 }
 
 .deity-sealed:hover .silhouette-stage img {
-    transform: translateY(-8px) scale(1.03);
+    transform: translateX(-50%) translateY(-8px) scale(1.03);
     filter: 
         brightness(0) 
         drop-shadow(0 0 28px rgba(255, 36, 66, 0.85));
@@ -836,7 +840,6 @@ body {
     color: var(--cyber-red);
     text-shadow: 0 0 14px rgba(255, 36, 66, 0.7);
 }
-
 /* Manifiestos flotantes uniformes: mismo tamaño y alineación exacta en las 4 deidades */
 .deity-manifesto {
     position: absolute;
