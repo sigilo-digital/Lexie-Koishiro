@@ -804,23 +804,33 @@ body {
         drop-shadow(0 0 36px rgba(255, 36, 66, 0.78));
 }
 
-/* --- CUARTA SILUETA (LILITH): NIVELADA CON PIES DE DIONISIO Y BORDE SUPERIOR DE ISHTAR --- */
+/* --- CUARTA SILUETA (LILITH): LIBERADA DEL ANCHO PARA ALINEACIÓN EXACTA --- */
+.deity-sealed {
+    cursor: not-allowed;
+}
+
+.deity-sealed .silhouette-stage {
+    overflow: visible;
+}
+
 .deity-sealed .silhouette-stage img {
-    transform: translateY(28px) scale(1.06);
-    transform-origin: bottom center;
+    max-width: none;
+    height: 555px;
+    width: auto;
+    margin-bottom: -42px;
+    transform: none;
     filter: 
         brightness(0) 
         drop-shadow(0 0 18px rgba(224, 25, 51, 0.55));
 }
 
 .deity-sealed:hover .silhouette-stage img {
-    transform: translateY(20px) scale(1.09);
+    transform: translateY(-8px) scale(1.03);
     filter: 
         brightness(0) 
         drop-shadow(0 0 28px rgba(255, 36, 66, 0.85));
 }
 
-/* Ficha alineada a la misma altura que en Dionisio e Ishtar */
 .deity-sealed .deity-manifesto {
     bottom: 16px;
 }
