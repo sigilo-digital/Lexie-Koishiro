@@ -185,5 +185,20 @@
             moveLight(e.touches[0].clientX, e.touches[0].clientY);
         });
     </script>
+<!-- SCRIPT PARA DESPLAZAMIENTO DEL PANTEÓN -->
+    <script>
+        const track = document.getElementById('pantheon-track');
+        const prevBtn = document.getElementById('pantheon-prev');
+        const nextBtn = document.getElementById('pantheon-next');
+
+        if (track && prevBtn && nextBtn) {
+            prevBtn.addEventListener('click', () => {
+                track.scrollBy({ left: -420, behavior: 'smooth' });
+            });
+            nextBtn.addEventListener('click', () => {
+                track.scrollBy({ left: 420, behavior: 'smooth' });
+            });
+        }
+    </script>
 </body>
 </html>
