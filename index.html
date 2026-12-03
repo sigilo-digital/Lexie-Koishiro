@@ -9,6 +9,24 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600&family=Yuji+Syuku&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     <style>
+        /* Navegación superior minimalista (sin relleno rojo para no competir con el botón del altar) */
+        .nav-links a {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            color: var(--ivory);
+            letter-spacing: 3px;
+            padding: 0.5rem 0.9rem;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: transparent;
+            color: var(--gold-bright);
+            text-shadow: 0 0 12px var(--gold-glow);
+            transform: none;
+        }
+
         /* Habilita el toque secreto sobre el ofuda vertical */
         .kanji-seal {
             pointer-events: auto;
@@ -229,7 +247,6 @@
 <body>
 
     <!-- ENCABEZADO CYBER-PAGANO -->
-    <!-- ENCABEZADO CYBER-PAGANO -->
     <header class="navbar">
         <div class="nav-container">
             <a href="#" class="brand-box">
@@ -241,20 +258,14 @@
 
             <div class="nav-drawer" id="nav-drawer">
                 <nav class="nav-links">
-                    <a href="#sobre-mi">Sobre mí</a>
-                    <a href="#talleres">Pedagogía & Talleres</a>
-                    <a href="#portafolio">Portafolio</a>
-                    <a href="#eventos">Eventos</a>
+                    <a href="#portafolio">El Altar</a>
+                    <a href="#sobre-mi">Semblanza</a>
                     <a href="#contacto">Contacto</a>
                 </nav>
-
-                <div class="nav-socials">
-                    <a href="https://instagram.com" target="_blank" aria-label="Instagram">IG</a>
-                    <a href="mailto:tu-correo@ejemplo.com" aria-label="Correo">✉</a>
-                </div>
             </div>
         </div>
     </header>
+
     <!-- HERO: ESTAMPA UKIYO-E CYBER-PAGANA -->
     <section class="hero" id="hero-cave">
         <div class="hero-media">
@@ -536,7 +547,6 @@
                 if (e.key === 'Enter') verifySeal();
             });
 
-            // Cerrar al hacer clic fuera de los recuadros
             gateOverlay.addEventListener('click', (e) => {
                 if (e.target === gateOverlay) closeAllSecret();
             });
@@ -544,7 +554,6 @@
                 if (e.target === sanctuaryOverlay) closeAllSecret();
             });
 
-            // Cerrar con tecla Escape
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') closeAllSecret();
             });
@@ -554,27 +563,28 @@
             closeXBtn.addEventListener('click', closeAllSecret);
         })();
     </script>
+
     <!-- SCRIPT PARA OCULTAR LA BARRA AL BAJAR AL ALTAR -->
-<script>
-    (function() {
-        const navbar = document.querySelector('.navbar');
-        let lastScrollY = window.scrollY;
+    <script>
+        (function() {
+            const navbar = document.querySelector('.navbar');
+            let lastScrollY = window.scrollY;
 
-        window.addEventListener('scroll', () => {
-            const currentScrollY = window.scrollY;
+            window.addEventListener('scroll', () => {
+                const currentScrollY = window.scrollY;
 
-            // Si bajamos más allá de 120px, oculta la barra; si subimos, reaparece
-            if (currentScrollY > 120 && currentScrollY > lastScrollY) {
-                navbar.classList.add('nav-hidden');
-            } else {
-                navbar.classList.remove('nav-hidden');
-            }
+                if (currentScrollY > 120 && currentScrollY > lastScrollY) {
+                    navbar.classList.add('nav-hidden');
+                } else {
+                    navbar.classList.remove('nav-hidden');
+                }
 
-            lastScrollY = currentScrollY;
-        }, { passive: true });
-    })();
-</script>
-<!-- SCRIPT MENÚ MÓVIL -->
+                lastScrollY = currentScrollY;
+            }, { passive: true });
+        })();
+    </script>
+
+    <!-- SCRIPT MENÚ MÓVIL -->
     <script>
         (function() {
             const menuBtn = document.getElementById('mobile-menu-toggle');
