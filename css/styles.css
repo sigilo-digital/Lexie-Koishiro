@@ -1022,3 +1022,276 @@ body {
         margin-top: 0.8rem;
     }
 }
+/* En escritorio, el botón hamburguesa permanece oculto y el drawer fluye en línea */
+.mobile-menu-btn {
+    display: none;
+}
+
+.nav-drawer {
+    display: contents;
+}
+
+/* =========================================================
+   ADAPTACIÓN MÓVIL Y TABLET (<= 820px)
+   ========================================================= */
+@media (max-width: 820px) {
+    /* 1. NAVBAR COMPACTA EN 1 SOLA FILA */
+    .navbar {
+        padding: 0.65rem 1rem;
+    }
+
+    .nav-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .brand-box {
+        padding: 0.45rem 0.9rem;
+    }
+
+    .brand-name {
+        font-size: 0.88rem;
+        letter-spacing: 3px;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        background: rgba(25, 2, 5, 0.9);
+        border: 1px solid var(--gold);
+        color: var(--gold-bright);
+        font-size: 1.25rem;
+        cursor: pointer;
+    }
+
+    /* Cortina desplegable oscura al tocar ☰ */
+    .nav-drawer {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.2rem 0 0.8rem;
+        border-top: 1px solid rgba(216, 180, 103, 0.25);
+        background: rgba(7, 0, 1, 0.98);
+    }
+
+    .nav-drawer.open {
+        display: flex;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 0.65rem;
+    }
+
+    .nav-links a {
+        width: 100%;
+        text-align: center;
+        padding: 0.7rem 1rem;
+        font-size: 0.78rem;
+    }
+
+    .nav-socials {
+        display: flex;
+        justify-content: center;
+        gap: 0.8rem;
+    }
+
+    /* 2. HERO PORTADA PROPORCIONADA */
+    .hero {
+        min-height: 100svh;
+        padding-top: 4.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+    }
+
+    .hero-media {
+        height: 56vh;
+        width: 100%;
+    }
+
+    .hero-img {
+        object-position: center top;
+    }
+
+    .kanji-seal {
+        top: 5.2rem;
+        right: 0.85rem;
+        transform: scale(0.85);
+        transform-origin: top right;
+    }
+
+    .hero-content {
+        padding: 1.5rem 1.4rem 2.4rem;
+        text-align: center;
+        width: 100%;
+    }
+
+    .glitch-title {
+        font-size: clamp(2.5rem, 11vw, 3.4rem);
+        line-height: 1.05;
+        margin-bottom: 0.6rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.95rem;
+        letter-spacing: 2px;
+        margin-bottom: 1.3rem;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .btn-gold {
+        width: 100%;
+        max-width: 280px;
+        padding: 0.85rem 1.2rem;
+        font-size: 0.78rem;
+        letter-spacing: 2.5px;
+        text-align: center;
+    }
+
+    .cave-hint {
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+    }
+
+    /* 3. PANTEÓN ESCÉNICO: CARRUSEL TÁCTIL SIN ENCIMAMIENTOS */
+    .section-block {
+        padding: 3.5rem 1rem;
+        scroll-margin-top: 65px;
+    }
+
+    .section-header h2,
+    .bio-container h2 {
+        font-size: clamp(1.9rem, 8vw, 2.5rem);
+        line-height: 1.2;
+        margin-bottom: 0.9rem;
+    }
+
+    .section-header p,
+    .bio-container p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        padding: 0 0.5rem;
+    }
+
+    .pantheon-viewport {
+        overflow: visible;
+    }
+
+    .pantheon-track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 1.25rem;
+        padding: 1rem 7.5vw 1.5rem;
+        scrollbar-width: none;
+    }
+
+    .pantheon-track::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Cada deidad ocupa 85% del ancho del celular */
+    .deity-silhouette {
+        flex: 0 0 85vw;
+        max-width: 340px;
+        scroll-snap-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .silhouette-stage {
+        width: 100%;
+        height: auto;
+        min-height: 360px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    .silhouette-stage img {
+        height: 240px;
+        width: auto;
+        max-width: 85%;
+        object-fit: contain;
+        margin-bottom: 1rem;
+    }
+
+    /* Manifiesto debajo de la escultura (no encimado) para lectura limpia en móvil */
+    .deity-manifesto {
+        position: static;
+        transform: none;
+        opacity: 1;
+        width: 100%;
+        min-width: 0;
+        padding: 1.1rem 1rem;
+        background: rgba(12, 1, 3, 0.9);
+        border: 1px solid rgba(216, 180, 103, 0.45);
+        box-sizing: border-box;
+    }
+
+    .deity-manifesto p {
+        font-size: 0.85rem;
+        line-height: 1.55;
+        margin-bottom: 0.65rem;
+    }
+
+    .deity-label {
+        margin-top: 1rem;
+        text-align: center;
+        width: 100%;
+    }
+
+    .deity-label h3 {
+        font-size: 1.55rem;
+        letter-spacing: 2px;
+    }
+
+    /* 4. SEMBLANZA, FOOTER Y SANTUARIO OCULTO EN MÓVIL */
+    .bio-container {
+        padding: 0 0.75rem;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.6rem;
+        font-size: 0.82rem;
+    }
+
+    .sanctuary-chamber {
+        padding: 2.6rem 1.3rem 2rem;
+    }
+
+    .sanctuary-deity-frame {
+        height: 290px;
+    }
+
+    .sanctuary-title {
+        font-size: 2.1rem;
+        letter-spacing: 5px;
+    }
+
+    .sanctuary-vow {
+        font-size: 0.96rem;
+        line-height: 1.75;
+    }
+}
