@@ -774,7 +774,10 @@ body {
     justify-content: center;
 }
 
+/* Asegura que las esculturas siempre queden detrás de las fichas emergentes */
 .silhouette-stage img {
+    position: relative;
+    z-index: 1;
     height: 100%;
     width: auto;
     max-width: 100%;
@@ -786,9 +789,10 @@ body {
     transition: transform 0.55s ease, filter 0.55s ease;
 }
 
+/* Eliminamos la máscara radial de Ishtar para que no deje líneas fantasma en los bordes */
 .deity-stele .silhouette-stage img {
-    -webkit-mask-image: radial-gradient(ellipse 88% 92% at 50% 50%, black 76%, transparent 100%);
-    mask-image: radial-gradient(ellipse 88% 92% at 50% 50%, black 76%, transparent 100%);
+    -webkit-mask-image: none;
+    mask-image: none;
 }
 
 .deity-silhouette:not(.deity-sealed):hover .silhouette-stage img {
@@ -826,11 +830,11 @@ body {
     text-shadow: 0 0 14px rgba(255, 36, 66, 0.7);
 }
 
-/* Manifiesto flotante al pasar el cursor */
+/* Manifiesto flotante al pasar el cursor, siempre por encima de las esculturas */
 .deity-manifesto {
     position: absolute;
     inset: auto 0 16px 0;
-    background: linear-gradient(180deg, rgba(7, 0, 1, 0.9) 0%, rgba(38, 3, 7, 0.97) 100%);
+    background: linear-gradient(180deg, rgba(7, 0, 1, 0.92) 0%, rgba(38, 3, 7, 0.98) 100%);
     border: 1px solid var(--gold-bright);
     padding: 1.15rem 1rem;
     opacity: 0;
@@ -838,7 +842,7 @@ body {
     pointer-events: none;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.92), 0 0 22px var(--gold-glow);
     transition: opacity 0.4s ease, transform 0.4s ease;
-    z-index: 4;
+    z-index: 10;
 }
 
 .deity-silhouette:hover .deity-manifesto {
