@@ -804,13 +804,9 @@ body {
         drop-shadow(0 0 36px rgba(255, 36, 66, 0.78));
 }
 
-/* --- CUARTA SILUETA (LILITH): ESCALA COMPENSADA + SOMBRA SELLADA --- */
-.deity-sealed {
-    cursor: not-allowed;
-}
-
+/* --- CUARTA SILUETA (LILITH): ALINEADA A LA BASE Y SIN RECORTES --- */
 .deity-sealed .silhouette-stage img {
-    transform: scale(1.48);
+    transform: translateY(38px) scale(1.26);
     transform-origin: bottom center;
     filter: 
         brightness(0) 
@@ -818,18 +814,16 @@ body {
 }
 
 .deity-sealed:hover .silhouette-stage img {
-    transform: translateY(-8px) scale(1.52);
+    transform: translateY(30px) scale(1.29);
     filter: 
         brightness(0) 
         drop-shadow(0 0 28px rgba(255, 36, 66, 0.85));
 }
 
-.deity-sealed .deity-label h3 {
-    letter-spacing: 6px;
-    color: var(--cyber-red);
-    text-shadow: 0 0 14px rgba(255, 36, 66, 0.7);
+/* Sube la ficha de Lilith para que cubra la parte baja de su figura igual que en Ishtar */
+.deity-sealed .deity-manifesto {
+    bottom: 36px;
 }
-
 /* Manifiesto flotante al pasar el cursor, siempre por encima de las esculturas */
 .deity-manifesto {
     position: absolute;
