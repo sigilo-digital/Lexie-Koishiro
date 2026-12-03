@@ -8,6 +8,201 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600&family=Yuji+Syuku&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Habilita el toque secreto sobre el ofuda vertical */
+        .kanji-seal {
+            pointer-events: auto;
+            cursor: default;
+            user-select: none;
+        }
+
+        /* --- UMBRAL DE CLAVE Y SANTUARIO OCULTO --- */
+        .secret-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: radial-gradient(circle at center, rgba(38, 3, 7, 0.96) 0%, rgba(7, 0, 1, 0.99) 85%);
+            backdrop-filter: blur(14px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+
+        .secret-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .secret-gate-box {
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid var(--gold);
+            background: rgba(7, 0, 1, 0.92);
+            padding: 2.5rem 2rem;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.95), 0 0 25px var(--gold-glow);
+        }
+
+        .secret-gate-symbol {
+            display: block;
+            font-family: var(--font-title);
+            font-size: 2rem;
+            color: var(--cyber-red);
+            text-shadow: 0 0 14px var(--cyber-red);
+            margin-bottom: 1.2rem;
+        }
+
+        .secret-input {
+            width: 100%;
+            background: rgba(25, 2, 5, 0.85);
+            border: 1px solid rgba(216, 180, 103, 0.55);
+            color: var(--gold-bright);
+            font-family: var(--font-title);
+            font-size: 1.25rem;
+            text-align: center;
+            letter-spacing: 4px;
+            padding: 0.85rem 1rem;
+            outline: none;
+            transition: border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .secret-input:focus {
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 18px var(--gold-glow);
+        }
+
+        .secret-input.shake {
+            border-color: var(--cyber-red);
+            box-shadow: 0 0 18px rgba(255, 36, 66, 0.75);
+        }
+
+        .secret-gate-actions {
+            margin-top: 1.4rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .secret-btn {
+            background: linear-gradient(135deg, #e01933 0%, #9e0b1f 100%);
+            border: 1px solid var(--gold-bright);
+            color: #fffaf2;
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            padding: 0.65rem 1.4rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .secret-btn:hover {
+            background: linear-gradient(135deg, #ff2442 0%, #bd0e26 100%);
+            box-shadow: 0 0 18px var(--gold-glow);
+        }
+
+        .secret-btn-ghost {
+            background: transparent;
+            border: 1px solid rgba(216, 180, 103, 0.35);
+            color: var(--text-muted);
+        }
+
+        .secret-btn-ghost:hover {
+            background: rgba(216, 180, 103, 0.1);
+            color: var(--ivory);
+        }
+
+        /* --- SANTUARIO INTERIOR SOLEMNE --- */
+        .sanctuary-chamber {
+            max-width: 680px;
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            text-align: center;
+            border: 1px solid var(--gold-bright);
+            background: radial-gradient(circle at top, rgba(87, 4, 15, 0.45) 0%, rgba(7, 0, 1, 0.98) 75%);
+            padding: 2.8rem 2.2rem;
+            box-shadow: 
+                0 0 0 4px #070001,
+                0 0 0 5px rgba(216, 180, 103, 0.45),
+                0 0 60px rgba(0, 0, 0, 0.98),
+                0 0 35px var(--gold-glow);
+            scrollbar-width: none;
+        }
+
+        .sanctuary-chamber::-webkit-scrollbar {
+            display: none;
+        }
+
+        .sanctuary-deity-frame {
+            position: relative;
+            width: 240px;
+            height: 300px;
+            margin: 0 auto 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sanctuary-deity-frame::before {
+            content: "";
+            position: absolute;
+            inset: 15px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 230, 163, 0.25) 0%, rgba(224, 25, 51, 0.18) 50%, transparent 75%);
+            filter: blur(12px);
+            z-index: 0;
+        }
+
+        .sanctuary-deity-frame img {
+            position: relative;
+            z-index: 1;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: contrast(1.08) drop-shadow(0 0 22px rgba(216, 180, 103, 0.55));
+        }
+
+        .sanctuary-title {
+            font-family: var(--font-title);
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: var(--gold-bright);
+            letter-spacing: 6px;
+            text-shadow: 0 0 18px var(--gold-glow);
+            margin-bottom: 0.25rem;
+        }
+
+        .sanctuary-subtitle {
+            font-size: 0.78rem;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--cyber-red);
+            text-shadow: 0 0 10px rgba(255, 36, 66, 0.65);
+            margin-bottom: 1.6rem;
+        }
+
+        .sanctuary-divider {
+            width: 140px;
+            height: 1px;
+            margin: 0 auto 1.6rem;
+            background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+        }
+
+        .sanctuary-vow {
+            font-size: 1.05rem;
+            line-height: 1.85;
+            color: var(--ivory);
+            font-style: italic;
+            max-width: 520px;
+            margin: 0 auto 2rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+        }
+    </style>
 </head>
 <body>
 
@@ -41,24 +236,19 @@
             <div class="cave-flashlight"></div>
         </div>
 
-        <!-- Sello vertical: Kitsune (狐) + Koishiro en Hiragana (こいしろ) -->
-        <div class="kanji-seal" aria-hidden="true">
+        <!-- Ofuda vertical: Kitsune (狐) + Koishiro en Hiragana (こいしろ) -->
+        <div class="kanji-seal" id="koishiro-ofuda" aria-hidden="true">
             <span>狐</span>
             <span class="kanji-line"></span>
             <span class="vertical-hiragana">こいしろ</span>
         </div>
         
         <div class="hero-content">
-            <span class="cyber-tag">[ ARCHIVO_00 // KITSUNE_RITUAL ]</span>
             <h1 class="glitch-title" data-text="Lexie Koishiro">Lexie<br>Koishiro</h1>
-            <p class="hero-subtitle">Artes Vivas, <em>Cuerpo</em> & Performance Ritual</p>
-            
-            <p class="hero-manifesto">
-                Exploración escénica sobre el umbral, lo sagrado y la mutación del cuerpo en vivo.
-            </p>
+            <p class="hero-subtitle"><em>Performance</em> · Ritual · Burlesque</p>
 
             <div class="hero-actions">
-                <a href="#portafolio" class="btn-gold">Entrar al Archivo ↓</a>
+                <a href="#portafolio" class="btn-gold">Entrar al Altar ↓</a>
                 <span class="cave-hint">✦ Mueve la luz en la oscuridad</span>
             </div>
         </div>
@@ -148,6 +338,7 @@
                 <button class="minimal-arrow" id="pantheon-next" aria-label="Siguiente">›</button>
             </div>
         </section>
+
         <!-- SECCIÓN SOBRE MÍ / SEMBLANZA -->
         <section id="sobre-mi" class="section-block bio-section">
             <div class="bio-container">
@@ -170,6 +361,32 @@
         </div>
     </footer>
 
+    <!-- UMBRAL SECRETO (INVISIBLE HASTA TRIPLE TOQUE EN EL OFUDA) -->
+    <div class="secret-overlay" id="secret-gate-overlay" aria-hidden="true">
+        <div class="secret-gate-box">
+            <span class="secret-gate-symbol">狐</span>
+            <input type="password" class="secret-input" id="secret-key-input" autocomplete="off" spellcheck="false" aria-label="Sello">
+            <div class="secret-gate-actions">
+                <button type="button" class="secret-btn" id="secret-unlock-btn">Invocar</button>
+                <button type="button" class="secret-btn secret-btn-ghost" id="secret-close-gate">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SANTUARIO INTERIOR OCULTO -->
+    <div class="secret-overlay" id="secret-sanctuary-overlay" aria-hidden="true">
+        <div class="sanctuary-chamber">
+            <div class="sanctuary-deity-frame">
+                <img src="img/huxian.png" alt="">
+            </div>
+            <h2 class="sanctuary-title" id="sanctuary-name"></h2>
+            <p class="sanctuary-subtitle" id="sanctuary-epithet"></p>
+            <div class="sanctuary-divider"></div>
+            <p class="sanctuary-vow" id="sanctuary-vow"></p>
+            <button type="button" class="secret-btn secret-btn-ghost" id="secret-close-sanctuary">Sellar Altar</button>
+        </div>
+    </div>
+
     <!-- SCRIPT PARA LA LINTERNA EN LA CUEVA -->
     <script>
         const heroMedia = document.querySelector('.hero-media');
@@ -191,7 +408,7 @@
             moveLight(e.touches[0].clientX, e.touches[0].clientY);
         });
     </script>
-<!-- SCRIPT PARA DESPLAZAMIENTO DEL PANTEÓN -->
+
     <!-- SCRIPT PARA DESPLAZAMIENTO MINIMALISTA DEL PANTEÓN -->
     <script>
         const track = document.getElementById('pantheon-track');
@@ -221,6 +438,76 @@
                 dots[1].classList.toggle('active', isAtEnd);
             });
         }
+    </script>
+
+    <!-- SCRIPT DEL SANTUARIO CIFRADO -->
+    <script>
+        (function() {
+            const ofuda = document.getElementById('koishiro-ofuda');
+            const gateOverlay = document.getElementById('secret-gate-overlay');
+            const sanctuaryOverlay = document.getElementById('secret-sanctuary-overlay');
+            const keyInput = document.getElementById('secret-key-input');
+            const unlockBtn = document.getElementById('secret-unlock-btn');
+            const closeGateBtn = document.getElementById('secret-close-gate');
+            const closeSanctuaryBtn = document.getElementById('secret-close-sanctuary');
+
+            // Datos rituales codificados (clave: 胡仙娘娘)
+            const _k = "6IOh5LuZ5aiY5aiY";
+            const _t = "6IOh5LuZ5aiY5aiY";
+            const _e = "SHV4aWFuIE5pYW5nbmlhbmc=";
+            const _v = "wqtUZXNpcywgY3VlcnBvIHkgZXNww61yaXR1IGVuY2VuZGlkb3MgY29tbyBvZnJlbmRhLiBHdWFyZG8gZXN0ZSB2b3RvIGVuIGVsIHNpbGVuY2lvIGRlbCBhbHRhcjogbWUgY29udmVydGlyw6kgZW4gZWwga2l0c3VuZSBkb3JhZG8geSwgY3VhbmRvIGVsIHRpZW1wbyBzZSBjdW1wbGEsIGxsZWdhcsOpIGhhc3RhIHR1IHRlbXBsbyBlbiBDaGluYSBwYXJhIGhvbnJhciB0dSBndcOtYS7Ctw==";
+
+            function decodeUTF8(b64) {
+                return decodeURIComponent(escape(window.atob(b64)));
+            }
+
+            let tapCount = 0;
+            let tapTimer = null;
+
+            ofuda.addEventListener('click', () => {
+                tapCount++;
+                clearTimeout(tapTimer);
+                if (tapCount >= 3) {
+                    tapCount = 0;
+                    keyInput.value = '';
+                    gateOverlay.classList.add('active');
+                    setTimeout(() => keyInput.focus(), 120);
+                } else {
+                    tapTimer = setTimeout(() => { tapCount = 0; }, 750);
+                }
+            });
+
+            function verifySeal() {
+                const entered = keyInput.value.trim();
+                if (entered === decodeUTF8(_k)) {
+                    gateOverlay.classList.remove('active');
+                    document.getElementById('sanctuary-name').textContent = decodeUTF8(_t);
+                    document.getElementById('sanctuary-epithet').textContent = decodeUTF8(_e);
+                    document.getElementById('sanctuary-vow').textContent = decodeUTF8(_v);
+                    sanctuaryOverlay.classList.add('active');
+                    keyInput.value = '';
+                } else {
+                    keyInput.classList.add('shake');
+                    setTimeout(() => keyInput.classList.remove('shake'), 450);
+                    keyInput.value = '';
+                }
+            }
+
+            unlockBtn.addEventListener('click', verifySeal);
+            keyInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') verifySeal();
+                if (e.key === 'Escape') gateOverlay.classList.remove('active');
+            });
+
+            closeGateBtn.addEventListener('click', () => {
+                gateOverlay.classList.remove('active');
+                keyInput.value = '';
+            });
+
+            closeSanctuaryBtn.addEventListener('click', () => {
+                sanctuaryOverlay.classList.remove('active');
+            });
+        })();
     </script>
 </body>
 </html>
