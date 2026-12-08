@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trayectoria — Lexie Koishiro</title>
+    <title>Trayectoria &amp; Grimorio — Lexie Koishiro</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Yuji+Syuku&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
 </head>
 <body class="trayectoria-page">
 
-    <!-- BARRA DE NAVEGACIÓN IDÉNTICA A INDEX Y DEIDADES -->
+    <!-- BARRA DE NAVEGACIÓN -->
     <header class="navbar" id="navbar">
         <div class="nav-container">
             <a href="index.html" class="brand-box">
@@ -35,90 +35,294 @@
     </header>
 
     <main class="trayectoria-main">
-        <!-- CABECERA EDITORIAL -->
+
+        <!-- CABECERA DEL GRIMORIO -->
         <section class="trayectoria-hero">
-            <p class="trayectoria-kicker">ARCHIVO CRONOLÓGICO // CUERPO, MEMORIA &amp; RITO</p>
+            <p class="trayectoria-kicker">ARS GOETIA ESCÉNICA // ASCENSO HACIA LA SOBERANÍA</p>
             <h1 class="trayectoria-title">Trayectoria</h1>
             <p class="trayectoria-lead">
-                Bitácora escénica de piezas de performance, burlesque ritual, laboratorio corporal y presentaciones en espacios culturales e independientes de la Ciudad de México.
+                Cada pieza encarnada, curaduría y publicación despierta un espíritu de la legión. Setenta y dos grados separan el rito inicial de la corona del Rey Paimon.
             </p>
+        </section>
 
-            <!-- FILTROS DE ARCHIVO -->
-            <div class="archive-filters" role="tablist" aria-label="Filtrar trayectoria">
-                <button class="filter-btn active" data-filter="all">TODO EL ARCHIVO</button>
-                <button class="filter-btn" data-filter="2026">2026</button>
-                <button class="filter-btn" data-filter="2025">2025</button>
-                <button class="filter-btn" data-filter="2024">2024</button>
-                <button class="filter-btn" data-filter="formacion">FORMACIÓN &amp; LABORATORIOS</button>
+        <!-- BÓVEDA DE LOS 72 SELLOS GOÉTICOS Y TRONO DE PAIMON -->
+        <section class="goetia-vault" aria-label="Progreso de los 72 Sellos de la Goetia">
+            <div class="vault-header">
+                <div class="vault-status">
+                    <span class="vault-label">LEGIÓN CONQUISTADA</span>
+                    <div class="vault-counter">
+                        <strong id="sealsUnlockedCount">44</strong>
+                        <span>/ 72 SELLOS</span>
+                    </div>
+                </div>
+
+                <!-- RELICARIO DEL REY PAIMON (VELADO HASTA 72/72) -->
+                <div class="paimon-throne" id="paimonThrone">
+                    <div class="paimon-sigil-ring">
+                        <!-- Sello Geométrico del Rey Paimon (SVG) -->
+                        <svg class="paimon-svg" viewBox="0 0 120 120" aria-hidden="true">
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+                            <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                            <line x1="60" y1="22" x2="60" y2="94" stroke="currentColor" stroke-width="1.6"/>
+                            <line x1="34" y1="44" x2="86" y2="44" stroke="currentColor" stroke-width="1.6"/>
+                            <line x1="42" y1="68" x2="78" y2="68" stroke="currentColor" stroke-width="1.5"/>
+                            <circle cx="60" cy="22" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                            <circle cx="34" cy="44" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                            <circle cx="86" cy="44" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                            <circle cx="42" cy="68" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                            <circle cx="78" cy="68" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M50 94 Q60 104 70 94" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <!-- Imagen oculta del Rey Paimon (se revela al llegar a 72/72) -->
+                        <img src="img/paimon.png" alt="Rey Paimon — Corona Soberana" class="paimon-portrait" onerror="this.style.display='none'">
+                    </div>
+                    <div class="paimon-info">
+                        <span class="paimon-rank">GRADO LXXII • CORONA DEL OESTE</span>
+                        <h3>Rey Paimon</h3>
+                        <p id="paimonVowText">
+                            Sello en vigilia (<span id="paimonPercent">61%</span> revelado). El trono aguarda la conquista de los 72 grados escénicos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BARRA DE ASCENSIÓN -->
+            <div class="ascension-bar-wrap">
+                <div class="ascension-bar-fill" id="ascensionBarFill" style="width: 61%;"></div>
+            </div>
+
+            <!-- RETÍCULA DE LOS 72 ESPÍRITUS -->
+            <div class="goetia-grid" id="goetiaGrid" aria-label="Matriz de 72 espíritus"></div>
+
+            <!-- VISOR DE DETALLE AL TOCAR UN ESPÍRITU -->
+            <div class="spirit-inspector" id="spiritInspector">
+                <span class="inspector-tag">SELECCIONA UN SELLO DE LA LEGIÓN</span>
+                <p>Toca cualquiera de los 72 sellos para consultar su rango goético y el hito de trayectoria que lo despertó.</p>
             </div>
         </section>
 
-        <!-- LÍNEA DE TIEMPO RITUAL -->
-        <section class="timeline-section" aria-label="Cronología de obras y presentaciones">
+        <!-- FILTROS DE ARCHIVO CRONOLÓGICO -->
+        <section class="archive-controls">
+            <div class="archive-filters" role="tablist" aria-label="Filtrar trayectoria">
+                <button class="filter-btn active" data-filter="all">TODO EL ARCHIVO</button>
+                <button class="filter-btn" data-filter="curaduria">PROYECTOS CURATORIALES</button>
+                <button class="filter-btn" data-filter="performance">PERFORMANCE EN VIVO</button>
+                <button class="filter-btn" data-filter="publicacion">PUBLICACIONES</button>
+                <button class="filter-btn" data-filter="colectivo">COLECTIVOS</button>
+                <button class="filter-btn" data-filter="tezcatlipoca">TEZCATLIPOCA</button>
+                <button class="filter-btn" data-filter="ishtar">ISHTAR</button>
+            </div>
+        </section>
+
+        <!-- LÍNEA DE TIEMPO CURATORIAL Y ESCÉNICA -->
+        <section class="timeline-section" aria-label="Cronología de obras, curadurías y publicaciones">
             <div class="timeline-line">
 
-                <!-- HITO 2026 -->
-                <article class="timeline-item" data-category="2026">
+                <!-- 1. VIOLENCIA CEGADA, MUERTE ANESTESIADA (2026) -->
+                <article class="timeline-item" data-tags="2026 curaduria tezcatlipoca" data-seals="6" data-title="Violencia Cegada, Muerte Anestesiada (2026)">
                     <div class="timeline-marker">
                         <span class="timeline-year">2026</span>
                         <span class="timeline-dot"></span>
                     </div>
                     <div class="timeline-card">
                         <div class="card-meta-row">
-                            <span class="card-venue">CDMX • ENCUENTRO DE ARTE ACCIÓN</span>
-                            <span class="card-tag tag-tezcatlipoca">UMBRAL: TEZCATLIPOCA</span>
+                            <span class="card-venue">GALERÍA CANALLA • NEZAHUALCÓYOTL, EDOMEX</span>
+                            <div class="card-badges">
+                                <span class="seal-gain">+6 SELLOS</span>
+                                <span class="card-tag tag-curaduria">PROYECTO CURATORIAL</span>
+                            </div>
                         </div>
-                        <h2>Mayahuel</h2>
-                        <p class="card-discipline">Performance ritual • Contención física y materia orgánica</p>
+                        <h2>Violencia Cegada, Muerte Anestesiada</h2>
+                        <p class="card-discipline">Gestor y director del proyecto • Ciclo de 8 piezas (6 performances, instalación sonora y cabaret sonidero)</p>
                         <p class="card-desc">
-                            Intervención corporal con pencas y fibras de maguey en espacio público. Exploración sobre la extracción, la raíz telúrica y la resistencia del cuerpo frente a la herida colonial.
+                            Dirección y gestión curatorial de un ciclo escénico enfocado en descentralizar y llevar las artes corporales y el cabaret experimental hacia la periferia del Estado de México.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 2. GITANA (2026) -->
+                <article class="timeline-item" data-tags="2026 performance ishtar" data-seals="2" data-title="Gitana (2026)">
+                    <div class="timeline-marker">
+                        <span class="timeline-year">2026</span>
+                        <span class="timeline-dot"></span>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="card-meta-row">
+                            <span class="card-venue">GALERÍA CANALLA • NEZAHUALCÓYOTL, EDOMEX</span>
+                            <div class="card-badges">
+                                <span class="seal-gain">+2 SELLOS</span>
+                                <span class="card-tag tag-ishtar">UMBRAL: ISHTAR</span>
+                            </div>
+                        </div>
+                        <h2>Gitana</h2>
+                        <p class="card-discipline">Performance en vivo</p>
+                        <p class="card-desc">
+                            Acción escénica presentada en Galería Canalla, explorando el cuerpo errante, el oráculo encarnado y la presencia ritual.
+                        </p>
+                        <a href="ishtar.html" class="card-link">EXPLORAR UMBRAL ISHTAR →</a>
+                    </div>
+                </article>
+
+                <!-- 3. NIGREDO (2026) -->
+                <article class="timeline-item" data-tags="2026 performance tezcatlipoca" data-seals="2" data-title="Nigredo (2026)">
+                    <div class="timeline-marker">
+                        <span class="timeline-year">2026</span>
+                        <span class="timeline-dot"></span>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="card-meta-row">
+                            <span class="card-venue">CENTRO CULTURAL LA PIRÁMIDE • CDMX</span>
+                            <div class="card-badges">
+                                <span class="seal-gain">+2 SELLOS</span>
+                                <span class="card-tag tag-tezcatlipoca">UMBRAL: TEZCATLIPOCA</span>
+                            </div>
+                        </div>
+                        <h2>Nigredo</h2>
+                        <p class="card-discipline">Performance en vivo • Gestionado por la colectiva Jacarandas y Violetas</p>
+                        <p class="card-desc">
+                            Pieza performática centrada en la primera fase alquímica de disolución y oscuridad: el descenso a la materia prima del cuerpo en el Centro Cultural La Pirámide.
+                        </p>
+                        <a href="tezcatlipoca.html" class="card-link">EXPLORAR UMBRAL TEZCATLIPOCA →</a>
+                    </div>
+                </article>
+
+                <!-- 4. TEZCATLIPOCA: RITUALES DEL CAOS (2025) -->
+                <article class="timeline-item" data-tags="2025 curaduria tezcatlipoca" data-seals="10" data-title="Tezcatlipoca: Rituales del caos (2025)">
+                    <div class="timeline-marker">
+                        <span class="timeline-year">2025</span>
+                        <span class="timeline-dot"></span>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="card-meta-row">
+                            <span class="card-venue">MUSEO UNAM HOY • CIUDAD DE MÉXICO</span>
+                            <div class="card-badges">
+                                <span class="seal-gain">+10 SELLOS</span>
+                                <span class="card-tag tag-curaduria">CURADURÍA EN MUSEO</span>
+                            </div>
+                        </div>
+                        <h2>Tezcatlipoca: Rituales del caos</h2>
+                        <p class="card-discipline">Gestor y director del proyecto • Ciclo de 8 piezas performáticas</p>
+                        <p class="card-desc">
+                            Curaduría y dirección general en el Museo UNAM Hoy de un ciclo compuesto por ocho piezas enfocadas en ritualidad contemporánea, memoria prehispánica y caos simbólico.
+                        </p>
+                        <a href="tezcatlipoca.html" class="card-link">VER ARCHIVO DE TEZCATLIPOCA →</a>
+                    </div>
+                </article>
+
+                <!-- 5. VAMPIRISMO DE ARASHK (2025) -->
+                <article class="timeline-item" data-tags="2025 performance ishtar" data-seals="2" data-title="Vampirismo de Arashk (2025)">
+                    <div class="timeline-marker">
+                        <span class="timeline-year">2025</span>
+                        <span class="timeline-dot"></span>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="card-meta-row">
+                            <span class="card-venue">CENTRO COMUNITARIO MANOS AMIGUEX • CDMX</span>
+                            <div class="card-badges">
+                                <span class="seal-gain">+2 SELLOS</span>
+                                <span class="card-tag tag-ishtar">UMBRAL: ISHTAR</span>
+                            </div>
+                        </div>
+                        <h2>Vampirismo de Arashk</h2>
+                        <p class="card-discipline">Performance en vivo</p>
+                        <p class="card-desc">
+                            Acción escénica en torno al deseo, la sed ritual y el mito oscuro presentada en el Centro Comunitario Manos Amiguex.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 6. ZORROS Y NAHUALES (2024 - ACTUAL) -->
+                <article class="timeline-item" data-tags="2024 2025 2026 colectivo tezcatlipoca" data-seals="4" data-title="Colectivo Zorros y Nahuales (2024–actual)">
+                    <div class="timeline-marker">
+                        <span class="timeline-year">2024–26</span>
+                        <span class="timeline-dot"></span>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="card-meta-row">
+                            <span class="card-venue">CIUDAD DE MÉXICO • DIRECCIÓN COLECTIVA</span>
+                            <div class="card-badges">
+                                <span class="seal-gain">+4 SELLOS</span>
+                                <span class="card-tag tag-colectivo">COLECTIVO</span>
+                            </div>
+                        </div>
+                        <h2>Zorros y Nahuales</h2>
+                        <p class="card-discipline">Co-fundador y director</p>
+                        <p class="card-desc">
+                            Colectivo interdisciplinario que integra prácticas corporales, ritualidad escénica y gestión cultural desde el performance contemporáneo.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 7. TEZCATLIPOCA NEAPANTLAMI (2024) -->
+                <article class="timeline-item" data-tags="2024 performance tezcatlipoca" data-seals="8" data-title="Tezcatlipoca Neapantlami (2024)">
+                    <div class="timeline-marker">
+                        <span class="timeline-year">2024</span>
+                        <span class="timeline-dot"></span>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="card-meta-row">
+                            <span class="card-venue">MUSEO UNAM HOY • CIUDAD DE MÉXICO</span>
+                            <div class="card-badges">
+                                <span class="seal-gain">+8 SELLOS</span>
+                                <span class="card-tag tag-tezcatlipoca">MUSEO • TEZCATLIPOCA</span>
+                            </div>
+                        </div>
+                        <h2>Tezcatlipoca Neapantlami</h2>
+                        <p class="card-discipline">Performance colectivo</p>
+                        <p class="card-desc">
+                            Intervención performática colectiva en el Museo UNAM Hoy sobre el estado liminal del <em>nepantla</em>: habitar la grieta entre mundos y memorias.
                         </p>
                         <a href="tezcatlipoca.html" class="card-link">VER REGISTRO EN TEZCATLIPOCA →</a>
                     </div>
                 </article>
 
-                <!-- HITO 2025 (DIONISIO) -->
-                <article class="timeline-item" data-category="2025">
+                <!-- 8. TIAMAT, MADRE DUAL, MADRE CAOS (2024) -->
+                <article class="timeline-item" data-tags="2024 publicacion ishtar" data-seals="6" data-title="Tiamat, madre dual, madre caos (2024)">
                     <div class="timeline-marker">
-                        <span class="timeline-year">2025</span>
+                        <span class="timeline-year">2024</span>
                         <span class="timeline-dot"></span>
                     </div>
                     <div class="timeline-card">
                         <div class="card-meta-row">
-                            <span class="card-venue">CDMX • CABARET &amp; FORO INDEPENDIENTE</span>
-                            <span class="card-tag tag-dionysos">UMBRAL: DIONISIO</span>
+                            <span class="card-venue">REVISTA PLATAFORMA UNAM • UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO</span>
+                            <div class="card-badges">
+                                <span class="seal-gain">+6 SELLOS</span>
+                                <span class="card-tag tag-publicacion">PUBLICACIÓN UNAM</span>
+                            </div>
                         </div>
-                        <h2>Endon Dyonison</h2>
-                        <p class="card-discipline">Burlesque ritual • Danza trance y presencia escénica</p>
+                        <h2>Tiamat, madre dual, madre caos</h2>
+                        <p class="card-discipline">Videoperformance seleccionado para publicación • Artículo «Memorial de una pérdida (familiar)»</p>
                         <p class="card-desc">
-                            Pieza de cabaret oscuro centrada en el despojo de la máscara social, el goce disidente y la embriaguez mística como acto político sobre el escenario.
+                            Pieza audiovisual publicada en la revista <em>Plataforma UNAM</em>, abordando el duelo familiar, el origen abisal de Tiamat y la transmutación del dolor en imagen ritual.
                         </p>
-                        <a href="dionysos.html" class="card-link">VER REGISTRO EN DIONISIO →</a>
                     </div>
                 </article>
 
-                <!-- HITO 2025 (ISHTAR) -->
-                <article class="timeline-item" data-category="2025">
+                <!-- 9. REPERFORMANCE DE VOCES DE LA MUERTE Y EL VIENTO (2024) -->
+                <article class="timeline-item" data-tags="2024 performance tezcatlipoca" data-seals="2" data-title="Reperformance: Voces de la muerte y el viento (2024)">
                     <div class="timeline-marker">
-                        <span class="timeline-year">2025</span>
+                        <span class="timeline-year">2024</span>
                         <span class="timeline-dot"></span>
                     </div>
                     <div class="timeline-card">
                         <div class="card-meta-row">
-                            <span class="card-venue">CDMX • NOCHE DE PERFORMANCE Y BURLESQUE</span>
-                            <span class="card-tag tag-ishtar">UMBRAL: ISHTAR</span>
+                            <span class="card-venue">FARO ORIENTE • CIUDAD DE MÉXICO</span>
+                            <div class="card-badges">
+                                <span class="seal-gain">+2 SELLOS</span>
+                                <span class="card-tag tag-tezcatlipoca">UMBRAL: TEZCATLIPOCA</span>
+                            </div>
                         </div>
-                        <h2>Descenso por las Siete Puertas</h2>
-                        <p class="card-discipline">Performance • Erotismo sagrado y teatralidad</p>
+                        <h2>Reperformance de Voces de la muerte y el viento</h2>
+                        <p class="card-discipline">Performance en vivo • En el marco de Ohtli Mictlan</p>
                         <p class="card-desc">
-                            Relectura escénica del mito mesopotámico de Inanna/Ishtar: el desprendimiento sucesivo de ornamentos y armaduras hasta revelar la vulnerabilidad soberana del cuerpo.
+                            Reactivación escénica en FARO Oriente dentro del encuentro <em>Ohtli Mictlan</em>, profundizando en el diálogo corporal con la muerte y el viento.
                         </p>
-                        <a href="ishtar.html" class="card-link">VER REGISTRO EN ISHTAR →</a>
+                        <a href="tezcatlipoca.html" class="card-link">VER REGISTRO EN TEZCATLIPOCA →</a>
                     </div>
                 </article>
 
-                <!-- HITO 2024 (TEZCATLIPOCA) -->
-                <article class="timeline-item" data-category="2024">
+                <!-- 10. VOCES DE LA MUERTE Y EL VIENTO (2024) -->
+                <article class="timeline-item" data-tags="2024 performance tezcatlipoca" data-seals="2" data-title="Voces de la muerte y el viento (2024)">
                     <div class="timeline-marker">
                         <span class="timeline-year">2024</span>
                         <span class="timeline-dot"></span>
@@ -126,66 +330,51 @@
                     <div class="timeline-card">
                         <div class="card-meta-row">
                             <span class="card-venue">FARO ARAGÓN • CIUDAD DE MÉXICO</span>
-                            <span class="card-tag tag-tezcatlipoca">UMBRAL: TEZCATLIPOCA</span>
+                            <div class="card-badges">
+                                <span class="seal-gain">+2 SELLOS</span>
+                                <span class="card-tag tag-tezcatlipoca">UMBRAL: TEZCATLIPOCA</span>
+                            </div>
                         </div>
                         <h2>Voces de la muerte y el viento</h2>
-                        <p class="card-discipline">Performance escénico • Copal, plumaje y trance sonoro</p>
+                        <p class="card-discipline">Performance en vivo • Evento «Caminando entre los muertos» y exposición fotográfica Ohtli Mictlan (Colectivo Daymosycanela)</p>
                         <p class="card-desc">
-                            Acción ritual presentada en FARO Aragón donde el humo del copal, el movimiento convulsivo y la memoria prehispánica invocan el espejo humeante de Tezcatlipoca.
+                            Acción ritual con copal, plumaje y trance físico presentada en FARO Aragón como parte de la exposición fotográfica <em>Ohtli Mictlan</em>.
                         </p>
                         <a href="tezcatlipoca.html" class="card-link">VER REGISTRO EN TEZCATLIPOCA →</a>
                     </div>
                 </article>
 
-                <!-- HITO FORMACIÓN / LABORATORIO -->
-                <article class="timeline-item" data-category="formacion">
-                    <div class="timeline-marker">
-                        <span class="timeline-year">2023–25</span>
-                        <span class="timeline-dot"></span>
-                    </div>
-                    <div class="timeline-card">
-                        <div class="card-meta-row">
-                            <span class="card-venue">CDMX • INVESTIGACIÓN CONTINUA</span>
-                            <span class="card-tag">FORMACIÓN &amp; LABORATORIO</span>
-                        </div>
-                        <h2>Entrenamiento en Arte Acción, Burlesque y Cuerpo Ritual</h2>
-                        <p class="card-discipline">Seminarios, laboratorios de presencia y creación interdisciplinaria</p>
-                        <p class="card-desc">
-                            Investigación práctica en danza contemporánea, teatro físico, estética cyber-pagana, cabaret burlesque y simbología comparada (Mesoamérica, Grecia antigua y Mesopotamia).
-                        </p>
-                    </div>
-                </article>
-
             </div>
         </section>
 
-        <!-- BLOQUE DE EJES DE INVESTIGACIÓN Y COLABORACIÓN -->
-        <section class="dossier-grid" aria-label="Ejes de trabajo y dossier">
+        <!-- CIERRE DE DOSSIER Y BOOKING -->
+        <section class="dossier-grid" aria-label="Curaduría y contacto">
             <div class="dossier-box">
-                <span class="dossier-label">EJES ESCÉNICOS</span>
-                <h3>Líneas de Creación</h3>
+                <span class="dossier-label">PRÁCTICA ESCÉNICA Y CURADURÍA</span>
+                <h3>Ejes de Trabajo</h3>
                 <ul>
-                    <li><strong>Arte Acción &amp; Performance Ritual:</strong> Piezas de duración, contención física y trabajo con elementos orgánicos (copal, maguey, vino, velas).</li>
-                    <li><strong>Burlesque Oscuro &amp; Cabaret:</strong> Dramaturgia del despojo, seducción ritual y subversiones de género.</li>
-                    <li><strong>Mitología Encarnada:</strong> Traducción corporal de arquetipos antiguos hacia una estética contemporánea y lúdica.</li>
+                    <li><strong>Performance Ritual &amp; Arte Acción:</strong> Cuerpo liminal, mitología comparada, copal, materia orgánica y contención física.</li>
+                    <li><strong>Gestión Cultural &amp; Dirección:</strong> Curaduría de ciclos escénicos en museos universitarios y espacios independientes de periferia.</li>
+                    <li><strong>Cabaret &amp; Burlesque Experimental:</strong> Dramaturgia del despojo, erotismo sagrado y estética cyber-pagana.</li>
                 </ul>
             </div>
 
             <div class="dossier-box">
-                <span class="dossier-label">PROGRAMACIÓN &amp; PRENSA</span>
-                <h3>Curaduría y Dossier</h3>
+                <span class="dossier-label">PROGRAMACIÓN &amp; ALIANZAS</span>
+                <h3>Cartelera y Contacto</h3>
                 <p>
-                    Disponible para festivales de performance, ciclos de cabaret y burlesque, residencias artísticas, exposiciones vivas y colaboraciones fotográficas o audiovisuales.
+                    Disponible para festivales, ciclos de performance, residencias artísticas, curadurías colaborativas y funciones de cabaret.
                 </p>
                 <div class="dossier-actions">
                     <a href="eventos.html" class="btn-ritual-outline">VER PRÓXIMOS EVENTOS →</a>
-                    <a href="index.html#contacto" class="btn-ritual-solid">SOLICITAR DOSSIER / BOOKING</a>
+                    <a href="index.html#contacto" class="btn-ritual-solid">CONTACTAR / BOOKING</a>
                 </div>
             </div>
         </section>
+
     </main>
 
-    <!-- PIE DE PÁGINA IDÉNTICO AL DE INDEX -->
+    <!-- PIE DE PÁGINA -->
     <footer class="footer">
         <div class="footer-content">
             <p>© 2026 Lexie Koishiro — Todos los derechos reservados.</p>
@@ -197,8 +386,9 @@
         </div>
     </footer>
 
-    <!-- SCRIPT DE MENÚ MÓVIL, AUTO-HIDE NAVBAR Y FILTROS -->
+    <!-- LÓGICA DE GRIMORIO DE LOS 72 GOÉTICOS, PAIMON Y FILTROS -->
     <script>
+        // Menú móvil y Auto-Hide Navbar
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const navDrawer = document.getElementById('navDrawer');
         if (mobileMenuBtn && navDrawer) {
@@ -221,9 +411,153 @@
             lastScrollY = currentScrollY;
         }, { passive: true });
 
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const timelineItems = document.querySelectorAll('.timeline-item');
+        // Los 72 Espíritus de la Ars Goetia (Lemegeton)
+        const goetiaSpirits = [
+            { num: "I", name: "Bael", rank: "Rey" },
+            { num: "II", name: "Agares", rank: "Duque" },
+            { num: "III", name: "Vassago", rank: "Príncipe" },
+            { num: "IV", name: "Samigina", rank: "Marqués" },
+            { num: "V", name: "Marbas", rank: "Presidente" },
+            { num: "VI", name: "Valefor", rank: "Duque" },
+            { num: "VII", name: "Amon", rank: "Marqués" },
+            { num: "VIII", name: "Barbatos", rank: "Duque" },
+            { num: "IX", name: "Paimon", rank: "Rey • Guía del Oeste", isGuide: true },
+            { num: "X", name: "Buer", rank: "Presidente" },
+            { num: "XI", name: "Gusion", rank: "Duque" },
+            { num: "XII", name: "Sitri", rank: "Príncipe" },
+            { num: "XIII", name: "Beleth", rank: "Rey" },
+            { num: "XIV", name: "Leraje", rank: "Marqués" },
+            { num: "XV", name: "Eligos", rank: "Duque" },
+            { num: "XVI", name: "Zepar", rank: "Duque" },
+            { num: "XVII", name: "Botis", rank: "Presidente" },
+            { num: "XVIII", name: "Bathin", rank: "Duque" },
+            { num: "XIX", name: "Sallos", rank: "Duque" },
+            { num: "XX", name: "Purson", rank: "Rey" },
+            { num: "XXI", name: "Marax", rank: "Conde" },
+            { num: "XXII", name: "Ipos", rank: "Príncipe" },
+            { num: "XXIII", name: "Aim", rank: "Duque" },
+            { num: "XXIV", name: "Naberius", rank: "Marqués" },
+            { num: "XXV", name: "Glasya-Labolas", rank: "Presidente" },
+            { num: "XXVI", name: "Bune", rank: "Duque" },
+            { num: "XXVII", name: "Ronove", rank: "Marqués" },
+            { num: "XXVIII", name: "Berith", rank: "Duque" },
+            { num: "XXIX", name: "Astaroth", rank: "Duque" },
+            { num: "XXX", name: "Forneus", rank: "Marqués" },
+            { num: "XXXI", name: "Foras", rank: "Presidente" },
+            { num: "XXXII", name: "Asmoday", rank: "Rey" },
+            { num: "XXXIII", name: "Gaap", rank: "Príncipe" },
+            { num: "XXXIV", name: "Furfur", rank: "Conde" },
+            { num: "XXXV", name: "Marchosias", rank: "Marqués" },
+            { num: "XXXVI", name: "Stolas", rank: "Príncipe" },
+            { num: "XXXVII", name: "Phenex", rank: "Marqués" },
+            { num: "XXXVIII", name: "Halphas", rank: "Conde" },
+            { num: "XXXIX", name: "Malphas", rank: "Presidente" },
+            { num: "XL", name: "Raum", rank: "Conde" },
+            { num: "XLI", name: "Focalor", rank: "Duque" },
+            { num: "XLII", name: "Vepar", rank: "Duque" },
+            { num: "XLIII", name: "Sabnock", rank: "Marqués" },
+            { num: "XLIV", name: "Shax", rank: "Marqués" },
+            { num: "XLV", name: "Vine", rank: "Rey" },
+            { num: "XLVI", name: "Bifrons", rank: "Conde" },
+            { num: "XLVII", name: "Uvall", rank: "Duque" },
+            { num: "XLVIII", name: "Haagenti", rank: "Presidente" },
+            { num: "XLIX", name: "Crocell", rank: "Duque" },
+            { num: "L", name: "Furcas", rank: "Caballero" },
+            { num: "LI", name: "Balam", rank: "Rey" },
+            { num: "LII", name: "Alloces", rank: "Duque" },
+            { num: "LIII", name: "Camio", rank: "Presidente" },
+            { num: "LIV", name: "Murmur", rank: "Duque" },
+            { num: "LV", name: "Orobas", rank: "Príncipe" },
+            { num: "LVI", name: "Gremory", rank: "Duque" },
+            { num: "LVII", name: "Ose", rank: "Presidente" },
+            { num: "LVIII", name: "Amy", rank: "Presidente" },
+            { num: "LIX", name: "Oriax", rank: "Marqués" },
+            { num: "LX", name: "Vapula", rank: "Duque" },
+            { num: "LXI", name: "Zagan", rank: "Rey" },
+            { num: "LXII", name: "Valac", rank: "Presidente" },
+            { num: "LXIII", name: "Andras", rank: "Marqués" },
+            { num: "LXIV", name: "Haures", rank: "Duque" },
+            { num: "LXV", name: "Andrealphus", rank: "Marqués" },
+            { num: "LXVI", name: "Cimejes", rank: "Marqués" },
+            { num: "LXVII", name: "Amdusias", rank: "Duque" },
+            { num: "LXVIII", name: "Belial", rank: "Rey" },
+            { num: "LXIX", name: "Decarabia", rank: "Marqués" },
+            { num: "LXX", name: "Seere", rank: "Príncipe" },
+            { num: "LXXI", name: "Dantalion", rank: "Duque" },
+            { num: "LXXII", name: "Rey Paimon • La Corona", rank: "Soberanía Conquistada", isCrown: true }
+        ];
 
+        // Calcular puntos totales y mapear qué hito desbloquea cada sello (en orden cronológico)
+        const timelineItems = Array.from(document.querySelectorAll('.timeline-item'));
+        const chronologicalItems = [...timelineItems].reverse();
+        const spiritSourceMap = [];
+
+        chronologicalItems.forEach(item => {
+            const pts = parseInt(item.dataset.seals || '0', 10);
+            const title = item.dataset.title || 'Hito Escénico';
+            for (let i = 0; i < pts; i++) {
+                if (spiritSourceMap.length < 72) {
+                    spiritSourceMap.push(title);
+                }
+            }
+        });
+
+        const totalUnlocked = Math.min(72, spiritSourceMap.length);
+        const percent = Math.round((totalUnlocked / 72) * 100);
+
+        document.getElementById('sealsUnlockedCount').textContent = totalUnlocked;
+        document.getElementById('paimonPercent').textContent = `${percent}%`;
+        document.getElementById('ascensionBarFill').style.width = `${percent}%`;
+
+        // Revelar el Trono de Paimon si se alcanzan los 72 sellos
+        const paimonThrone = document.getElementById('paimonThrone');
+        if (totalUnlocked >= 72) {
+            paimonThrone.classList.add('is-crowned');
+            document.getElementById('paimonVowText').innerHTML =
+                '<strong>CORONA CONQUISTADA (72/72):</strong> Los setenta y dos sellos han respondido. El Rey Paimon regresa al trono.';
+        }
+
+        // Construir la retícula de 72 celdas
+        const goetiaGrid = document.getElementById('goetiaGrid');
+        const spiritInspector = document.getElementById('spiritInspector');
+
+        goetiaSpirits.forEach((spirit, idx) => {
+            const isUnlocked = idx < totalUnlocked;
+            const cell = document.createElement('button');
+            cell.type = 'button';
+            cell.className = 'spirit-cell' +
+                (isUnlocked ? ' unlocked' : ' locked') +
+                (spirit.isGuide ? ' is-guide' : '') +
+                (spirit.isCrown ? ' is-crown' : '');
+
+            cell.innerHTML = `
+                <span class="spirit-num">${spirit.num}</span>
+                <span class="spirit-glyph">${spirit.isCrown ? '♛' : (isUnlocked ? '✦' : '•')}</span>
+            `;
+
+            cell.addEventListener('click', () => {
+                document.querySelectorAll('.spirit-cell.selected').forEach(c => c.classList.remove('selected'));
+                cell.classList.add('selected');
+
+                if (isUnlocked) {
+                    const sourceTitle = spiritSourceMap[idx];
+                    spiritInspector.innerHTML = `
+                        <span class="inspector-tag unlocked-tag">SELLO ${spirit.num} DESPIERTO // ${spirit.rank.toUpperCase()}</span>
+                        <p><strong>${spirit.name}</strong> — Conquistado mediante: <em>${sourceTitle}</em>.</p>
+                    `;
+                } else {
+                    spiritInspector.innerHTML = `
+                        <span class="inspector-tag locked-tag">SELLO ${spirit.num} VELADO // GRADO ${idx + 1} DE 72</span>
+                        <p><strong>${spirit.isCrown ? 'Trono del Rey Paimon' : spirit.name}</strong> (${spirit.rank}) — Aguarda futuros ritos y obras para romper su sello.</p>
+                    `;
+                }
+            });
+
+            goetiaGrid.appendChild(cell);
+        });
+
+        // Filtros del archivo cronológico
+        const filterBtns = document.querySelectorAll('.filter-btn');
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 filterBtns.forEach(b => b.classList.remove('active'));
@@ -231,7 +565,8 @@
 
                 const filter = btn.dataset.filter;
                 timelineItems.forEach(item => {
-                    if (filter === 'all' || item.dataset.category === filter) {
+                    const tags = (item.dataset.tags || '').split(' ');
+                    if (filter === 'all' || tags.includes(filter)) {
                         item.classList.remove('is-hidden');
                     } else {
                         item.classList.add('is-hidden');
