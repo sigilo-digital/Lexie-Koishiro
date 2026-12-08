@@ -479,3 +479,38 @@ theme-ishtar .totem-aura {
         display: none;
     }
 }
+.ritual-footer {
+    background: #070001;
+    border-top: 1px solid rgba(216, 180, 103, 0.35);
+    padding: 2.2rem 1.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--ivory);
+}
+
+.ritual-footer p {
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.5px;
+}
+
+.ritual-footer .footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.ritual-footer .footer-links a {
+    color: var(--gold);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.ritual-footer .footer-links a:hover {
+    color: var(--gold-bright);
+}
+
+.ritual-footer .footer-links span {
+    color: var(--gold);
+}
