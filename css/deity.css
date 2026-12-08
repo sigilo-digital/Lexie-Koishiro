@@ -389,24 +389,16 @@
 }
 
 /* =========================================================
-   TEMA III: ISHTAR — TERCIOPELO DE TELÓN & DESEO SAGRADO
+   TEMA III: ISHTAR — TERCIOPELO CARMESÍ & DESEO SAGRADO
    ========================================================= */
 .umbral-stage.theme-ishtar {
     background:
-        /* Pliegues verticales sutiles de terciopelo pesado */
-        repeating-linear-gradient(
-            90deg,
-            rgba(0, 0, 0, 0.24) 0px,
-            rgba(165, 8, 32, 0.08) 48px,
-            rgba(0, 0, 0, 0.28) 96px
-        ),
-        /* Iluminación cálida de telón carmesí profundo (sin rosa neón) */
         radial-gradient(
-            ellipse at 25% 48%,
-            rgba(162, 7, 29, 0.92) 0%,
-            rgba(108, 4, 19, 0.95) 45%,
-            rgba(46, 2, 9, 0.98) 78%,
-            #1a0105 100%
+            ellipse at 24% 48%,
+            rgba(168, 8, 32, 0.92) 0%,
+            rgba(112, 4, 20, 0.95) 44%,
+            rgba(46, 2, 9, 0.98) 76%,
+            #160104 100%
         );
 }
 
