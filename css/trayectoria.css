@@ -1,11 +1,10 @@
 /* =========================================================
-   TRAYECTORIA — ARQUITECTURA PERSA SAFÁVIDA & GRIMORIO
+   TRAYECTORIA — SANTUARIO PERSA, CONSTELACIÓN ESTELAR & PROTOCOLO 71
    ========================================================= */
 
 body.trayectoria-page {
     padding-top: 82px;
     background-color: var(--bg-darker);
-    /* Trama geométrica persa (Girih octogonal entrelazada) + atmósfera carmín y obsidiana */
     background-image:
         radial-gradient(circle at 50% 10%, rgba(158, 11, 31, 0.36) 0%, transparent 48%),
         radial-gradient(circle at 50% 62%, rgba(216, 180, 103, 0.05) 0%, transparent 56%),
@@ -24,8 +23,111 @@ body.trayectoria-page {
     clip: rect(0, 0, 0, 0);
 }
 
+/* =========================================================
+   PROTOCOLO 71 SELLOS: GLITCH TOTAL Y TOMA DEL REY PAIMON
+   ========================================================= */
+body.is-glitching {
+    animation: realityGlitch 0.14s infinite;
+    filter: hue-rotate(45deg) contrast(220%) saturate(260%);
+    overflow: hidden;
+}
+
+@keyframes realityGlitch {
+    0%   { transform: translate(0, 0) skew(0deg); }
+    20%  { transform: translate(-8px, 4px) skew(3deg); }
+    40%  { transform: translate(9px, -5px) skew(-4deg); }
+    60%  { transform: translate(-6px, -3px) skew(2deg); }
+    80%  { transform: translate(7px, 5px) skew(-2deg); }
+    100% { transform: translate(0, 0) skew(0deg); }
+}
+
+body.paimon-crowned-lock {
+    overflow: hidden !important;
+}
+
+body.paimon-crowned-lock .navbar,
+body.paimon-crowned-lock .trayectoria-main,
+body.paimon-crowned-lock .footer,
+body.paimon-crowned-lock .floating-sigils-stage,
+body.paimon-crowned-lock .spirit-oracle-modal {
+    display: none !important;
+}
+
+.paimon-takeover-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #030001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.paimon-takeover-screen[hidden] {
+    display: none;
+}
+
+.paimon-revealed-full {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: paimonEmerge 1.4s ease forwards;
+}
+
+@keyframes paimonEmerge {
+    0%   { opacity: 0; transform: scale(1.08); filter: contrast(250%) brightness(1.6); }
+    100% { opacity: 1; transform: scale(1); filter: contrast(105%) brightness(0.92); }
+}
+
+.glitch-noise-layer {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.28) 0px,
+        rgba(0, 0, 0, 0.28) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    pointer-events: none;
+    z-index: 2;
+}
+
+.paimon-revealed-caption {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    text-align: center;
+    background: rgba(5, 0, 1, 0.72);
+    border: 1px solid rgba(216, 180, 103, 0.45);
+    padding: 0.75rem 2rem;
+    backdrop-filter: blur(6px);
+}
+
+.paimon-revealed-caption span {
+    display: block;
+    font-size: 0.62rem;
+    letter-spacing: 3.5px;
+    color: var(--cyber-red);
+    margin-bottom: 0.2rem;
+}
+
+.paimon-revealed-caption strong {
+    font-family: var(--font-title);
+    font-size: 1.55rem;
+    font-weight: 400;
+    letter-spacing: 5px;
+    color: var(--gold-bright);
+}
+
+/* =========================================================
+   CONTENEDOR PRINCIPAL
+   ========================================================= */
 .trayectoria-main {
-    max-width: 1040px;
+    max-width: 920px;
     margin: 0 auto;
     padding: 2.6rem 2rem 5.5rem;
     position: relative;
@@ -33,14 +135,14 @@ body.trayectoria-page {
 }
 
 /* =========================================================
-   SANTUARIO PERSA DEL REY PAIMON (MONUMENTAL + SHAMSEH)
+   SANTUARIO PERSA DEL REY PAIMON
    ========================================================= */
 .persian-sanctuary {
     position: relative;
     text-align: center;
     max-width: 720px;
-    margin: 0 auto 3.5rem;
-    padding: 2.6rem 1rem 1.4rem;
+    margin: 0 auto 3.2rem;
+    padding: 2.6rem 1rem 1.2rem;
 }
 
 .persian-arch-frame {
@@ -68,68 +170,62 @@ body.trayectoria-page {
     margin-bottom: 1.6rem;
 }
 
-/* Medallón Imperial de Paimon (228px) */
 .paimon-monument {
     position: relative;
     z-index: 1;
-    width: 228px;
-    height: 228px;
+    width: 240px;
+    height: 240px;
     margin: 0 auto 1.65rem;
     display: flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
 }
 
-/* Estrella Shamseh Persa de 8 puntas alrededor de Paimon */
-.paimon-shamseh-sq {
+.paimon-shamseh-svg {
     position: absolute;
-    inset: 14px;
-    border: 1px solid rgba(216, 180, 103, 0.42);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: rgba(216, 180, 103, 0.5);
     pointer-events: none;
 }
 
-.paimon-shamseh-sq.sq-one {
-    animation: shamsehClock 54s linear infinite;
+.paimon-shamseh-svg .sq-cw {
+    transform-origin: 120px 120px;
+    animation: svgSpinCW 54s linear infinite;
 }
 
-.paimon-shamseh-sq.sq-two {
-    transform: rotate(45deg);
-    animation: shamsehCounter 54s linear infinite;
+.paimon-shamseh-svg .sq-ccw {
+    transform-origin: 120px 120px;
+    animation: svgSpinCCW 54s linear infinite;
 }
 
-@keyframes shamsehClock {
+.paimon-shamseh-svg .ring-dash {
+    transform-origin: 120px 120px;
+    animation: svgSpinCW 42s linear infinite;
+}
+
+@keyframes svgSpinCW {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
 }
 
-@keyframes shamsehCounter {
+@keyframes svgSpinCCW {
     from { transform: rotate(45deg); }
     to { transform: rotate(-315deg); }
 }
 
-.paimon-astrolabe-ring {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 1.2px solid rgba(216, 180, 103, 0.55);
-    box-shadow: 0 0 46px rgba(216, 180, 103, 0.24), inset 0 0 28px rgba(158, 11, 31, 0.42);
-}
-
-.paimon-astrolabe-ring.inner {
-    inset: 10px;
-    border: 1px dashed rgba(216, 180, 103, 0.4);
-    animation: shamsehClock 42s linear infinite;
-}
-
 .paimon-core {
-    width: 178px;
-    height: 178px;
+    width: 176px;
+    height: 176px;
     border-radius: 50%;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
     background: radial-gradient(circle, rgba(133, 9, 25, 0.48) 0%, rgba(7, 0, 1, 0.97) 78%);
+    box-shadow: 0 0 44px rgba(216, 180, 103, 0.24);
     position: relative;
     z-index: 2;
 }
@@ -145,7 +241,6 @@ body.trayectoria-page {
     width: 120px;
     height: 120px;
     color: var(--gold-bright);
-    filter: drop-shadow(0 0 12px rgba(232, 184, 88, 0.5));
 }
 
 .trayectoria-title {
@@ -168,7 +263,6 @@ body.trayectoria-page {
     color: var(--gold-bright);
     font-style: italic;
     margin-bottom: 0.65rem;
-    letter-spacing: 0.4px;
 }
 
 .trayectoria-subtitle {
@@ -180,7 +274,7 @@ body.trayectoria-page {
 }
 
 /* =========================================================
-   FILTROS CON GEOMETRÍA PERSA BISELADA
+   FILTROS LIMPIOS
    ========================================================= */
 .archive-controls {
     display: flex;
@@ -188,9 +282,9 @@ body.trayectoria-page {
     align-items: center;
     flex-wrap: wrap;
     gap: 1rem;
-    margin-bottom: 2.8rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid rgba(216, 180, 103, 0.24);
+    margin-bottom: 3.4rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid rgba(216, 180, 103, 0.22);
 }
 
 .year-buttons {
@@ -245,170 +339,216 @@ body.trayectoria-page {
 }
 
 /* =========================================================
-   MANUSCRITOS ILUMINADOS PERSAS (MURAQQA) — SIN IMÁGENES, PURA ARQUITECTURA
+   CRONOLOGÍA ESTELAR FLOTANTE (SIN CAJAS NI MARCOS, CON HALOS)
    ========================================================= */
-.folios-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.85rem;
-    margin-bottom: 4.5rem;
-}
-
-.folio-card {
+.astral-timeline {
     position: relative;
-    background:
-        radial-gradient(circle at 50% 0%, rgba(158, 11, 31, 0.24) 0%, transparent 62%),
-        linear-gradient(160deg, rgba(18, 2, 6, 0.92) 0%, rgba(7, 0, 1, 0.97) 100%);
-    border: 1px solid rgba(216, 180, 103, 0.34);
-    /* Esquinas recortadas en ochava persa (octágono arquitectónico) */
-    clip-path: polygon(
-        14px 0, calc(100% - 14px) 0,
-        100% 14px, 100% calc(100% - 14px),
-        calc(100% - 14px) 100%, 14px 100%,
-        0 calc(100% - 14px), 0 14px
-    );
-    padding: 1.95rem 1.9rem 1.65rem;
+    max-width: 740px;
+    margin: 0 auto 5rem;
+    padding-left: 3.2rem;
     display: flex;
     flex-direction: column;
-    text-align: center;
-    cursor: pointer;
-    transition: transform 0.35s ease, background 0.35s ease;
+    gap: 3.1rem;
 }
 
-/* Doble marco caligráfico interior (Jadwal persa) */
-.folio-card::before {
-    content: "";
+/* Eje estelar vertical continuo */
+.astral-axis {
     position: absolute;
-    inset: 7px;
-    border: 1px solid rgba(216, 180, 103, 0.22);
-    clip-path: polygon(
-        10px 0, calc(100% - 10px) 0,
-        100% 10px, 100% calc(100% - 10px),
-        calc(100% - 10px) 100%, 10px 100%,
-        0 calc(100% - 10px), 0 10px
+    left: 11px;
+    top: 0.8rem;
+    bottom: 0.8rem;
+    width: 1px;
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(216, 180, 103, 0.48) 12%,
+        rgba(216, 180, 103, 0.48) 88%,
+        transparent 100%
     );
-    pointer-events: none;
-    transition: border-color 0.35s ease;
 }
 
-.folio-card.is-hidden {
+.astral-node {
+    position: relative;
+    padding: 1.35rem 1.6rem;
+    cursor: pointer;
+    transition: transform 0.35s ease;
+}
+
+.astral-node.is-hidden {
     display: none;
 }
 
-.folio-card:hover,
-.folio-card.is-invoked {
-    transform: translateY(-3px);
-    background:
-        radial-gradient(circle at 50% 0%, rgba(224, 25, 51, 0.32) 0%, transparent 68%),
-        linear-gradient(160deg, rgba(26, 3, 9, 0.96) 0%, rgba(7, 0, 1, 0.99) 100%);
+/* Halo atmosférico flotante (sin bordes duros) */
+.astral-halo {
+    position: absolute;
+    inset: -6px -14px;
+    border-radius: 18px;
+    pointer-events: none;
+    opacity: 0.55;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    z-index: 0;
 }
 
-.folio-card:hover::before,
-.folio-card.is-invoked::before {
-    border-color: var(--gold-bright);
+/* Tonos sutiles diferenciados por tipo de práctica */
+.astral-node.tone-curaduria .astral-halo {
+    background: radial-gradient(ellipse at 25% 50%, rgba(216, 180, 103, 0.13) 0%, rgba(216, 180, 103, 0.03) 55%, transparent 78%);
 }
 
-/* Cartucho Superior Persa (Toranj) */
-.folio-ornament-header {
+.astral-node.tone-performance .astral-halo {
+    background: radial-gradient(ellipse at 25% 50%, rgba(196, 18, 44, 0.19) 0%, rgba(133, 9, 25, 0.05) 55%, transparent 78%);
+}
+
+.astral-node.tone-editorial .astral-halo {
+    background: radial-gradient(ellipse at 25% 50%, rgba(247, 241, 232, 0.09) 0%, rgba(216, 180, 103, 0.03) 55%, transparent 78%);
+}
+
+.astral-node:hover .astral-halo,
+.astral-node.is-invoked .astral-halo {
+    opacity: 1;
+    transform: scale(1.02);
+}
+
+/* Estrella en el eje temporal */
+.astral-star-point {
+    position: absolute;
+    left: -3.2rem;
+    top: 1.45rem;
+    width: 24px;
+    height: 24px;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 0.35rem;
-    margin-bottom: 0.85rem;
-}
-
-.folio-cartouche {
-    font-size: 0.56rem;
-    letter-spacing: 2.4px;
-    padding: 0.26rem 1.15rem;
-    border: 1px solid rgba(216, 180, 103, 0.45);
-    color: var(--gold-bright);
-    background: rgba(216, 180, 103, 0.08);
-    clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
-}
-
-.folio-cartouche.badge-performance {
-    border-color: rgba(224, 25, 51, 0.65);
-    color: #ffa3af;
-    background: rgba(224, 25, 51, 0.14);
-}
-
-.folio-cartouche.badge-colectivo {
-    border-color: rgba(247, 241, 232, 0.42);
-    color: var(--ivory);
-}
-
-.folio-year {
-    font-family: var(--font-title);
-    font-size: 0.95rem;
+    justify-content: center;
     color: var(--gold);
-    letter-spacing: 2px;
+    font-size: 0.85rem;
+    background: var(--bg-darker);
+    border-radius: 50%;
+    transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+    z-index: 2;
 }
 
-.folio-card h2 {
+.astral-node:hover .astral-star-point,
+.astral-node.is-invoked .astral-star-point {
+    color: var(--gold-bright);
+    text-shadow: 0 0 14px var(--gold-bright);
+    transform: scale(1.25);
+}
+
+.astral-content {
+    position: relative;
+    z-index: 1;
+}
+
+.astral-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 0.45rem;
+}
+
+/* Figurita del dios del umbral */
+.deity-totem {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid rgba(216, 180, 103, 0.42);
+    background: rgba(7, 0, 1, 0.85);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.deity-totem-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(0.35) contrast(1.1);
+}
+
+.deity-totem-fallback {
+    font-size: 0.68rem;
+    color: var(--gold-bright);
+    align-items: center;
+    justify-content: center;
+}
+
+.astral-year {
     font-family: var(--font-title);
-    font-size: 1.48rem;
+    font-size: 1.02rem;
+    color: var(--gold-bright);
+    letter-spacing: 1.5px;
+}
+
+.astral-sep {
+    color: rgba(216, 180, 103, 0.4);
+    font-size: 0.7rem;
+}
+
+.astral-tag {
+    font-size: 0.6rem;
+    letter-spacing: 2.2px;
+    color: var(--gold);
+}
+
+.astral-node.tone-performance .astral-tag {
+    color: #ff9aa7;
+}
+
+.astral-node.tone-editorial .astral-tag {
+    color: rgba(247, 241, 232, 0.78);
+}
+
+.astral-content h2 {
+    font-family: var(--font-title);
+    font-size: 1.62rem;
     font-weight: 400;
     color: var(--ivory);
-    line-height: 1.26;
-    margin-bottom: 0.35rem;
+    line-height: 1.24;
+    margin-bottom: 0.28rem;
+    transition: color 0.3s ease;
 }
 
-.folio-venue {
+.astral-node:hover h2,
+.astral-node.is-invoked h2 {
+    color: var(--gold-bright);
+}
+
+.astral-venue {
     font-size: 0.72rem;
-    color: var(--gold);
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
+    color: rgba(247, 241, 232, 0.62);
     text-transform: uppercase;
+    margin-bottom: 0.65rem;
 }
 
-/* Divisor ornamental persa con estrella de 8 puntas */
-.persian-divider {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.65rem;
-    margin: 0.8rem auto;
-    width: 72%;
-    color: rgba(216, 180, 103, 0.55);
-    font-size: 0.72rem;
-}
-
-.persian-divider::before,
-.persian-divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(216, 180, 103, 0.45), transparent);
-}
-
-.folio-summary {
-    font-size: 0.88rem;
-    line-height: 1.65;
+.astral-desc {
+    font-size: 0.92rem;
+    line-height: 1.66;
     color: var(--text-muted);
     font-weight: 300;
-    margin-bottom: 1.25rem;
+    max-width: 64ch;
 }
 
-.folio-footer {
-    margin-top: auto;
-    padding-top: 0.85rem;
-    border-top: 1px solid rgba(216, 180, 103, 0.14);
+.astral-actions {
+    margin-top: 0.85rem;
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 1.2rem;
+    flex-wrap: wrap;
+    gap: 1.35rem;
 }
 
-.folio-link {
+.astral-link {
     font-size: 0.62rem;
-    letter-spacing: 1.8px;
+    letter-spacing: 2px;
     color: var(--gold-bright);
     text-decoration: none;
-    border-bottom: 1px solid rgba(216, 180, 103, 0.38);
+    border-bottom: 1px solid rgba(216, 180, 103, 0.35);
     padding-bottom: 0.12rem;
 }
 
-.folio-link:hover {
+.astral-link:hover {
     color: #ffffff;
     border-color: #ffffff;
 }
@@ -417,18 +557,18 @@ body.trayectoria-page {
     font-size: 0.6rem;
     letter-spacing: 2.2px;
     color: var(--gold);
-    opacity: 0.82;
+    opacity: 0.75;
     transition: opacity 0.3s ease, color 0.3s ease;
 }
 
-.folio-card:hover .sigil-trigger,
-.folio-card.is-invoked .sigil-trigger {
+.astral-node:hover .sigil-trigger,
+.astral-node.is-invoked .sigil-trigger {
     opacity: 1;
     color: var(--gold-bright);
 }
 
 /* =========================================================
-   SIGILOS FLOTANTES + ANILLOS DE JERARQUÍA PERSA EN ORO
+   SIGILOS FLOTANTES + ANILLOS DE JERARQUÍA PERSA CONCÉNTRICOS
    ========================================================= */
 .floating-sigils-stage {
     position: fixed;
@@ -463,69 +603,56 @@ body.trayectoria-page {
 
 .sigil-medallion-wrap {
     position: relative;
-    width: 162px;
-    height: 162px;
+    width: 176px;
+    height: 176px;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-/* Geometrías de Rango en Oro Puro */
-.geo-ring,
 .geo-svg {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    color: rgba(216, 180, 103, 0.68);
+    color: rgba(216, 180, 103, 0.72);
     pointer-events: none;
 }
 
-/* REY: Estrella Shamseh de 8 puntas giratoria + anillo doble */
-.king-sq-a {
-    inset: 14px;
-    border: 1px solid rgba(232, 184, 88, 0.72);
-    animation: shamsehClock 36s linear infinite;
+/* REY: Cuadrados Shamseh centrados en (90, 90) rotando simétricamente */
+.king-shamseh .rot-cw {
+    transform-origin: 90px 90px;
+    animation: svgSpinCW 36s linear infinite;
 }
 
-.king-sq-b {
-    inset: 14px;
-    border: 1px solid rgba(232, 184, 88, 0.52);
-    transform: rotate(45deg);
-    animation: shamsehCounter 36s linear infinite;
+.king-shamseh .rot-ccw {
+    transform-origin: 90px 90px;
+    animation: svgSpinCCW 36s linear infinite;
 }
 
-.king-outer {
-    inset: 2px;
-    border-radius: 50%;
-    border: 1px solid rgba(232, 184, 88, 0.45);
-    box-shadow: 0 0 24px rgba(232, 184, 88, 0.25);
-}
-
-/* GRAN PRÍNCIPE: Estrella Khatam de 6 puntas rotando con serenidad */
 .prince-star {
-    animation: shamsehClock 48s linear infinite;
+    transform-origin: 50% 50%;
+    animation: svgSpinCW 48s linear infinite;
 }
 
-/* MARQUÉS: Octágono Rub el Hizb fijo con brillo dorado */
 .marquis-oct {
     filter: drop-shadow(0 0 8px rgba(216, 180, 103, 0.3));
 }
 
-/* GRAN PRESIDENTE: Astrolabio Cardinal giratorio */
 .president-astrolabe {
-    animation: shamsehCounter 55s linear infinite;
+    transform-origin: 50% 50%;
+    animation: svgSpinCCW 55s linear infinite;
 }
 
 .sigil-medallion {
     position: relative;
     z-index: 2;
-    width: 124px;
-    height: 124px;
+    width: 122px;
+    height: 122px;
     border-radius: 50%;
     overflow: hidden;
-    border: 1.5px solid rgba(216, 180, 103, 0.72);
-    background: radial-gradient(circle, rgba(133, 9, 25, 0.38) 0%, rgba(7, 0, 1, 0.9) 78%);
+    border: 1.5px solid rgba(216, 180, 103, 0.75);
+    background: radial-gradient(circle, rgba(133, 9, 25, 0.38) 0%, rgba(7, 0, 1, 0.92) 78%);
     box-shadow: 0 0 28px rgba(216, 180, 103, 0.32), inset 0 0 18px rgba(216, 180, 103, 0.16);
     display: flex;
     align-items: center;
@@ -763,13 +890,13 @@ body.trayectoria-page {
     }
 
     .paimon-monument {
-        width: 176px;
-        height: 176px;
+        width: 184px;
+        height: 184px;
     }
 
     .paimon-core {
-        width: 138px;
-        height: 138px;
+        width: 136px;
+        height: 136px;
     }
 
     .archive-controls {
@@ -785,19 +912,27 @@ body.trayectoria-page {
         width: 100%;
     }
 
-    .folios-grid {
-        grid-template-columns: 1fr;
-        gap: 1.35rem;
+    .astral-timeline {
+        padding-left: 2.2rem;
+        gap: 2.2rem;
+    }
+
+    .astral-star-point {
+        left: -2.2rem;
+    }
+
+    .astral-node {
+        padding: 1rem 0.9rem;
     }
 
     .sigil-medallion-wrap {
-        width: 112px;
-        height: 112px;
+        width: 118px;
+        height: 118px;
     }
 
     .sigil-medallion {
-        width: 86px;
-        height: 86px;
+        width: 84px;
+        height: 84px;
     }
 
     .floating-sigil-label {
