@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tercer Umbral · Ishtar | Lexie Koishiro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Yuji+Syuku&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/deity.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-box">
+                <span class="brand-name">LEXIE KOISHIRO</span>
+                <span class="brand-symbol">狐 ✦ 焔</span>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú ritual">☰</button>
+
+            <div class="nav-drawer" id="navDrawer">
+                <nav class="nav-links">
+                    <a href="index.html#portafolio" class="active">El Altar</a>
+                    <a href="index.html#semblanza">Semblanza</a>
+                    <a href="trayectoria.html">Trayectoria</a>
+                    <a href="eventos.html">Eventos</a>
+                    <a href="index.html#contacto">Contacto</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- TERCER UMBRAL: ISHTAR (BURLESQUE, PLACER & DESEO SAGRADO) -->
+    <main class="umbral-stage theme-ishtar">
+        <div class="umbral-grid">
+
+            <!-- COLUMNA IZQUIERDA: IDENTIDAD Y TÓTEM -->
+            <section class="umbral-identity">
+                <header class="umbral-header">
+                    <span class="umbral-kicker">TERCER UMBRAL // DESEO SAGRADO & DESPOJO</span>
+                    <h1 class="umbral-title">Ishtar</h1>
+                </header>
+
+                <div class="umbral-totem-box">
+                    <div class="totem-aura"></div>
+                    <img src="img/ishtar.png" alt="Tótem Ishtar" class="totem-img">
+                </div>
+
+                <p class="umbral-thesis">
+                    El despojo ceremonial y el burlesque entendidos como tecnologías de soberanía erótica. Un territorio de terciopelo candente donde la vulnerabilidad, el placer y la mirada se reclaman como actos políticos de poder y transfiguración.
+                </p>
+            </section>
+
+            <!-- COLUMNA DERECHA: VISOR HORIZONTAL DE 3 REGISTROS -->
+            <section class="umbral-viewer" aria-label="Registros escénicos de Ishtar">
+                <div class="viewer-topbar">
+                    <span class="viewer-label">REGISTROS ESCÉNICOS</span>
+                    <span class="viewer-counter" id="viewerCounter">01 / 03</span>
+                </div>
+
+                <div class="viewer-viewport">
+                    <div class="viewer-track" id="viewerTrack">
+
+                        <!-- OBRA 01 -->
+                        <article class="work-slide">
+                            <figure class="work-photo" data-caption="Siete Velos de Bermellón (2025) — CDMX. Foto: Créditos.">
+                                <img src="img/ishtar/obra1.jpg" alt="Siete Velos de Bermellón" onerror="this.src='img/ishtar.png'">
+                                <span class="zoom-hint">✦ Ampliar</span>
+                                <figcaption class="work-caption-overlay">
+                                    <span class="work-meta">2025 · CDMX</span>
+                                    <h2>Siete Velos de Bermellón</h2>
+                                </figcaption>
+                            </figure>
+                        </article>
+
+                        <!-- OBRA 02 -->
+                        <article class="work-slide">
+                            <figure class="work-photo" data-caption="Altar de Terciopelo (2024) — Noche de Burlesque. Foto: Créditos.">
+                                <img src="img/ishtar/obra2.jpg" alt="Altar de Terciopelo" onerror="this.src='img/ishtar.png'">
+                                <span class="zoom-hint">✦ Ampliar</span>
+                                <figcaption class="work-caption-overlay">
+                                    <span class="work-meta">2024 · NOCHE DE BURLESQUE</span>
+                                    <h2>Altar de Terciopelo</h2>
+                                </figcaption>
+                            </figure>
+                        </article>
+
+                        <!-- OBRA 03 -->
+                        <article class="work-slide">
+                            <figure class="work-photo" data-caption="Liturgia del Deseo (2024) — Festival X. Foto: Créditos.">
+                                <img src="img/ishtar/obra3.jpg" alt="Liturgia del Deseo" onerror="this.src='img/ishtar.png'">
+                                <span class="zoom-hint">✦ Ampliar</span>
+                                <figcaption class="work-caption-overlay">
+                                    <span class="work-meta">2024 · FESTIVAL X</span>
+                                    <h2>Liturgia del Deseo</h2>
+                                </figcaption>
+                            </figure>
+                        </article>
+
+                    </div>
+                </div>
+
+                <!-- CONTROLES DEL VISOR -->
+                <div class="viewer-controls">
+                    <button class="viewer-arrow" id="prevWork" aria-label="Obra anterior">‹</button>
+                    <div class="viewer-dots" id="viewerDots">
+                        <span class="v-dot active" data-index="0"></span>
+                        <span class="v-dot" data-index="1"></span>
+                        <span class="v-dot" data-index="2"></span>
+                    </div>
+                    <button class="viewer-arrow" id="nextWork" aria-label="Siguiente obra">›</button>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- PORTAL DE TRÁNSITO INFERIOR -->
+        <nav class="umbral-footer-nav" aria-label="Tránsito entre umbrales">
+            <a href="dionysos.html">← Segundo Umbral: Dionisio</a>
+            <span>•</span>
+            <a href="index.html#portafolio">↑ Volver al Altar</a>
+            <span>•</span>
+            <a href="tezcatlipoca.html">Primer Umbral: Tezcatlipoca →</a>
+        </nav>
+    </main>
+
+    <!-- LIGHTBOX PARA VER LA FOTO COMPLETA -->
+    <div class="ritual-lightbox" id="ritualLightbox" aria-hidden="true">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">✕</button>
+        <div class="lightbox-frame">
+            <img src="" alt="" id="lightboxImg">
+            <p class="lightbox-caption" id="lightboxCaption"></p>
+        </div>
+    </div>
+
+    <script>
+        // Menú móvil
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navDrawer = document.getElementById('navDrawer');
+        if (mobileMenuBtn && navDrawer) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navDrawer.classList.toggle('open');
+                mobileMenuBtn.textContent = navDrawer.classList.contains('open') ? '✕' : '☰';
+            });
+        }
+
+        // Auto-hide suave de la barra al bajar
+        (function() {
+            const navbar = document.querySelector('.navbar');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(() => {
+                        const currentScrollY = window.scrollY;
+                        if (Math.abs(currentScrollY - lastScrollY) > 10) {
+                            if (currentScrollY > 40 && currentScrollY > lastScrollY) {
+                                navbar.classList.add('nav-hidden');
+                            } else {
+                                navbar.classList.remove('nav-hidden');
+                            }
+                            lastScrollY = currentScrollY;
+                        }
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+        })();
+
+        // Control del Visor de 3 Obras
+        const track = document.getElementById('viewerTrack');
+        const dots = document.querySelectorAll('.v-dot');
+        const counter = document.getElementById('viewerCounter');
+        const prevBtn = document.getElementById('prevWork');
+        const nextBtn = document.getElementById('nextWork');
+        let currentIndex = 0;
+
+        function goToSlide(index) {
+            const total = dots.length;
+            currentIndex = (index + total) % total;
+            track.scrollTo({
+                left: track.clientWidth * currentIndex,
+                behavior: 'smooth'
+            });
+            dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+            counter.textContent = `0${currentIndex + 1} / 0${total}`;
+        }
+
+        prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+        nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => goToSlide(Number(dot.dataset.index)));
+        });
+
+        track.addEventListener('scroll', () => {
+            const idx = Math.round(track.scrollLeft / track.clientWidth);
+            if (idx !== currentIndex && idx >= 0 && idx < dots.length) {
+                currentIndex = idx;
+                dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+                counter.textContent = `0${currentIndex + 1} / 0${dots.length}`;
+            }
+        }, { passive: true });
+
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('open')) {
+                if (e.key === 'Escape') closeLightbox();
+                return;
+            }
+            if (e.key === 'ArrowRight') goToSlide(currentIndex + 1);
+            if (e.key === 'ArrowLeft') goToSlide(currentIndex - 1);
+        });
+
+        // Lightbox
+        const lightbox = document.getElementById('ritualLightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxClose = document.getElementById('lightboxClose');
+
+        document.querySelectorAll('.work-photo').forEach(photo => {
+            photo.addEventListener('click', () => {
+                const img = photo.querySelector('img');
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightboxCaption.textContent = photo.dataset.caption || '';
+                lightbox.classList.add('open');
+                lightbox.setAttribute('aria-hidden', 'false');
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+            lightbox.setAttribute('aria-hidden', 'true');
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+    </script>
+</body>
+</html>
