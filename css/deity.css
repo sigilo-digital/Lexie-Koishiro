@@ -459,3 +459,42 @@
         transparent 100%
     );
 }
+/* =========================================================
+   TEMA III: ISHTAR — TERCIOPELO BURLESQUE, PLACER & ORO RITUAL
+   ========================================================= */
+.umbral-stage.theme-ishtar {
+    background:
+        radial-gradient(circle at 22% 46%, rgba(224, 25, 51, 0.56) 0%, rgba(145, 10, 28, 0.42) 38%, #090002 78%),
+        radial-gradient(circle at 75% 42%, rgba(216, 180, 103, 0.14) 0%, rgba(150, 12, 32, 0.25) 45%, transparent 72%);
+}
+
+.theme-ishtar .totem-aura {
+    width: 285px;
+    height: 285px;
+    background: radial-gradient(
+        circle,
+        rgba(255, 42, 72, 0.55) 0%,
+        rgba(216, 180, 103, 0.34) 48%,
+        transparent 74%
+    );
+    filter: blur(20px);
+}
+
+.theme-ishtar .totem-img {
+    filter: contrast(1.13) brightness(1.06) drop-shadow(0 0 28px rgba(224, 25, 51, 0.72)) drop-shadow(0 0 12px rgba(216, 180, 103, 0.35));
+}
+
+.theme-ishtar .umbral-viewer {
+    background: linear-gradient(180deg, rgba(18, 1, 5, 0.92) 0%, rgba(74, 5, 18, 0.96) 100%);
+    border-color: rgba(242, 208, 132, 0.65);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.88), 0 0 36px rgba(224, 25, 51, 0.32), inset 0 0 24px rgba(216, 180, 103, 0.08);
+}
+
+.theme-ishtar .work-caption-overlay {
+    background: linear-gradient(
+        to top,
+        rgba(32, 2, 8, 0.96) 0%,
+        rgba(68, 4, 16, 0.74) 55%,
+        transparent 100%
+    );
+}
