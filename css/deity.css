@@ -3,12 +3,13 @@
    ========================================================= */
 
 .umbral-stage {
-    min-height: calc(100vh - 82px);
+    min-height: 100vh;
+    margin-top: -82px;
+    padding: calc(82px + 1.8rem) 2.5rem 1.5rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     background: radial-gradient(circle at 22% 48%, rgba(133, 9, 25, 0.34) 0%, #070001 68%);
-    padding: 2.2rem 2.5rem 1.8rem;
 }
 
 .umbral-grid {
