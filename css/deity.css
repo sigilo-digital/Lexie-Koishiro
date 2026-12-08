@@ -2,10 +2,19 @@
    UMBRAL DE PANTALLA ÚNICA — DEIDADES (css/deity.css)
    ========================================================= */
 
+.navbar {
+    transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.navbar.nav-hidden {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
 .umbral-stage {
-    min-height: 100vh;
-    margin-top: -82px;
-    padding: calc(82px + 1.8rem) 2.5rem 1.5rem;
+    min-height: calc(100vh - 82px);
+    padding: 1.6rem 2.5rem 1.4rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -13,16 +22,16 @@
 }
 
 .umbral-grid {
-    max-width: 1360px;
+    max-width: 1480px;
     width: 100%;
     margin: auto;
     display: grid;
-    grid-template-columns: 0.85fr 1.25fr;
-    gap: 3.5rem;
+    grid-template-columns: 0.78fr 1.22fr;
+    gap: 3rem;
     align-items: center;
 }
 
-/* --- COLUMNA IZQUIERDA (TAL COMO EN LA SEGUNDA CAPTURA) --- */
+/* --- COLUMNA IZQUIERDA --- */
 .umbral-identity {
     display: flex;
     flex-direction: column;
@@ -86,14 +95,14 @@
     max-width: 500px;
 }
 
-/* --- COLUMNA DERECHA: VISOR HORIZONTAL CINEMATOGRÁFICO --- */
+/* --- COLUMNA DERECHA: VISOR HORIZONTAL ALINEADO AL BORDE --- */
 .umbral-viewer {
-    max-width: 720px;
+    max-width: none;
     width: 100%;
     justify-self: stretch;
     background: linear-gradient(180deg, rgba(7, 0, 1, 0.94) 0%, rgba(28, 2, 5, 0.96) 100%);
     border: 1px solid rgba(216, 180, 103, 0.45);
-    padding: 1.25rem 1.4rem 1.1rem;
+    padding: 1.2rem 1.35rem 1rem;
     box-shadow: 0 22px 55px rgba(0, 0, 0, 0.9), 0 0 26px rgba(216, 180, 103, 0.14);
 }
 
@@ -144,7 +153,7 @@
 .work-photo {
     position: relative;
     width: 100%;
-    height: 440px;
+    height: 455px;
     margin: 0;
     overflow: hidden;
     background: #070001;
@@ -156,7 +165,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center top;
+    object-position: center center;
     display: block;
     transition: transform 0.6s ease, filter 0.4s ease;
 }
@@ -341,92 +350,6 @@
 }
 
 /* =========================================================
-   ADAPTACIÓN MÓVIL (<= 850px)
-   ========================================================= */
-@media (max-width: 850px) {
-    .umbral-stage {
-        min-height: auto;
-        padding: 2rem 1.2rem 2.2rem;
-    }
-
-    .umbral-grid {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
-
-    .umbral-totem-box {
-        height: 230px;
-    }
-
-    .umbral-viewer {
-        max-width: 100%;
-        padding: 1.2rem 1rem;
-    }
-
-    .work-photo {
-        height: 410px;
-    }
-
-    .umbral-footer-nav {
-        flex-direction: column;
-        align-items: center;
-        gap: 0.75rem;
-    }
-
-    .umbral-footer-nav span {
-        display: none;
-    }
-}
-.umbral-stage {
-    min-height: calc(100vh - 82px);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: radial-gradient(circle at 22% 48%, rgba(133, 9, 25, 0.34) 0%, #070001 68%);
-    padding: 1.8rem 2.5rem 1.5rem;
-}
-
-.umbral-grid {
-    max-width: 1480px;
-    width: 100%;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 0.78fr 1.22fr;
-    gap: 3rem;
-    align-items: center;
-}
-
-/* --- VISOR HORIZONTAL ALINEADO AL BORDE DERECHO --- */
-.umbral-viewer {
-    max-width: none;
-    width: 100%;
-    justify-self: stretch;
-    background: linear-gradient(180deg, rgba(7, 0, 1, 0.94) 0%, rgba(28, 2, 5, 0.96) 100%);
-    border: 1px solid rgba(216, 180, 103, 0.45);
-    padding: 1.2rem 1.35rem 1rem;
-    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.9), 0 0 26px rgba(216, 180, 103, 0.14);
-}
-
-.work-photo {
-    position: relative;
-    width: 100%;
-    height: 455px;
-    margin: 0;
-    overflow: hidden;
-    background: #070001;
-    border: 1px solid rgba(216, 180, 103, 0.35);
-    cursor: zoom-in;
-}
-
-.work-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center center;
-    display: block;
-    transition: transform 0.6s ease, filter 0.4s ease;
-}
-/* =========================================================
    TEMA II: DIONISIO — VINO FESTIVO & ÉXTASIS COLECTIVO
    ========================================================= */
 .umbral-stage.theme-dionysos {
@@ -459,6 +382,7 @@
         transparent 100%
     );
 }
+
 /* =========================================================
    TEMA III: ISHTAR — TERCIOPELO BURLESQUE, PLACER & ORO RITUAL
    ========================================================= */
@@ -497,4 +421,42 @@
         rgba(68, 4, 16, 0.74) 55%,
         transparent 100%
     );
+}
+
+/* =========================================================
+   ADAPTACIÓN MÓVIL (<= 850px)
+   ========================================================= */
+@media (max-width: 850px) {
+    .umbral-stage {
+        min-height: auto;
+        padding: 1.6rem 1.2rem 2.2rem;
+    }
+
+    .umbral-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .umbral-totem-box {
+        height: 230px;
+    }
+
+    .umbral-viewer {
+        max-width: 100%;
+        padding: 1.2rem 1rem;
+    }
+
+    .work-photo {
+        height: 260px;
+    }
+
+    .umbral-footer-nav {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .umbral-footer-nav span {
+        display: none;
+    }
 }
