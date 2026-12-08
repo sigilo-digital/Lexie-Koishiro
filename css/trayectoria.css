@@ -1,12 +1,16 @@
 /* =========================================================
-   TRAYECTORIA — ARCHIVO MINIMALISTA & SIGILOS FLOTANTES
+   TRAYECTORIA — SANTUARIO PERSA DEL REY PAIMON & GRIMORIO
    ========================================================= */
 
 body.trayectoria-page {
     padding-top: 82px;
     background-color: var(--bg-darker);
+    /* Geometría estelar persa sutil + atmósfera obsidiana y carmín profundo */
     background-image:
-        radial-gradient(circle at 50% 6%, rgba(133, 9, 25, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 50% 10%, rgba(158, 11, 31, 0.34) 0%, transparent 48%),
+        radial-gradient(circle at 50% 60%, rgba(216, 180, 103, 0.04) 0%, transparent 55%),
+        repeating-linear-gradient(45deg, rgba(216, 180, 103, 0.018) 0px, rgba(216, 180, 103, 0.018) 1px, transparent 1px, transparent 42px),
+        repeating-linear-gradient(-45deg, rgba(216, 180, 103, 0.018) 0px, rgba(216, 180, 103, 0.018) 1px, transparent 1px, transparent 42px),
         linear-gradient(180deg, #070001 0%, #120103 55%, #070001 100%);
     color: var(--ivory);
     font-family: var(--font-body);
@@ -22,134 +26,160 @@ body.trayectoria-page {
 }
 
 .trayectoria-main {
-    max-width: 960px;
+    max-width: 1020px;
     margin: 0 auto;
-    padding: 3.4rem 2rem 5rem;
+    padding: 2.8rem 2rem 5.5rem;
     position: relative;
     z-index: 2;
 }
 
-/* --- CABECERA MINIMALISTA --- */
-.trayectoria-hero {
+/* =========================================================
+   SANTUARIO PERSA DEL REY PAIMON (SIN CAJAS, MONUMENTAL)
+   ========================================================= */
+.persian-sanctuary {
+    position: relative;
     text-align: center;
     max-width: 680px;
-    margin: 0 auto 3rem;
+    margin: 0 auto 3.2rem;
+    padding: 2.2rem 1rem 1.2rem;
+}
+
+.persian-arch-frame {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(440px, 95%);
+    color: rgba(216, 180, 103, 0.26);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.arch-svg {
+    width: 100%;
+    height: auto;
 }
 
 .trayectoria-kicker {
-    font-size: 0.7rem;
-    letter-spacing: 3.5px;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 0.65rem;
-}
-
-.trayectoria-title {
-    font-family: var(--font-title);
-    font-size: clamp(2.6rem, 5.5vw, 4rem);
-    font-weight: 400;
-    color: var(--ivory);
-    letter-spacing: 2px;
-    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9), 0 0 22px rgba(216, 180, 103, 0.25);
-    margin-bottom: 0.9rem;
-}
-
-.trayectoria-lead {
-    font-size: 0.94rem;
-    line-height: 1.72;
-    color: var(--text-muted);
-    font-weight: 300;
-    margin-bottom: 2rem;
-}
-
-/* --- RELICARIO MINIMALISTA DEL REY PAIMON --- */
-.paimon-reliquary {
-    display: inline-flex;
-    align-items: center;
-    gap: 1.15rem;
-    text-align: left;
-    background: rgba(7, 0, 1, 0.78);
-    border: 1px solid rgba(216, 180, 103, 0.3);
-    padding: 0.85rem 1.35rem;
-    max-width: 540px;
-    transition: border-color 0.4s ease, box-shadow 0.4s ease;
-}
-
-.paimon-reliquary:hover {
-    border-color: var(--gold-bright);
-    box-shadow: 0 0 22px rgba(216, 180, 103, 0.16);
-}
-
-.paimon-seal-orb {
     position: relative;
-    width: 64px;
-    height: 64px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    border: 1px solid rgba(216, 180, 103, 0.4);
+    z-index: 1;
+    font-size: 0.68rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+}
+
+/* Medallón / Astrolabio Imperial de Paimon */
+.paimon-monument {
+    position: relative;
+    z-index: 1;
+    width: 164px;
+    height: 164px;
+    margin: 0 auto 1.4rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle, rgba(133, 9, 25, 0.32) 0%, rgba(7, 0, 1, 0.95) 78%);
-    overflow: hidden;
 }
 
-.paimon-svg {
-    width: 54px;
-    height: 54px;
-    color: var(--gold);
-    opacity: 0.78;
-}
-
-.paimon-portrait {
+.paimon-astrolabe-ring {
     position: absolute;
     inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(216, 180, 103, 0.48);
+    box-shadow: 0 0 36px rgba(216, 180, 103, 0.18), inset 0 0 24px rgba(158, 11, 31, 0.35);
+}
+
+.paimon-astrolabe-ring::before {
+    content: "✦";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--gold-bright);
+    font-size: 0.75rem;
+    background: var(--bg-darker);
+    padding: 0 4px;
+}
+
+.paimon-astrolabe-ring.inner {
+    inset: 9px;
+    border: 1px dashed rgba(216, 180, 103, 0.35);
+    animation: astrolabeSpin 48s linear infinite;
+}
+
+@keyframes astrolabeSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.paimon-core {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, rgba(133, 9, 25, 0.42) 0%, rgba(7, 0, 1, 0.96) 76%);
+}
+
+.paimon-sigil-full {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0;
-    transition: opacity 0.8s ease;
+    filter: brightness(0) saturate(100%) invert(82%) sepia(31%) saturate(642%) hue-rotate(356deg) brightness(98%) contrast(94%) drop-shadow(0 0 10px rgba(232, 184, 88, 0.6));
 }
 
-.paimon-reliquary.is-crowned .paimon-portrait {
-    opacity: 1;
-}
-
-.paimon-status-tag {
-    display: block;
-    font-size: 0.6rem;
-    letter-spacing: 2px;
-    color: var(--cyber-red);
-    margin-bottom: 0.2rem;
-}
-
-.paimon-reliquary-text strong {
-    display: block;
-    font-family: var(--font-title);
-    font-size: 1.12rem;
-    font-weight: 400;
+.paimon-fallback-svg {
+    width: 96px;
+    height: 96px;
     color: var(--gold-bright);
-    margin-bottom: 0.15rem;
+    filter: drop-shadow(0 0 10px rgba(232, 184, 88, 0.45));
 }
 
-.paimon-reliquary-text p {
-    font-size: 0.78rem;
-    line-height: 1.45;
-    color: var(--text-muted);
+.trayectoria-title {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-title);
+    font-size: clamp(2.7rem, 5.5vw, 4.1rem);
+    font-weight: 400;
+    color: var(--ivory);
+    letter-spacing: 3px;
+    text-shadow: 0 4px 22px rgba(0, 0, 0, 0.95), 0 0 24px rgba(216, 180, 103, 0.25);
+    margin-bottom: 0.7rem;
+}
+
+.paimon-vow {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-title);
+    font-size: 0.98rem;
+    color: var(--gold-bright);
     font-style: italic;
+    margin-bottom: 0.65rem;
+    letter-spacing: 0.4px;
+}
+
+.trayectoria-subtitle {
+    position: relative;
+    z-index: 1;
+    font-size: 0.86rem;
+    color: var(--text-muted);
     font-weight: 300;
 }
 
-/* --- FILTROS LIMPIOS: AÑOS + DESPLEGABLE --- */
+/* =========================================================
+   FILTROS LIMPIOS: AÑOS + DESPLEGABLE
+   ========================================================= */
 .archive-controls {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 1rem;
-    margin-bottom: 2.8rem;
-    padding-bottom: 1.2rem;
-    border-bottom: 1px solid rgba(216, 180, 103, 0.18);
+    margin-bottom: 2.6rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid rgba(216, 180, 103, 0.22);
 }
 
 .year-buttons {
@@ -162,7 +192,7 @@ body.trayectoria-page {
     background: transparent;
     border: 1px solid rgba(216, 180, 103, 0.28);
     color: var(--text-muted);
-    padding: 0.48rem 0.95rem;
+    padding: 0.48rem 1rem;
     font-family: var(--font-body);
     font-size: 0.68rem;
     letter-spacing: 2.2px;
@@ -174,14 +204,14 @@ body.trayectoria-page {
 .year-btn.active {
     border-color: var(--gold-bright);
     color: var(--gold-bright);
-    background: rgba(133, 9, 25, 0.34);
+    background: rgba(133, 9, 25, 0.36);
 }
 
 .category-select {
     background: rgba(7, 0, 1, 0.92);
-    border: 1px solid rgba(216, 180, 103, 0.35);
+    border: 1px solid rgba(216, 180, 103, 0.36);
     color: var(--gold-bright);
-    padding: 0.5rem 2.2rem 0.5rem 0.95rem;
+    padding: 0.5rem 2.3rem 0.5rem 1rem;
     font-family: var(--font-body);
     font-size: 0.68rem;
     letter-spacing: 2px;
@@ -201,163 +231,155 @@ body.trayectoria-page {
     color: var(--ivory);
 }
 
-/* --- LÍNEA DE TIEMPO EDITORIAL --- */
-.timeline-section {
-    position: relative;
-    margin: 0 auto 4.5rem;
+/* =========================================================
+   RETÍCULA DE FOLIOS (CÓMODA, CLARA POR CATEGORÍA, SIN SCROLL TORPE)
+   ========================================================= */
+.folios-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.65rem;
+    margin-bottom: 4.5rem;
 }
 
-.timeline-line {
+.folio-card {
     position: relative;
+    background: linear-gradient(155deg, rgba(18, 2, 6, 0.86) 0%, rgba(7, 0, 1, 0.95) 100%);
+    border: 1px solid rgba(216, 180, 103, 0.22);
+    padding: 1.65rem 1.75rem;
     display: flex;
     flex-direction: column;
-    gap: 1.85rem;
+    cursor: pointer;
+    transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
 }
 
-.timeline-line::before {
-    content: "";
-    position: absolute;
-    left: 108px;
-    top: 0.6rem;
-    bottom: 0.6rem;
-    width: 1px;
-    background: linear-gradient(
-        180deg,
-        rgba(216, 180, 103, 0.1) 0%,
-        rgba(216, 180, 103, 0.45) 20%,
-        rgba(216, 180, 103, 0.45) 80%,
-        rgba(216, 180, 103, 0.1) 100%
-    );
+/* Distinción visual sutil pero inmediata entre Curaduría, Performance, Publicación y Colectivo */
+.folio-card.type-curaduria {
+    border-top: 2px solid var(--gold-bright);
 }
 
-.timeline-item {
-    display: grid;
-    grid-template-columns: 132px minmax(0, 1fr);
-    gap: 1.4rem;
-    align-items: start;
+.folio-card.type-performance {
+    border-top: 2px solid rgba(224, 25, 51, 0.72);
 }
 
-.timeline-item.is-hidden {
+.folio-card.type-publicacion {
+    border-top: 2px solid rgba(216, 180, 103, 0.65);
+}
+
+.folio-card.type-colectivo {
+    border-top: 2px solid rgba(247, 241, 232, 0.45);
+}
+
+.folio-card.is-hidden {
     display: none;
 }
 
-.timeline-marker {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 1.1rem;
-    padding-top: 1.35rem;
-    position: relative;
-    z-index: 2;
+.folio-card:hover,
+.folio-card.is-invoked {
+    border-color: var(--gold-bright);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.88), 0 0 22px rgba(216, 180, 103, 0.16);
+    transform: translateY(-2px);
 }
 
-.timeline-year {
+.folio-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+}
+
+.folio-type-badge {
+    font-size: 0.58rem;
+    letter-spacing: 2px;
+    padding: 0.22rem 0.58rem;
+    border: 1px solid rgba(216, 180, 103, 0.32);
+    color: var(--gold-bright);
+    background: rgba(216, 180, 103, 0.06);
+}
+
+.folio-type-badge.badge-performance {
+    border-color: rgba(224, 25, 51, 0.55);
+    color: #ff9ba8;
+    background: rgba(224, 25, 51, 0.12);
+}
+
+.folio-type-badge.badge-colectivo {
+    border-color: rgba(247, 241, 232, 0.35);
+    color: var(--ivory);
+}
+
+.folio-year {
     font-family: var(--font-title);
-    font-size: 1.05rem;
+    font-size: 1rem;
     color: var(--gold-bright);
     letter-spacing: 1px;
 }
 
-.timeline-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--bg-darker);
-    border: 1.5px solid var(--gold);
-    transition: all 0.3s ease;
-    flex-shrink: 0;
-}
-
-.timeline-item.is-invoked .timeline-dot {
-    background: var(--gold-bright);
-    box-shadow: 0 0 14px var(--gold-bright);
-}
-
-.timeline-card {
-    background: rgba(12, 1, 4, 0.78);
-    border: 1px solid rgba(216, 180, 103, 0.22);
-    padding: 1.55rem 1.85rem;
-    cursor: pointer;
-    transition: border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
-}
-
-.timeline-card:hover,
-.timeline-item.is-invoked .timeline-card {
-    border-color: var(--gold-bright);
-    background: rgba(22, 2, 7, 0.92);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 20px rgba(216, 180, 103, 0.15);
-}
-
-.card-meta-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-bottom: 0.55rem;
-}
-
-.card-venue {
-    font-size: 0.66rem;
-    letter-spacing: 2px;
-    color: rgba(247, 241, 232, 0.6);
-    text-transform: uppercase;
-}
-
-.sigil-cue {
-    font-size: 0.62rem;
-    letter-spacing: 2px;
-    color: var(--gold);
-    opacity: 0.75;
-    transition: opacity 0.3s ease, color 0.3s ease;
-}
-
-.timeline-card:hover .sigil-cue,
-.timeline-item.is-invoked .sigil-cue {
-    opacity: 1;
-    color: var(--gold-bright);
-}
-
-.timeline-card h2 {
+.folio-card h2 {
     font-family: var(--font-title);
-    font-size: 1.45rem;
+    font-size: 1.42rem;
     font-weight: 400;
     color: var(--ivory);
-    margin-bottom: 0.28rem;
+    line-height: 1.25;
+    margin-bottom: 0.35rem;
 }
 
-.card-discipline {
-    font-size: 0.78rem;
+.folio-venue {
+    font-size: 0.74rem;
     color: var(--gold);
-    letter-spacing: 0.4px;
+    letter-spacing: 0.8px;
     margin-bottom: 0.75rem;
 }
 
-.card-desc {
-    font-size: 0.9rem;
-    line-height: 1.66;
+.folio-summary {
+    font-size: 0.88rem;
+    line-height: 1.62;
     color: var(--text-muted);
     font-weight: 300;
+    margin-bottom: 1.2rem;
 }
 
-.card-link {
-    display: inline-block;
-    margin-top: 1rem;
-    font-size: 0.68rem;
-    letter-spacing: 2px;
+.folio-footer {
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(216, 180, 103, 0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.folio-link {
+    font-size: 0.64rem;
+    letter-spacing: 1.8px;
     color: var(--gold-bright);
     text-decoration: none;
-    border-bottom: 1px solid rgba(216, 180, 103, 0.38);
-    padding-bottom: 0.18rem;
+    border-bottom: 1px solid rgba(216, 180, 103, 0.35);
+    padding-bottom: 0.12rem;
 }
 
-.card-link:hover {
+.folio-link:hover {
     color: #ffffff;
     border-color: #ffffff;
 }
 
+.sigil-trigger {
+    margin-left: auto;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+    opacity: 0.78;
+    transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.folio-card:hover .sigil-trigger,
+.folio-card.is-invoked .sigil-trigger {
+    opacity: 1;
+    color: var(--gold-bright);
+}
+
 /* =========================================================
-   JUEGO RITUAL: SIGILOS FLOTANTES DORADOS Y ORÁCULO
+   SIGILOS FLOTANTES IMPONENTES (IMAGEN LLENA EL CÍRCULO + NOMBRE DEBAJO)
    ========================================================= */
 .floating-sigils-stage {
     position: fixed;
@@ -375,68 +397,81 @@ body.trayectoria-page {
 .floating-sigil-btn {
     position: fixed;
     pointer-events: auto;
-    background: radial-gradient(circle, rgba(216, 180, 103, 0.14) 0%, rgba(7, 0, 1, 0.72) 72%);
-    border: 1px solid rgba(216, 180, 103, 0.48);
-    border-radius: 50%;
-    width: 96px;
-    height: 96px;
+    background: transparent;
+    border: none;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 0.22rem;
+    gap: 0.55rem;
     cursor: pointer;
-    box-shadow: 0 0 26px rgba(216, 180, 103, 0.26);
-    animation: sigilFloat 5.5s ease-in-out infinite;
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    animation: sigilFloat 6s ease-in-out infinite;
+    transition: transform 0.35s ease;
 }
 
 .floating-sigil-btn:hover {
-    border-color: #ffffff;
-    box-shadow: 0 0 34px rgba(232, 184, 88, 0.6);
     transform: scale(1.08);
 }
 
+.sigil-medallion {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1.5px solid rgba(216, 180, 103, 0.65);
+    background: radial-gradient(circle, rgba(133, 9, 25, 0.35) 0%, rgba(7, 0, 1, 0.88) 78%);
+    box-shadow: 0 0 32px rgba(216, 180, 103, 0.32), inset 0 0 18px rgba(216, 180, 103, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.floating-sigil-btn:hover .sigil-medallion {
+    border-color: #ffffff;
+    box-shadow: 0 0 42px rgba(232, 184, 88, 0.7);
+}
+
 .floating-sigil-img {
-    width: 52px;
-    height: 52px;
-    object-fit: contain;
-    /* Convierte cualquier PNG blanco o negro con transparencia en oro luminoso */
-    filter: brightness(0) saturate(100%) invert(82%) sepia(31%) saturate(642%) hue-rotate(356deg) brightness(96%) contrast(92%) drop-shadow(0 0 6px rgba(232, 184, 88, 0.55));
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0) saturate(100%) invert(82%) sepia(31%) saturate(642%) hue-rotate(356deg) brightness(98%) contrast(94%) drop-shadow(0 0 8px rgba(232, 184, 88, 0.6));
 }
 
 .floating-sigil-fallback {
     font-family: var(--font-title);
-    font-size: 1.2rem;
+    font-size: 1.8rem;
     color: var(--gold-bright);
 }
 
 .floating-sigil-label {
-    font-size: 0.56rem;
-    letter-spacing: 1.8px;
+    font-family: var(--font-title);
+    font-size: 0.92rem;
+    letter-spacing: 3px;
     text-transform: uppercase;
     color: var(--gold-bright);
+    text-shadow: 0 2px 10px #000000, 0 0 12px rgba(216, 180, 103, 0.45);
 }
 
 @keyframes sigilFloat {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-12px) rotate(2deg); }
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-14px); }
 }
 
-/* --- TARJETA ORACULAR CRÍPTICA --- */
+/* --- ORÁCULO CRÍPTICO --- */
 .spirit-oracle-modal {
     position: fixed;
     bottom: 1.6rem;
     right: 1.6rem;
     z-index: 60;
-    width: min(390px, calc(100vw - 2.4rem));
+    width: min(410px, calc(100vw - 2.4rem));
     background: linear-gradient(155deg, rgba(18, 2, 5, 0.97) 0%, rgba(5, 0, 1, 0.99) 100%);
     border: 1px solid var(--gold-bright);
     box-shadow: 0 18px 46px rgba(0, 0, 0, 0.95), 0 0 28px rgba(216, 180, 103, 0.25);
-    padding: 1.3rem 1.4rem;
+    padding: 1.35rem 1.45rem;
     display: flex;
     align-items: center;
-    gap: 1.1rem;
+    gap: 1.15rem;
     animation: oracleAppear 0.35s ease;
 }
 
@@ -465,11 +500,12 @@ body.trayectoria-page {
 }
 
 .oracle-sigil-wrap {
-    width: 68px;
-    height: 68px;
+    width: 78px;
+    height: 78px;
     flex-shrink: 0;
-    border: 1px solid rgba(216, 180, 103, 0.35);
+    border: 1px solid rgba(216, 180, 103, 0.45);
     border-radius: 50%;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -477,13 +513,13 @@ body.trayectoria-page {
 }
 
 .oracle-sigil-img {
-    width: 44px;
-    height: 44px;
-    object-fit: contain;
-    filter: brightness(0) saturate(100%) invert(82%) sepia(31%) saturate(642%) hue-rotate(356deg) brightness(96%) contrast(92%) drop-shadow(0 0 6px rgba(232, 184, 88, 0.5));
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0) saturate(100%) invert(82%) sepia(31%) saturate(642%) hue-rotate(356deg) brightness(98%) contrast(94%) drop-shadow(0 0 6px rgba(232, 184, 88, 0.5));
 }
 
-.oracle-rank {
+.oracle-arcana {
     display: block;
     font-size: 0.58rem;
     letter-spacing: 2px;
@@ -493,7 +529,7 @@ body.trayectoria-page {
 
 .oracle-name {
     font-family: var(--font-title);
-    font-size: 1.35rem;
+    font-size: 1.42rem;
     font-weight: 400;
     color: var(--gold-bright);
     margin-bottom: 0.35rem;
@@ -618,10 +654,14 @@ body.trayectoria-page {
         padding: 1.6rem 1.1rem 3.5rem;
     }
 
-    .paimon-reliquary {
-        flex-direction: column;
-        text-align: center;
-        padding: 1rem;
+    .paimon-monument {
+        width: 136px;
+        height: 136px;
+    }
+
+    .paimon-core {
+        width: 108px;
+        height: 108px;
     }
 
     .archive-controls {
@@ -637,41 +677,19 @@ body.trayectoria-page {
         width: 100%;
     }
 
-    .timeline-line::before {
-        left: 7px;
-    }
-
-    .timeline-item {
+    .folios-grid {
         grid-template-columns: 1fr;
-        gap: 0.45rem;
-        padding-left: 1.5rem;
-        position: relative;
+        gap: 1.2rem;
     }
 
-    .timeline-marker {
-        justify-content: flex-start;
-        padding-top: 0;
-        position: static;
+    .sigil-medallion {
+        width: 92px;
+        height: 92px;
     }
 
-    .timeline-dot {
-        position: absolute;
-        left: 2px;
-        top: 0.3rem;
-    }
-
-    .timeline-card {
-        padding: 1.2rem 1.1rem;
-    }
-
-    .floating-sigil-btn {
-        width: 74px;
-        height: 74px;
-    }
-
-    .floating-sigil-img {
-        width: 38px;
-        height: 38px;
+    .floating-sigil-label {
+        font-size: 0.72rem;
+        letter-spacing: 2px;
     }
 
     .spirit-oracle-modal {
