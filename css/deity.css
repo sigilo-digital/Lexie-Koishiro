@@ -434,7 +434,7 @@
 @media (max-width: 850px) {
     .umbral-stage {
         min-height: auto;
-        padding: 1.6rem 1.2rem 2.2rem;
+        padding: calc(82px + 1.4rem) 1.2rem 2.2rem;
     }
 
     .umbral-grid {
