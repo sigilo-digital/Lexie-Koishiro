@@ -2,6 +2,37 @@
    TRAYECTORIA — ARCHIVO CRONOLÓGICO Y EDITORIAL
    ========================================================= */
 
+.navbar .logo-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(216, 180, 103, 0.55);
+    padding: 0.45rem 1.15rem;
+    text-decoration: none;
+    background: rgba(14, 1, 4, 0.65);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar .logo-box:hover {
+    border-color: #f0cf85;
+    box-shadow: 0 0 14px rgba(216, 180, 103, 0.25);
+}
+
+.navbar .logo-title {
+    font-family: 'Yuji Syuku', serif;
+    font-size: 0.85rem;
+    letter-spacing: 3.5px;
+    color: #f3ece1;
+    line-height: 1.2;
+}
+
+.navbar .logo-sub {
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    color: #b82936;
+    margin-top: 0.2rem;
+}
 body.trayectoria-page {
     padding-top: 0;
     background:
