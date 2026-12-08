@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tezcatlipoca — Archivo Ritual | Lexie Koishiro</title>
+    <title>Primer Umbral · Tezcatlipoca | Lexie Koishiro</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Yuji+Syuku&display=swap" rel="stylesheet">
@@ -34,144 +34,110 @@
         </div>
     </header>
 
-    <!-- PÓRTICO DE LA DEIDAD -->
-    <section class="deity-hero">
-        <div class="deity-hero-grid">
-            <div class="deity-totem-col">
-                <div class="totem-aura"></div>
-                <img src="img/tezcatlipoca.png" alt="Tótem Tezcatlipoca" class="totem-img">
-            </div>
+    <!-- UMBRAL DE PANTALLA ÚNICA: TÓTEM + VISOR DE 3 REGISTROS -->
+    <main class="umbral-stage">
+        <div class="umbral-grid">
 
-            <div class="deity-thesis-col">
-                <span class="deity-kicker">I // RAÍZ, TERRITORIO & ESPEJO HUMEANTE</span>
-                <h1 class="deity-title">Tezcatlipoca</h1>
-                <p class="deity-lead">
-                    Excavación de la memoria prehispánica, el territorio y la herida colonial encarnada. El cuerpo concebido como un espejo de obsidiana donde lo ancestral y lo cyber-pagano colisionan.
+            <!-- COLUMNA IZQUIERDA: TÓTEM Y TESIS DE LA DEIDAD -->
+            <section class="umbral-identity">
+                <header class="umbral-header">
+                    <span class="umbral-kicker">PRIMER UMBRAL // RAÍZ & ESPEJO HUMEANTE</span>
+                    <h1 class="umbral-title">Tezcatlipoca</h1>
+                </header>
+
+                <div class="umbral-totem-box">
+                    <div class="totem-aura"></div>
+                    <img src="img/tezcatlipoca.png" alt="Tótem Tezcatlipoca" class="totem-img">
+                </div>
+
+                <p class="umbral-thesis">
+                    Excavación de la memoria prehispánica, el territorio y la herida colonial encarnada. El cuerpo concebido como un espejo de obsidiana donde lo ancestral y lo cyber-pagano colisionan a través de copal, contención física y trance telúrico.
                 </p>
-                <p class="deity-manifesto-text">
-                    Bajo esta línea de investigación escénica, la práctica corporal indaga en la fricción entre el rito mesoamericano y la contemporaneidad de la carne. A través de acciones de resistencia física, humo de copal, reflejos fragmentados y dispositivos sonoros graves, el cuerpo se vuelve un archivo vivo que interpela al espectador sobre aquello que ha sido enterrado pero continúa latiendo bajo la piel.
-                </p>
+            </section>
 
-                <!-- PALETA SENSORIAL DEL RITO -->
-                <div class="sensory-grid">
-                    <div class="sensory-item">
-                        <span class="sensory-label">Materia / Objetos</span>
-                        <span class="sensory-value">Obsidiana, copal, tierra, látex y metal</span>
-                    </div>
-                    <div class="sensory-item">
-                        <span class="sensory-label">Sonoridad</span>
-                        <span class="sensory-value">Percusión ritual, drones graves y silencio</span>
-                    </div>
-                    <div class="sensory-item">
-                        <span class="sensory-label">Estado Corporal</span>
-                        <span class="sensory-value">Contención, trance y presencia telúrica</span>
+            <!-- COLUMNA DERECHA: VISOR MINIMALISTA DE 3 OBRAS -->
+            <section class="umbral-viewer" aria-label="Registros escénicos de Tezcatlipoca">
+                <div class="viewer-topbar">
+                    <span class="viewer-label">REGISTROS ESCÉNICOS</span>
+                    <span class="viewer-counter" id="viewerCounter">01 / 03</span>
+                </div>
+
+                <div class="viewer-viewport">
+                    <div class="viewer-track" id="viewerTrack">
+
+                        <!-- OBRA 01 -->
+                        <article class="work-slide">
+                            <figure class="work-photo" data-caption="Espejo Humeante (2025) — Registro escénico. Foto: Créditos.">
+                                <img src="img/tezcatlipoca/obra1.jpg" alt="Espejo Humeante" onerror="this.src='img/tezcatlipoca.png'">
+                                <span class="zoom-hint">✦ Ampliar</span>
+                            </figure>
+                            <div class="work-info">
+                                <div class="work-meta">2025 · 25 MIN · PERFORMANCE SOLO · CDMX</div>
+                                <h2>Espejo Humeante (Obra I)</h2>
+                                <p>
+                                    Pieza de acción ritual donde el cuerpo emerge desde la penumbra portando fragmentos de obsidiana y humo de copal, invocando la dualidad entre sombra y reflejo.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- OBRA 02 -->
+                        <article class="work-slide">
+                            <figure class="work-photo" data-caption="Códice de Carne (2024) — Registro escénico. Foto: Créditos.">
+                                <img src="img/tezcatlipoca/obra2.jpg" alt="Códice de Carne" onerror="this.src='img/tezcatlipoca.png'">
+                                <span class="zoom-hint">✦ Ampliar</span>
+                            </figure>
+                            <div class="work-info">
+                                <div class="work-meta">2024 · 18 MIN · CABARET RITUAL · FESTIVAL X</div>
+                                <h2>Códice de Carne (Obra II)</h2>
+                                <p>
+                                    Intervención escénica que explora la inscripción simbólica sobre la piel y la tensión erótica-sagrada del cuerpo como territorio en disputa.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- OBRA 03 -->
+                        <article class="work-slide">
+                            <figure class="work-photo" data-caption="Obsidiana Viva (2024) — Registro escénico. Foto: Créditos.">
+                                <img src="img/tezcatlipoca/obra3.jpg" alt="Obsidiana Viva" onerror="this.src='img/tezcatlipoca.png'">
+                                <span class="zoom-hint">✦ Ampliar</span>
+                            </figure>
+                            <div class="work-info">
+                                <div class="work-meta">2024 · 20 MIN · SITE-SPECIFIC · ESPACIO Y</div>
+                                <h2>Obsidiana Viva (Obra III)</h2>
+                                <p>
+                                    Acción corporal de resistencia y silencio diseñada para espacios arquitectónicos cargados de memoria histórica.
+                                </p>
+                            </div>
+                        </article>
+
                     </div>
                 </div>
-            </div>
+
+                <!-- CONTROLES DE NAVEGACIÓN DEL VISOR -->
+                <div class="viewer-controls">
+                    <button class="viewer-arrow" id="prevWork" aria-label="Obra anterior">‹</button>
+                    <div class="viewer-dots" id="viewerDots">
+                        <span class="v-dot active" data-index="0"></span>
+                        <span class="v-dot" data-index="1"></span>
+                        <span class="v-dot" data-index="2"></span>
+                    </div>
+                    <button class="viewer-arrow" id="nextWork" aria-label="Siguiente obra">›</button>
+                </div>
+            </section>
+
         </div>
-    </section>
 
-    <!-- REGISTROS DE OBRA -->
-    <main class="archive-main">
-        <div class="section-header">
-            <span class="ornament">✦</span>
-            <h2>Registros <em>Escénicos</em></h2>
-            <p>Documentación curatorial de piezas inscritas en esta línea de investigación.</p>
-        </div>
-
-        <!-- REGISTRO 01 -->
-        <article class="work-record">
-            <header class="work-header">
-                <div class="work-title-group">
-                    <span class="work-index">REGISTRO // 01</span>
-                    <h3>Espejo Humeante (Título de Obra I)</h3>
-                </div>
-                <div class="work-specs">
-                    <span><strong>Año:</strong> 2025</span>
-                    <span><strong>Duración:</strong> 25 min</span>
-                    <span><strong>Formato:</strong> Performance Solo</span>
-                    <span><strong>Sedes:</strong> CDMX / Festival X</span>
-                </div>
-            </header>
-
-            <p class="work-synopsis">
-                Pieza de acción ritual donde el cuerpo emerge desde la penumbra portando fragmentos de espejo negro. La dramaturgia física transita de la inmovilidad escultórica al despojo, invocando la dualidad entre sombra y reflejo ante la mirada pública.
-            </p>
-
-            <!-- GALERÍA CURADA (1 PRINCIPAL + 2 DETALLES) -->
-            <div class="work-gallery">
-                <figure class="gallery-item gallery-main" data-caption="Espejo Humeante (2025) — Registro en escena. Foto: Créditos Fotógrafo.">
-                    <img src="img/tezcatlipoca/obra1-01.jpg" alt="Espejo Humeante registro principal" onerror="this.src='img/tezcatlipoca.png'">
-                    <figcaption>01 // Vista general del dispositivo escénico</figcaption>
-                </figure>
-
-                <figure class="gallery-item" data-caption="Espejo Humeante (2025) — Detalle de acción corporal.">
-                    <img src="img/tezcatlipoca/obra1-02.jpg" alt="Espejo Humeante detalle 1" onerror="this.src='img/tezcatlipoca.png'">
-                    <figcaption>02 // Estudio de gestualidad</figcaption>
-                </figure>
-
-                <figure class="gallery-item" data-caption="Espejo Humeante (2025) — Interacción con materia ritual.">
-                    <img src="img/tezcatlipoca/obra1-03.jpg" alt="Espejo Humeante detalle 2" onerror="this.src='img/tezcatlipoca.png'">
-                    <figcaption>03 // Materia y atmósfera</figcaption>
-                </figure>
-            </div>
-        </article>
-
-        <!-- REGISTRO 02 -->
-        <article class="work-record">
-            <header class="work-header">
-                <div class="work-title-group">
-                    <span class="work-index">REGISTRO // 02</span>
-                    <h3>Códice de Carne (Título de Obra II)</h3>
-                </div>
-                <div class="work-specs">
-                    <span><strong>Año:</strong> 2024</span>
-                    <span><strong>Duración:</strong> 18 min</span>
-                    <span><strong>Formato:</strong> Site-Specific / Cabaret Ritual</span>
-                    <span><strong>Sedes:</strong> Espacio Cultural Y</span>
-                </div>
-            </header>
-
-            <p class="work-synopsis">
-                Intervención escénica concebida para espacios no convencionales. Explora la inscripción simbólica sobre la piel y la tensión erótica-sagrada del cuerpo como territorio en disputa.
-            </p>
-
-            <div class="work-gallery">
-                <figure class="gallery-item gallery-main" data-caption="Códice de Carne (2024) — Registro en escena. Foto: Créditos Fotógrafo.">
-                    <img src="img/tezcatlipoca/obra2-01.jpg" alt="Códice de Carne registro principal" onerror="this.src='img/tezcatlipoca.png'">
-                    <figcaption>01 // Secuencia central del rito</figcaption>
-                </figure>
-
-                <figure class="gallery-item" data-caption="Códice de Carne (2024) — Detalle lumínico.">
-                    <img src="img/tezcatlipoca/obra2-02.jpg" alt="Códice de Carne detalle 1" onerror="this.src='img/tezcatlipoca.png'">
-                    <figcaption>02 // Iluminación y sombra</figcaption>
-                </figure>
-
-                <figure class="gallery-item" data-caption="Códice de Carne (2024) — Cierre de acción.">
-                    <img src="img/tezcatlipoca/obra2-03.jpg" alt="Códice de Carne detalle 2" onerror="this.src='img/tezcatlipoca.png'">
-                    <figcaption>03 // Detalle de cierre</figcaption>
-                </figure>
-            </div>
-        </article>
-
-        <!-- PORTAL DE TRÁNSITO ENTRE DEIDADES -->
-        <nav class="deity-portal-nav" aria-label="Navegación entre deidades">
-            <a href="index.html#portafolio" class="portal-link">
-                <span class="portal-dir">↑ Regresar</span>
-                <span class="portal-name">Altar Central</span>
-            </a>
-            <a href="dionysos.html" class="portal-link">
-                <span class="portal-dir">Siguiente Deidad →</span>
-                <span class="portal-name">II · Dionisio</span>
-            </a>
-            <a href="ishtar.html" class="portal-link">
-                <span class="portal-dir">Tercera Deidad →</span>
-                <span class="portal-name">III · Ishtar</span>
-            </a>
+        <!-- PORTAL DE TRÁNSITO INFERIOR -->
+        <nav class="umbral-footer-nav" aria-label="Tránsito entre umbrales">
+            <a href="index.html#portafolio">↑ Volver al Altar</a>
+            <span>•</span>
+            <a href="dionysos.html">Segundo Umbral: Dionisio →</a>
+            <span>•</span>
+            <a href="ishtar.html">Tercer Umbral: Ishtar →</a>
         </nav>
     </main>
 
-    <!-- LIGHTBOX PARA AMPLIAR FOTOS -->
+    <!-- LIGHTBOX PARA VER LA FOTO COMPLETA -->
     <div class="ritual-lightbox" id="ritualLightbox" aria-hidden="true">
         <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">✕</button>
         <div class="lightbox-frame">
@@ -179,18 +145,6 @@
             <p class="lightbox-caption" id="lightboxCaption"></p>
         </div>
     </div>
-
-    <!-- PIE DE PÁGINA -->
-    <footer class="footer">
-        <div class="footer-content">
-            <p>© 2026 Lexie Koishiro — Todos los derechos reservados.</p>
-            <div class="footer-links">
-                <a href="mailto:lexiekoishiro005@gmail.com">lexiekoishiro005@gmail.com</a>
-                <span>•</span>
-                <a href="https://www.instagram.com/lex.koishiro/" target="_blank" rel="noopener">Instagram</a>
-            </div>
-        </div>
-    </footer>
 
     <script>
         // Menú móvil
@@ -203,18 +157,63 @@
             });
         }
 
-        // Lightbox fotográfico
+        // Control del Visor de 3 Obras (Flechas, puntos, teclado y scroll)
+        const track = document.getElementById('viewerTrack');
+        const dots = document.querySelectorAll('.v-dot');
+        const counter = document.getElementById('viewerCounter');
+        const prevBtn = document.getElementById('prevWork');
+        const nextBtn = document.getElementById('nextWork');
+        let currentIndex = 0;
+
+        function goToSlide(index) {
+            const total = dots.length;
+            currentIndex = (index + total) % total;
+            track.scrollTo({
+                left: track.clientWidth * currentIndex,
+                behavior: 'smooth'
+            });
+            dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+            counter.textContent = `0${currentIndex + 1} / 0${total}`;
+        }
+
+        prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+        nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => goToSlide(Number(dot.dataset.index)));
+        });
+
+        // Sincronizar puntos si se desliza con el dedo o trackpad
+        track.addEventListener('scroll', () => {
+            const idx = Math.round(track.scrollLeft / track.clientWidth);
+            if (idx !== currentIndex && idx >= 0 && idx < dots.length) {
+                currentIndex = idx;
+                dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+                counter.textContent = `0${currentIndex + 1} / 0${dots.length}`;
+            }
+        }, { passive: true });
+
+        // Flechas del teclado
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('open')) {
+                if (e.key === 'Escape') closeLightbox();
+                return;
+            }
+            if (e.key === 'ArrowRight') goToSlide(currentIndex + 1);
+            if (e.key === 'ArrowLeft') goToSlide(currentIndex - 1);
+        });
+
+        // Lightbox
         const lightbox = document.getElementById('ritualLightbox');
         const lightboxImg = document.getElementById('lightboxImg');
         const lightboxCaption = document.getElementById('lightboxCaption');
         const lightboxClose = document.getElementById('lightboxClose');
 
-        document.querySelectorAll('.gallery-item').forEach(item => {
-            item.addEventListener('click', () => {
-                const img = item.querySelector('img');
+        document.querySelectorAll('.work-photo').forEach(photo => {
+            photo.addEventListener('click', () => {
+                const img = photo.querySelector('img');
                 lightboxImg.src = img.src;
                 lightboxImg.alt = img.alt;
-                lightboxCaption.textContent = item.dataset.caption || '';
+                lightboxCaption.textContent = photo.dataset.caption || '';
                 lightbox.classList.add('open');
                 lightbox.setAttribute('aria-hidden', 'false');
             });
@@ -228,9 +227,6 @@
         lightboxClose.addEventListener('click', closeLightbox);
         lightbox.addEventListener('click', (e) => {
             if (e.target === lightbox) closeLightbox();
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
         });
     </script>
 </body>
