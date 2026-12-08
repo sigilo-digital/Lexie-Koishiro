@@ -1,30 +1,30 @@
 /* =========================================================
-   TRAYECTORIA — ARCHIVO CRONOLÓGICO Y EDITORIAL
+   TRAYECTORIA — GRIMORIO DE LOS 72 SELLOS Y REY PAIMON
    ========================================================= */
 
 body.trayectoria-page {
     padding-top: 82px;
     background-color: var(--bg-darker);
     background-image:
-        radial-gradient(circle at 18% 12%, rgba(133, 9, 25, 0.32) 0%, transparent 48%),
-        radial-gradient(circle at 85% 65%, rgba(110, 8, 22, 0.24) 0%, transparent 52%),
-        linear-gradient(180deg, #070001 0%, #170104 50%, #070001 100%);
+        radial-gradient(circle at 50% 8%, rgba(133, 9, 25, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 82% 65%, rgba(110, 8, 22, 0.22) 0%, transparent 52%),
+        linear-gradient(180deg, #070001 0%, #150104 50%, #070001 100%);
     color: var(--ivory);
     font-family: var(--font-body);
     min-height: 100vh;
 }
 
 .trayectoria-main {
-    max-width: 1080px;
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 3.5rem 2rem 5rem;
+    padding: 3.2rem 2rem 5rem;
 }
 
 /* --- CABECERA --- */
 .trayectoria-hero {
     text-align: center;
     max-width: 740px;
-    margin: 0 auto 3.8rem;
+    margin: 0 auto 2.6rem;
 }
 
 .trayectoria-kicker {
@@ -32,7 +32,7 @@ body.trayectoria-page {
     letter-spacing: 3.5px;
     color: var(--gold);
     text-transform: uppercase;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.7rem;
 }
 
 .trayectoria-title {
@@ -42,32 +42,282 @@ body.trayectoria-page {
     color: var(--ivory);
     letter-spacing: 2px;
     text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9), 0 0 22px rgba(216, 180, 103, 0.28);
-    margin-bottom: 1.15rem;
+    margin-bottom: 1rem;
 }
 
 .trayectoria-lead {
-    font-size: 0.98rem;
-    line-height: 1.75;
+    font-size: 0.96rem;
+    line-height: 1.72;
     color: var(--text-muted);
     font-weight: 300;
-    margin-bottom: 2.2rem;
+}
+
+/* =========================================================
+   BÓVEDA GOÉTICA DE 72 SELLOS + RELICARIO DEL REY PAIMON
+   ========================================================= */
+.goetia-vault {
+    background: linear-gradient(160deg, rgba(20, 2, 5, 0.95) 0%, rgba(7, 0, 1, 0.98) 100%);
+    border: 1px solid rgba(216, 180, 103, 0.42);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.9), inset 0 0 32px rgba(133, 9, 25, 0.18);
+    padding: 2rem 2.2rem;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.vault-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.4rem;
+}
+
+.vault-label {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+}
+
+.vault-counter {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+}
+
+.vault-counter strong {
+    font-family: var(--font-title);
+    font-size: 3.1rem;
+    font-weight: 400;
+    color: var(--gold-bright);
+    line-height: 1;
+    text-shadow: 0 0 18px var(--gold-glow);
+}
+
+.vault-counter span {
+    font-size: 0.82rem;
+    letter-spacing: 2.5px;
+    color: var(--text-muted);
+}
+
+/* --- RELICARIO DE PAIMON --- */
+.paimon-throne {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    background: rgba(7, 0, 1, 0.82);
+    border: 1px solid rgba(216, 180, 103, 0.3);
+    padding: 0.9rem 1.3rem;
+    max-width: 490px;
+}
+
+.paimon-sigil-ring {
+    position: relative;
+    width: 78px;
+    height: 78px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(216, 180, 103, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, rgba(133, 9, 25, 0.35) 0%, rgba(7, 0, 1, 0.95) 75%);
+    overflow: hidden;
+}
+
+.paimon-svg {
+    width: 66px;
+    height: 66px;
+    color: var(--gold);
+    opacity: 0.72;
+    transition: all 0.5s ease;
+}
+
+.paimon-portrait {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    filter: brightness(0.2) contrast(1.2);
+    transition: opacity 0.8s ease, filter 0.8s ease;
+}
+
+/* Estado desbloqueado (72/72) */
+.paimon-throne.is-crowned {
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 26px var(--gold-glow);
+}
+
+.paimon-throne.is-crowned .paimon-portrait {
+    opacity: 1;
+    filter: brightness(1) contrast(1.05);
+}
+
+.paimon-throne.is-crowned .paimon-svg {
+    opacity: 0.15;
+}
+
+.paimon-rank {
+    display: block;
+    font-size: 0.62rem;
+    letter-spacing: 2.2px;
+    color: var(--cyber-red);
+    margin-bottom: 0.2rem;
+}
+
+.paimon-info h3 {
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--gold-bright);
+    margin-bottom: 0.25rem;
+}
+
+.paimon-info p {
+    font-size: 0.8rem;
+    line-height: 1.48;
+    color: var(--text-muted);
+    font-weight: 300;
+}
+
+/* --- BARRA DE PROGRESO --- */
+.ascension-bar-wrap {
+    width: 100%;
+    height: 4px;
+    background: rgba(216, 180, 103, 0.14);
+    margin-bottom: 1.4rem;
+    overflow: hidden;
+}
+
+.ascension-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--bg-torii-deep), var(--cyber-red), var(--gold-bright));
+    box-shadow: 0 0 12px var(--gold-glow);
+    transition: width 0.8s ease;
+}
+
+/* --- MATRIZ DE LOS 72 SELLOS (12 x 6 EN ESCRITORIO) --- */
+.goetia-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0.45rem;
+}
+
+.spirit-cell {
+    aspect-ratio: 1 / 1;
+    background: rgba(7, 0, 1, 0.85);
+    border: 1px solid rgba(216, 180, 103, 0.16);
+    color: rgba(247, 241, 232, 0.28);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.12rem;
+    cursor: pointer;
+    padding: 0.2rem;
+    transition: all 0.25s ease;
+}
+
+.spirit-num {
+    font-family: var(--font-title);
+    font-size: 0.64rem;
+    letter-spacing: 0.5px;
+}
+
+.spirit-glyph {
+    font-size: 0.62rem;
+    line-height: 1;
+}
+
+.spirit-cell.unlocked {
+    border-color: rgba(216, 180, 103, 0.52);
+    background: radial-gradient(circle at center, rgba(133, 9, 25, 0.36) 0%, rgba(12, 1, 3, 0.95) 100%);
+    color: var(--gold-bright);
+    box-shadow: inset 0 0 8px rgba(216, 180, 103, 0.14);
+}
+
+.spirit-cell.unlocked .spirit-glyph {
+    color: var(--cyber-red);
+    text-shadow: 0 0 6px var(--cyber-red);
+}
+
+/* Sello #9 (Paimon como Guía) y Sello #72 (Corona) */
+.spirit-cell.is-guide.unlocked {
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 12px rgba(216, 180, 103, 0.4);
+}
+
+.spirit-cell.is-crown {
+    border-color: rgba(255, 36, 66, 0.5);
+    color: var(--cyber-red);
+}
+
+.spirit-cell:hover,
+.spirit-cell.selected {
+    border-color: #ffffff;
+    transform: translateY(-2px);
+    z-index: 2;
+}
+
+/* --- INSPECTOR DE SELLO --- */
+.spirit-inspector {
+    margin-top: 1.15rem;
+    padding: 0.85rem 1.1rem;
+    background: rgba(7, 0, 1, 0.78);
+    border-left: 2px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.inspector-tag {
+    font-size: 0.64rem;
+    letter-spacing: 2.2px;
+    color: var(--gold);
+}
+
+.inspector-tag.unlocked-tag {
+    color: var(--gold-bright);
+}
+
+.inspector-tag.locked-tag {
+    color: var(--cyber-red);
+}
+
+.spirit-inspector p {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    font-weight: 300;
+}
+
+.spirit-inspector strong {
+    color: var(--ivory);
+    font-weight: 500;
 }
 
 /* --- FILTROS --- */
+.archive-controls {
+    margin-bottom: 2.6rem;
+}
+
 .archive-filters {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.65rem;
+    gap: 0.6rem;
 }
 
 .filter-btn {
     background: rgba(7, 0, 1, 0.85);
-    border: 1px solid rgba(216, 180, 103, 0.35);
+    border: 1px solid rgba(216, 180, 103, 0.32);
     color: var(--text-muted);
-    padding: 0.55rem 1.05rem;
+    padding: 0.52rem 1rem;
     font-family: var(--font-body);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     letter-spacing: 2px;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -91,7 +341,7 @@ body.trayectoria-page {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 2.1rem;
+    gap: 2rem;
 }
 
 .timeline-line::before {
@@ -115,7 +365,6 @@ body.trayectoria-page {
     grid-template-columns: 140px minmax(0, 1fr);
     gap: 1.5rem;
     align-items: start;
-    transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
 .timeline-item.is-hidden {
@@ -134,7 +383,7 @@ body.trayectoria-page {
 
 .timeline-year {
     font-family: var(--font-title);
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     color: var(--gold-bright);
     letter-spacing: 1px;
 }
@@ -173,9 +422,25 @@ body.trayectoria-page {
 
 .card-venue {
     font-size: 0.68rem;
-    letter-spacing: 2.2px;
+    letter-spacing: 2px;
     color: rgba(247, 241, 232, 0.65);
     text-transform: uppercase;
+}
+
+.card-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.seal-gain {
+    font-size: 0.62rem;
+    letter-spacing: 1.6px;
+    padding: 0.22rem 0.55rem;
+    background: rgba(224, 25, 51, 0.2);
+    border: 1px solid rgba(255, 36, 66, 0.55);
+    color: #ff9aa7;
 }
 
 .card-tag {
@@ -192,19 +457,21 @@ body.trayectoria-page {
     color: #ff8c9b;
 }
 
-.card-tag.tag-dionysos {
-    border-color: rgba(164, 34, 68, 0.65);
-    color: #e68aa8;
-}
-
 .card-tag.tag-ishtar {
     border-color: rgba(232, 184, 88, 0.65);
     color: var(--gold-bright);
 }
 
+.card-tag.tag-curaduria,
+.card-tag.tag-publicacion,
+.card-tag.tag-colectivo {
+    border-color: rgba(216, 180, 103, 0.6);
+    color: var(--gold-bright);
+}
+
 .timeline-card h2 {
     font-family: var(--font-title);
-    font-size: 1.55rem;
+    font-size: 1.5rem;
     font-weight: 400;
     color: var(--ivory);
     margin-bottom: 0.3rem;
@@ -213,7 +480,7 @@ body.trayectoria-page {
 .card-discipline {
     font-size: 0.8rem;
     color: var(--gold);
-    letter-spacing: 0.6px;
+    letter-spacing: 0.5px;
     margin-bottom: 0.85rem;
 }
 
@@ -341,15 +608,28 @@ body.trayectoria-page {
     }
 
     .trayectoria-main {
-        padding: 1.8rem 1.15rem 3.2rem;
+        padding: 1.6rem 1.1rem 3.2rem;
     }
 
-    .trayectoria-hero {
-        margin-bottom: 2.4rem;
+    .goetia-vault {
+        padding: 1.25rem 1rem;
     }
 
-    .trayectoria-lead {
-        font-size: 0.9rem;
+    .vault-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .paimon-throne {
+        width: 100%;
+        padding: 0.8rem 0.9rem;
+    }
+
+    /* 6 columnas x 12 filas en teléfono */
+    .goetia-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 0.35rem;
     }
 
     .timeline-line::before {
@@ -376,11 +656,11 @@ body.trayectoria-page {
     }
 
     .timeline-card {
-        padding: 1.25rem 1.15rem;
+        padding: 1.2rem 1.1rem;
     }
 
     .timeline-card h2 {
-        font-size: 1.32rem;
+        font-size: 1.3rem;
     }
 
     .dossier-grid {
