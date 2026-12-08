@@ -159,7 +159,7 @@
                     window.requestAnimationFrame(() => {
                         const currentScrollY = window.scrollY;
                         if (Math.abs(currentScrollY - lastScrollY) > 10) {
-                            if (currentScrollY > 40 && currentScrollY > lastScrollY) {
+                            if (currentScrollY > 8 && currentScrollY > lastScrollY) {
                                 navbar.classList.add('nav-hidden');
                             } else {
                                 navbar.classList.remove('nav-hidden');
