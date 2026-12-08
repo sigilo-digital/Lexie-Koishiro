@@ -425,3 +425,36 @@
     display: block;
     transition: transform 0.6s ease, filter 0.4s ease;
 }
+/* =========================================================
+   TEMA II: DIONISIO — VINO FESTIVO & ÉXTASIS COLECTIVO
+   ========================================================= */
+.umbral-stage.theme-dionysos {
+    background:
+        radial-gradient(circle at 22% 45%, rgba(168, 16, 46, 0.52) 0%, rgba(82, 6, 20, 0.36) 42%, #090002 78%),
+        radial-gradient(circle at 78% 55%, rgba(125, 10, 32, 0.28) 0%, transparent 65%);
+}
+
+.theme-dionysos .totem-aura {
+    width: 270px;
+    height: 270px;
+    background: radial-gradient(circle, rgba(224, 25, 51, 0.52) 0%, rgba(216, 180, 103, 0.22) 52%, transparent 74%);
+}
+
+.theme-dionysos .totem-img {
+    filter: contrast(1.12) brightness(1.04) drop-shadow(0 0 26px rgba(224, 25, 51, 0.65));
+}
+
+.theme-dionysos .umbral-viewer {
+    background: linear-gradient(180deg, rgba(14, 1, 4, 0.94) 0%, rgba(56, 4, 15, 0.96) 100%);
+    border-color: rgba(216, 180, 103, 0.55);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.88), 0 0 32px rgba(185, 15, 45, 0.26);
+}
+
+.theme-dionysos .work-caption-overlay {
+    background: linear-gradient(
+        to top,
+        rgba(24, 2, 7, 0.96) 0%,
+        rgba(46, 4, 12, 0.72) 55%,
+        transparent 100%
+    );
+}
