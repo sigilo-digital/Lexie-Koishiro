@@ -402,22 +402,23 @@
         );
 }
 
-.theme-ishtar .totem-aura {
-    width: 280px;
-    height: 280px;
+theme-ishtar .totem-aura {
+    width: 310px;
+    height: 310px;
     background: radial-gradient(
         circle,
-        rgba(205, 16, 42, 0.58) 0%,
-        rgba(216, 180, 103, 0.28) 46%,
+        rgba(242, 208, 132, 0.55) 0%,
+        rgba(255, 36, 74, 0.45) 48%,
         transparent 74%
     );
-    filter: blur(22px);
+    filter: blur(24px);
 }
 
 .theme-ishtar .totem-img {
-    filter: contrast(1.15) brightness(1.03) drop-shadow(0 12px 28px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 22px rgba(190, 12, 36, 0.65));
+    filter: contrast(1.13) brightness(1.05)
+            drop-shadow(0 0 18px rgba(242, 208, 132, 0.58))
+            drop-shadow(0 0 36px rgba(255, 30, 68, 0.65));
 }
-
 .theme-ishtar .umbral-thesis {
     border-left-color: #d8b467;
     color: #efe2e4;
