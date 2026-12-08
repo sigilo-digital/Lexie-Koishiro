@@ -50,6 +50,20 @@ body {
 .navbar.nav-hidden {
     transform: translateY(-100%);
 }
+/* Compensa la altura de la barra fija en el inicio sin cortar el fondo */
+body {
+    padding-top: 82px;
+}
+
+/* Evita que las páginas de deidades dupliquen ese espacio */
+body:has(.umbral-stage) {
+    padding-top: 0;
+}
+
+/* Ajuste para que al hacer clic en #portafolio o #semblanza no queden pegados arriba */
+section[id] {
+    scroll-margin-top: 24px;
+}
 
 .nav-container {
     max-width: 1340px;
