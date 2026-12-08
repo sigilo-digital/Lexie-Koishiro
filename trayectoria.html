@@ -12,7 +12,17 @@
 </head>
 <body class="trayectoria-page">
 
-    <!-- ESCENARIO DE SIGILOS FLOTANTES CON ANILLOS DE JERARQUÍA PERSA -->
+    <!-- PANTALLA DE TOMA ABSOLUTA DEL REY PAIMON (SE ACTIVA AL CUMPLIRSE LOS 71 SELLOS) -->
+    <div class="paimon-takeover-screen" id="paimonTakeoverScreen" aria-hidden="true" hidden>
+        <div class="glitch-noise-layer"></div>
+        <img src="img/paimon_revelado.jpg" alt="Rey Paimon Revelado" class="paimon-revealed-full">
+        <div class="paimon-revealed-caption">
+            <span>LXXI / LXXII • EL VELO HA CAÍDO</span>
+            <strong>REY PAIMON</strong>
+        </div>
+    </div>
+
+    <!-- ESCENARIO DE SIGILOS FLOTANTES CON ANILLOS DE JERARQUÍA PERSA CONCÉNTRICOS -->
     <div class="floating-sigils-stage" id="floatingSigilsStage" aria-hidden="true"></div>
 
     <!-- ORÁCULO CRÍPTICO CON RANGO GOÉTICO -->
@@ -51,11 +61,10 @@
         </div>
     </header>
 
-    <main class="trayectoria-main">
+    <main class="trayectoria-main" id="trayectoriaMain">
 
-        <!-- SANTUARIO PERSA DEL REY PAIMON (MONUMENTAL + SHAMSEH DE 8 PUNTAS) -->
+        <!-- SANTUARIO PERSA DEL REY PAIMON -->
         <section class="persian-sanctuary">
-            <!-- Arco apuntado persa (Iwan) en doble filigrana dorada -->
             <div class="persian-arch-frame" aria-hidden="true">
                 <svg viewBox="0 0 540 340" class="arch-svg">
                     <path d="M18,340 L18,175 Q18,70 270,14 Q522,70 522,175 L522,340" fill="none" stroke="currentColor" stroke-width="0.9"/>
@@ -64,15 +73,16 @@
                 </svg>
             </div>
 
-            <p class="trayectoria-kicker">۞ &nbsp; BITÁCORA DEL OESTE • IX / LXXII &nbsp; ۞</p>
+            <p class="trayectoria-kicker" id="sealsCounterLabel">۞ &nbsp; BITÁCORA DEL OESTE • 09 / 71 SELLOS &nbsp; ۞</p>
 
             <!-- MEDALLÓN IMPERIAL DEL REY PAIMON -->
-            <div class="paimon-monument" id="paimonMonument">
-                <!-- Estrella Shamseh Persa de 8 puntas -->
-                <div class="paimon-shamseh-sq sq-one"></div>
-                <div class="paimon-shamseh-sq sq-two"></div>
-                <div class="paimon-astrolabe-ring"></div>
-                <div class="paimon-astrolabe-ring inner"></div>
+            <div class="paimon-monument" id="paimonMonument" title="El trono aguarda los 71 sellos">
+                <svg class="paimon-shamseh-svg" viewBox="0 0 240 240" aria-hidden="true">
+                    <rect class="sq-cw" x="35" y="35" width="170" height="170" fill="none" stroke="currentColor" stroke-width="1"/>
+                    <rect class="sq-ccw" x="35" y="35" width="170" height="170" transform="rotate(45 120 120)" fill="none" stroke="currentColor" stroke-width="0.8"/>
+                    <circle cx="120" cy="120" r="114" fill="none" stroke="currentColor" stroke-width="1.1"/>
+                    <circle class="ring-dash" cx="120" cy="120" r="104" fill="none" stroke="currentColor" stroke-width="0.7" stroke-dasharray="3 5"/>
+                </svg>
 
                 <div class="paimon-core">
                     <img src="img/paimon.png" alt="Sello del Rey Paimon" class="paimon-sigil-full" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
@@ -95,11 +105,11 @@
                 «Cuando la corona pese sobre tu propia frente, el velo del Oeste caerá por completo.»
             </p>
             <p class="trayectoria-subtitle">
-                Toca cualquier folio iluminado para despertar los sigilos que custodiaron cada umbral.
+                Toca cualquier estrella del recorrido para despertar los sigilos que custodiaron aquel umbral.
             </p>
         </section>
 
-        <!-- BARRA DE NAVEGACIÓN DE ARCHIVO: CARTUCHOS DE AÑO + DESPLEGABLE PERSA -->
+        <!-- BARRA DE FILTROS MINIMALISTA -->
         <section class="archive-controls" aria-label="Filtros de trayectoria">
             <div class="year-buttons" role="tablist" aria-label="Filtrar por año">
                 <button type="button" class="year-btn active" data-year="all">TODOS</button>
@@ -122,182 +132,243 @@
             </div>
         </section>
 
-        <!-- RETÍCULA DE MANUSCRITOS ILUMINADOS PERSAS (MURAQQA) -->
-        <section class="folios-grid" aria-label="Obras, curadurías y publicaciones">
+        <!-- CRONOLOGÍA ESTELAR FLOTANTE (UNA COLUMNA LIMPIA, SIN CAJAS, CON HALOS Y FIGURITA DEL DIOS) -->
+        <section class="astral-timeline" aria-label="Cronología estelar">
+            <div class="astral-axis" aria-hidden="true"></div>
 
             <!-- 1. CURADURÍA 2026 -->
-            <article class="folio-card type-curaduria" data-years="2026" data-cats="curaduria tezcatlipoca ishtar" data-spirits="bael,asmoday" tabindex="0" role="button" aria-expanded="false">
-                <div class="folio-ornament-header">
-                    <span class="folio-cartouche badge-curaduria">CURADURÍA &amp; DIRECCIÓN</span>
-                    <span class="folio-year">2026</span>
-                </div>
-                <h2>Violencia Cegada, Muerte Anestesiada</h2>
-                <p class="folio-venue">Galería Canalla • Nezahualcóyotl, EDOMEX</p>
-                <div class="persian-divider" aria-hidden="true"><span>۞</span></div>
-                <p class="folio-summary">
-                    Ciclo de 8 piezas (6 performances, instalación sonora y cabaret sonidero) para llevar las artes corporales a la periferia.
-                </p>
-                <div class="folio-footer">
-                    <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
+            <article class="astral-node tone-curaduria" data-years="2026" data-cats="curaduria tezcatlipoca ishtar" data-spirits="bael,asmoday" tabindex="0" role="button" aria-expanded="false">
+                <div class="astral-halo" aria-hidden="true"></div>
+                <div class="astral-star-point" aria-hidden="true">✦</div>
+
+                <div class="astral-content">
+                    <div class="astral-meta">
+                        <span class="deity-totem" data-deity="tezcatlipoca" title="Umbral Tezcatlipoca / Ishtar"></span>
+                        <span class="astral-year">2026</span>
+                        <span class="astral-sep">•</span>
+                        <span class="astral-tag">CURADURÍA &amp; DIRECCIÓN</span>
+                    </div>
+                    <h2>Violencia Cegada, Muerte Anestesiada</h2>
+                    <p class="astral-venue">Galería Canalla • Nezahualcóyotl, EDOMEX</p>
+                    <p class="astral-desc">
+                        Ciclo de 8 piezas (6 performances, instalación sonora y cabaret sonidero) llevando las artes corporales hacia la periferia.
+                    </p>
+                    <div class="astral-actions">
+                        <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
+                    </div>
                 </div>
             </article>
 
             <!-- 2. PERFORMANCE 2026 -->
-            <article class="folio-card type-performance" data-years="2026" data-cats="performance ishtar" data-spirits="asmoday,beleth,bael" tabindex="0" role="button" aria-expanded="false">
-                <div class="folio-ornament-header">
-                    <span class="folio-cartouche badge-performance">PERFORMANCE EN VIVO</span>
-                    <span class="folio-year">2026</span>
-                </div>
-                <h2>Gitana</h2>
-                <p class="folio-venue">Galería Canalla • Nezahualcóyotl, EDOMEX</p>
-                <div class="persian-divider" aria-hidden="true"><span>۞</span></div>
-                <p class="folio-summary">
-                    Pieza escénica sobre el cuerpo errante, el oráculo y la apertura hacia el burlesque ritual.
-                </p>
-                <div class="folio-footer">
-                    <a href="ishtar.html" class="folio-link" onclick="event.stopPropagation()">UMBRAL ISHTAR →</a>
-                    <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
+            <article class="astral-node tone-performance" data-years="2026" data-cats="performance ishtar" data-spirits="asmoday,beleth,bael" tabindex="0" role="button" aria-expanded="false">
+                <div class="astral-halo" aria-hidden="true"></div>
+                <div class="astral-star-point" aria-hidden="true">✦</div>
+
+                <div class="astral-content">
+                    <div class="astral-meta">
+                        <span class="deity-totem" data-deity="ishtar" title="Umbral Ishtar"></span>
+                        <span class="astral-year">2026</span>
+                        <span class="astral-sep">•</span>
+                        <span class="astral-tag">PERFORMANCE EN VIVO</span>
+                    </div>
+                    <h2>Gitana</h2>
+                    <p class="astral-venue">Galería Canalla • Nezahualcóyotl, EDOMEX</p>
+                    <p class="astral-desc">
+                        Pieza escénica sobre el cuerpo errante, el oráculo y la puerta abierta hacia el burlesque ritual.
+                    </p>
+                    <div class="astral-actions">
+                        <a href="ishtar.html" class="astral-link" onclick="event.stopPropagation()">EXPLORAR UMBRAL ISHTAR →</a>
+                        <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
+                    </div>
                 </div>
             </article>
 
             <!-- 3. PERFORMANCE 2026 -->
-            <article class="folio-card type-performance" data-years="2026" data-cats="performance tezcatlipoca" data-spirits="ose,bael" tabindex="0" role="button" aria-expanded="false">
-                <div class="folio-ornament-header">
-                    <span class="folio-cartouche badge-performance">PERFORMANCE EN VIVO</span>
-                    <span class="folio-year">2026</span>
-                </div>
-                <h2>Nigredo</h2>
-                <p class="folio-venue">Centro Cultural La Pirámide • CDMX</p>
-                <div class="persian-divider" aria-hidden="true"><span>۞</span></div>
-                <p class="folio-summary">
-                    Acción alquímica sobre la disolución y la oscuridad primordial. Gestión de colectiva Jacarandas y Violetas.
-                </p>
-                <div class="folio-footer">
-                    <a href="tezcatlipoca.html" class="folio-link" onclick="event.stopPropagation()">UMBRAL TEZCATLIPOCA →</a>
-                    <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
+            <article class="astral-node tone-performance" data-years="2026" data-cats="performance tezcatlipoca" data-spirits="ose,bael" tabindex="0" role="button" aria-expanded="false">
+                <div class="astral-halo" aria-hidden="true"></div>
+                <div class="astral-star-point" aria-hidden="true">✦</div>
+
+                <div class="astral-content">
+                    <div class="astral-meta">
+                        <span class="deity-totem" data-deity="tezcatlipoca" title="Umbral Tezcatlipoca"></span>
+                        <span class="astral-year">2026</span>
+                        <span class="astral-sep">•</span>
+                        <span class="astral-tag">PERFORMANCE EN VIVO</span>
+                    </div>
+                    <h2>Nigredo</h2>
+                    <p class="astral-venue">Centro Cultural La Pirámide • CDMX</p>
+                    <p class="astral-desc">
+                        Acción alquímica sobre la disolución y la oscuridad primordial. Gestión de colectiva Jacarandas y Violetas.
+                    </p>
+                    <div class="astral-actions">
+                        <a href="tezcatlipoca.html" class="astral-link" onclick="event.stopPropagation()">EXPLORAR UMBRAL TEZCATLIPOCA →</a>
+                        <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
+                    </div>
                 </div>
             </article>
 
             <!-- 4. CURADURÍA EN MUSEO 2025 -->
-            <article class="folio-card type-curaduria" data-years="2025" data-cats="curaduria tezcatlipoca" data-spirits="amon,forneus" tabindex="0" role="button" aria-expanded="false">
-                <div class="folio-ornament-header">
-                    <span class="folio-cartouche badge-curaduria">CURADURÍA EN MUSEO</span>
-                    <span class="folio-year">2025</span>
-                </div>
-                <h2>Tezcatlipoca: Rituales del caos</h2>
-                <p class="folio-venue">Museo UNAM Hoy • Ciudad de México</p>
-                <div class="persian-divider" aria-hidden="true"><span>۞</span></div>
-                <p class="folio-summary">
-                    Dirección y gestión curatorial de un ciclo de ocho piezas performáticas centradas en ritualidad contemporánea y caos simbólico.
-                </p>
-                <div class="folio-footer">
-                    <a href="tezcatlipoca.html" class="folio-link" onclick="event.stopPropagation()">UMBRAL TEZCATLIPOCA →</a>
-                    <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
+            <article class="astral-node tone-curaduria" data-years="2025" data-cats="curaduria tezcatlipoca" data-spirits="amon,forneus" tabindex="0" role="button" aria-expanded="false">
+                <div class="astral-halo" aria-hidden="true"></div>
+                <div class="astral-star-point" aria-hidden="true">✦</div>
+
+                <div class="astral-content">
+                    <div class="astral-meta">
+                        <span class="deity-totem" data-deity="tezcatlipoca" title="Umbral Tezcatlipoca"></span>
+                        <span class="astral-year">2025</span>
+                        <span class="astral-sep">•</span>
+                        <span class="astral-tag">CURADURÍA EN MUSEO</span>
+                    </div>
+                    <h2>Tezcatlipoca: Rituales del caos</h2>
+                    <p class="astral-venue">Museo UNAM Hoy • Ciudad de México</p>
+                    <p class="astral-desc">
+                        Dirección y gestión curatorial de un ciclo de ocho piezas performáticas centradas en ritualidad contemporánea y caos simbólico.
+                    </p>
+                    <div class="astral-actions">
+                        <a href="tezcatlipoca.html" class="astral-link" onclick="event.stopPropagation()">EXPLORAR UMBRAL TEZCATLIPOCA →</a>
+                        <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
+                    </div>
                 </div>
             </article>
 
             <!-- 5. PERFORMANCE 2025 -->
-            <article class="folio-card type-performance" data-years="2025" data-cats="performance ishtar" data-spirits="decarabia,amon" tabindex="0" role="button" aria-expanded="false">
-                <div class="folio-ornament-header">
-                    <span class="folio-cartouche badge-performance">PERFORMANCE EN VIVO</span>
-                    <span class="folio-year">2025</span>
-                </div>
-                <h2>Vampirismo de Arashk</h2>
-                <p class="folio-venue">Centro Comunitario Manos Amiguex • CDMX</p>
-                <div class="persian-divider" aria-hidden="true"><span>۞</span></div>
-                <p class="folio-summary">
-                    Exploración corporal en torno al deseo, la sed ritual y el mito nocturno.
-                </p>
-                <div class="folio-footer">
-                    <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
+            <article class="astral-node tone-performance" data-years="2025" data-cats="performance ishtar" data-spirits="decarabia,amon" tabindex="0" role="button" aria-expanded="false">
+                <div class="astral-halo" aria-hidden="true"></div>
+                <div class="astral-star-point" aria-hidden="true">✦</div>
+
+                <div class="astral-content">
+                    <div class="astral-meta">
+                        <span class="deity-totem" data-deity="ishtar" title="Umbral Ishtar"></span>
+                        <span class="astral-year">2025</span>
+                        <span class="astral-sep">•</span>
+                        <span class="astral-tag">PERFORMANCE EN VIVO</span>
+                    </div>
+                    <h2>Vampirismo de Arashk</h2>
+                    <p class="astral-venue">Centro Comunitario Manos Amiguex • CDMX</p>
+                    <p class="astral-desc">
+                        Exploración corporal en torno al deseo, la sed ritual y el mito nocturno.
+                    </p>
+                    <div class="astral-actions">
+                        <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
+                    </div>
                 </div>
             </article>
 
             <!-- 6. COLECTIVO 2024 - ACTUAL -->
-            <article class="folio-card type-colectivo" data-years="2024 2025 2026" data-cats="colectivo tezcatlipoca" data-spirits="forneus,stolas" tabindex="0" role="button" aria-expanded="false">
-                <div class="folio-ornament-header">
-                    <span class="folio-cartouche badge-colectivo">DIRECCIÓN COLECTIVA</span>
-                    <span class="folio-year">2024–26</span>
-                </div>
-                <h2>Zorros y Nahuales</h2>
-                <p class="folio-venue">Co-fundador y Director • Ciudad de México</p>
-                <div class="persian-divider" aria-hidden="true"><span>۞</span></div>
-                <p class="folio-summary">
-                    Colectivo interdisciplinario que articula prácticas corporales y gestión desde el performance contemporáneo.
-                </p>
-                <div class="folio-footer">
-                    <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
+            <article class="astral-node tone-editorial" data-years="2024 2025 2026" data-cats="colectivo tezcatlipoca" data-spirits="forneus,stolas" tabindex="0" role="button" aria-expanded="false">
+                <div class="astral-halo" aria-hidden="true"></div>
+                <div class="astral-star-point" aria-hidden="true">✦</div>
+
+                <div class="astral-content">
+                    <div class="astral-meta">
+                        <span class="deity-totem" data-deity="tezcatlipoca" title="Umbral Tezcatlipoca"></span>
+                        <span class="astral-year">2024–26</span>
+                        <span class="astral-sep">•</span>
+                        <span class="astral-tag">DIRECCIÓN COLECTIVA</span>
+                    </div>
+                    <h2>Zorros y Nahuales</h2>
+                    <p class="astral-venue">Co-fundador y Director • Ciudad de México</p>
+                    <p class="astral-desc">
+                        Colectivo interdisciplinario que articula prácticas corporales y gestión cultural desde el performance contemporáneo.
+                    </p>
+                    <div class="astral-actions">
+                        <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
+                    </div>
                 </div>
             </article>
 
             <!-- 7. PERFORMANCE EN MUSEO 2024 -->
-            <article class="folio-card type-performance" data-years="2024" data-cats="performance tezcatlipoca" data-spirits="stolas" tabindex="0" role="button" aria-expanded="false">
-                <div class="folio-ornament-header">
-                    <span class="folio-cartouche badge-performance">PERFORMANCE EN MUSEO</span>
-                    <span class="folio-year">2024</span>
-                </div>
-                <h2>Tezcatlipoca Neapantlami</h2>
-                <p class="folio-venue">Museo UNAM Hoy • Ciudad de México</p>
-                <div class="persian-divider" aria-hidden="true"><span>۞</span></div>
-                <p class="folio-summary">
-                    Performance colectivo sobre el estado liminal del <em>nepantla</em>: habitar la grieta entre mundos y memorias.
-                </p>
-                <div class="folio-footer">
-                    <a href="tezcatlipoca.html" class="folio-link" onclick="event.stopPropagation()">UMBRAL TEZCATLIPOCA →</a>
-                    <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
+            <article class="astral-node tone-performance" data-years="2024" data-cats="performance tezcatlipoca" data-spirits="stolas" tabindex="0" role="button" aria-expanded="false">
+                <div class="astral-halo" aria-hidden="true"></div>
+                <div class="astral-star-point" aria-hidden="true">✦</div>
+
+                <div class="astral-content">
+                    <div class="astral-meta">
+                        <span class="deity-totem" data-deity="tezcatlipoca" title="Umbral Tezcatlipoca"></span>
+                        <span class="astral-year">2024</span>
+                        <span class="astral-sep">•</span>
+                        <span class="astral-tag">PERFORMANCE EN MUSEO</span>
+                    </div>
+                    <h2>Tezcatlipoca Neapantlami</h2>
+                    <p class="astral-venue">Museo UNAM Hoy • Ciudad de México</p>
+                    <p class="astral-desc">
+                        Performance colectivo sobre el estado liminal del <em>nepantla</em>: habitar la grieta entre mundos y memorias.
+                    </p>
+                    <div class="astral-actions">
+                        <a href="tezcatlipoca.html" class="astral-link" onclick="event.stopPropagation()">EXPLORAR UMBRAL TEZCATLIPOCA →</a>
+                        <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
+                    </div>
                 </div>
             </article>
 
             <!-- 8. PUBLICACIÓN 2024 -->
-            <article class="folio-card type-publicacion" data-years="2024" data-cats="publicacion ishtar" data-spirits="stolas,orobas" tabindex="0" role="button" aria-expanded="false">
-                <div class="folio-ornament-header">
-                    <span class="folio-cartouche badge-publicacion">PUBLICACIÓN UNAM</span>
-                    <span class="folio-year">2024</span>
-                </div>
-                <h2>Tiamat, madre dual, madre caos</h2>
-                <p class="folio-venue">Revista Plataforma UNAM • UNAM</p>
-                <div class="persian-divider" aria-hidden="true"><span>۞</span></div>
-                <p class="folio-summary">
-                    Videoperformance publicado en el artículo «Memorial de una pérdida (familiar)», transmutando el duelo en imagen ritual.
-                </p>
-                <div class="folio-footer">
-                    <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
+            <article class="astral-node tone-editorial" data-years="2024" data-cats="publicacion ishtar" data-spirits="stolas,orobas" tabindex="0" role="button" aria-expanded="false">
+                <div class="astral-halo" aria-hidden="true"></div>
+                <div class="astral-star-point" aria-hidden="true">✦</div>
+
+                <div class="astral-content">
+                    <div class="astral-meta">
+                        <span class="deity-totem" data-deity="ishtar" title="Umbral Ishtar / Tiamat"></span>
+                        <span class="astral-year">2024</span>
+                        <span class="astral-sep">•</span>
+                        <span class="astral-tag">PUBLICACIÓN UNAM</span>
+                    </div>
+                    <h2>Tiamat, madre dual, madre caos</h2>
+                    <p class="astral-venue">Revista Plataforma UNAM • UNAM</p>
+                    <p class="astral-desc">
+                        Videoperformance publicado en el artículo «Memorial de una pérdida (familiar)», transmutando el duelo en imagen ritual.
+                    </p>
+                    <div class="astral-actions">
+                        <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
+                    </div>
                 </div>
             </article>
 
             <!-- 9. REPERFORMANCE 2024 -->
-            <article class="folio-card type-performance" data-years="2024" data-cats="performance tezcatlipoca" data-spirits="orobas" tabindex="0" role="button" aria-expanded="false">
-                <div class="folio-ornament-header">
-                    <span class="folio-cartouche badge-performance">PERFORMANCE EN VIVO</span>
-                    <span class="folio-year">2024</span>
-                </div>
-                <h2>Reperformance: Voces de la muerte y el viento</h2>
-                <p class="folio-venue">FARO Oriente • Ciudad de México</p>
-                <div class="persian-divider" aria-hidden="true"><span>۞</span></div>
-                <p class="folio-summary">
-                    Reactivación escénica en el marco de <em>Ohtli Mictlan</em>, profundizando en el rito con la muerte y el viento.
-                </p>
-                <div class="folio-footer">
-                    <a href="tezcatlipoca.html" class="folio-link" onclick="event.stopPropagation()">UMBRAL TEZCATLIPOCA →</a>
-                    <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
+            <article class="astral-node tone-performance" data-years="2024" data-cats="performance tezcatlipoca" data-spirits="orobas" tabindex="0" role="button" aria-expanded="false">
+                <div class="astral-halo" aria-hidden="true"></div>
+                <div class="astral-star-point" aria-hidden="true">✦</div>
+
+                <div class="astral-content">
+                    <div class="astral-meta">
+                        <span class="deity-totem" data-deity="tezcatlipoca" title="Umbral Tezcatlipoca"></span>
+                        <span class="astral-year">2024</span>
+                        <span class="astral-sep">•</span>
+                        <span class="astral-tag">PERFORMANCE EN VIVO</span>
+                    </div>
+                    <h2>Reperformance: Voces de la muerte y el viento</h2>
+                    <p class="astral-venue">FARO Oriente • Ciudad de México</p>
+                    <p class="astral-desc">
+                        Reactivación escénica en el marco de <em>Ohtli Mictlan</em>, profundizando en el rito con la muerte y el viento.
+                    </p>
+                    <div class="astral-actions">
+                        <a href="tezcatlipoca.html" class="astral-link" onclick="event.stopPropagation()">EXPLORAR UMBRAL TEZCATLIPOCA →</a>
+                        <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
+                    </div>
                 </div>
             </article>
 
             <!-- 10. PERFORMANCE ORIGINAL 2024 -->
-            <article class="folio-card type-performance" data-years="2024" data-cats="performance tezcatlipoca" data-spirits="orobas" tabindex="0" role="button" aria-expanded="false">
-                <div class="folio-ornament-header">
-                    <span class="folio-cartouche badge-performance">PERFORMANCE EN VIVO</span>
-                    <span class="folio-year">2024</span>
-                </div>
-                <h2>Voces de la muerte y el viento</h2>
-                <p class="folio-venue">FARO Aragón • Ciudad de México</p>
-                <div class="persian-divider" aria-hidden="true"><span>۞</span></div>
-                <p class="folio-summary">
-                    Acción ritual dentro de «Caminando entre los muertos» y la exposición fotográfica <em>Ohtli Mictlan</em> (Colectivo Daymosycanela).
-                </p>
-                <div class="folio-footer">
-                    <a href="tezcatlipoca.html" class="folio-link" onclick="event.stopPropagation()">UMBRAL TEZCATLIPOCA →</a>
-                    <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
+            <article class="astral-node tone-performance" data-years="2024" data-cats="performance tezcatlipoca" data-spirits="orobas" tabindex="0" role="button" aria-expanded="false">
+                <div class="astral-halo" aria-hidden="true"></div>
+                <div class="astral-star-point" aria-hidden="true">✦</div>
+
+                <div class="astral-content">
+                    <div class="astral-meta">
+                        <span class="deity-totem" data-deity="tezcatlipoca" title="Umbral Tezcatlipoca"></span>
+                        <span class="astral-year">2024</span>
+                        <span class="astral-sep">•</span>
+                        <span class="astral-tag">PERFORMANCE EN VIVO</span>
+                    </div>
+                    <h2>Voces de la muerte y el viento</h2>
+                    <p class="astral-venue">FARO Aragón • Ciudad de México</p>
+                    <p class="astral-desc">
+                        Acción ritual dentro de «Caminando entre los muertos» y la exposición fotográfica <em>Ohtli Mictlan</em> (Colectivo Daymosycanela).
+                    </p>
+                    <div class="astral-actions">
+                        <a href="tezcatlipoca.html" class="astral-link" onclick="event.stopPropagation()">EXPLORAR UMBRAL TEZCATLIPOCA →</a>
+                        <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
+                    </div>
                 </div>
             </article>
 
@@ -331,7 +402,7 @@
     </main>
 
     <!-- PIE DE PÁGINA -->
-    <footer class="footer">
+    <footer class="footer" id="footer">
         <div class="footer-content">
             <p>© 2026 Lexie Koishiro — Todos los derechos reservados.</p>
             <div class="footer-links">
@@ -342,8 +413,50 @@
         </div>
     </footer>
 
-    <!-- LÓGICA DE JERARQUÍAS GEOMÉTRICAS PERSAS, SIGILOS Y FILTROS -->
+    <!-- LÓGICA DE PROTOCOLO 71 SELLOS (PAIMON), ANILLOS CONCÉNTRICOS Y CONSTELACIÓN -->
     <script>
+        /* =====================================================================
+           INTERRUPTOR MAESTRO DEL REY PAIMON (71 SELLOS)
+           Cambia PAIMON_SEALS_COUNT = 71 cuando completes tu ciclo para que
+           la página glitchee y quede trabada con img/paimon_revelado.jpg.
+           (También puedes probar el efecto haciendo 7 clics rápidos en Paimon)
+           ===================================================================== */
+        const PAIMON_SEALS_COUNT = 9;
+
+        const takeoverScreen = document.getElementById('paimonTakeoverScreen');
+        const counterLabel = document.getElementById('sealsCounterLabel');
+
+        function activatePaimonTakeover() {
+            document.body.classList.add('is-glitching');
+            setTimeout(() => {
+                document.body.classList.remove('is-glitching');
+                document.body.classList.add('paimon-crowned-lock');
+                takeoverScreen.hidden = false;
+                takeoverScreen.setAttribute('aria-hidden', 'false');
+            }, 950);
+        }
+
+        if (counterLabel) {
+            const formatted = String(PAIMON_SEALS_COUNT).padStart(2, '0');
+            counterLabel.innerHTML = `۞ &nbsp; BITÁCORA DEL OESTE • ${formatted} / 71 SELLOS &nbsp; ۞`;
+        }
+
+        if (PAIMON_SEALS_COUNT >= 71) {
+            activatePaimonTakeover();
+        }
+
+        // Easter egg de prueba: 7 clics sobre el sello de Paimon disparan la toma de pantalla
+        let paimonClicks = 0;
+        const paimonMonument = document.getElementById('paimonMonument');
+        if (paimonMonument) {
+            paimonMonument.addEventListener('click', () => {
+                paimonClicks++;
+                if (paimonClicks >= 7) {
+                    activatePaimonTakeover();
+                }
+            });
+        }
+
         // Menú móvil y Auto-Hide Navbar
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const navDrawer = document.getElementById('navDrawer');
@@ -367,9 +480,23 @@
             lastScrollY = currentScrollY;
         }, { passive: true });
 
-        // Base de datos con Jerarquías Goéticas Reales + Geometría Persa asignada
-        // tier: 'king' (Estrella Shamseh 8 puntas), 'prince' (Sello Estelar 6 puntas),
-        //       'marquis' (Octágono Rub el Hizb), 'president' (Astrolabio Cardinal)
+        // Figuritas de los dioses del umbral (ajusta aquí el nombre de archivo si en img/ se llaman distinto)
+        const deityIcons = {
+            tezcatlipoca: { img: "img/tezcatlipoca.png", symbol: "鏡" },
+            ishtar:       { img: "img/ishtar.png",       symbol: "۞" }
+        };
+
+        document.querySelectorAll('.deity-totem').forEach(el => {
+            const key = el.dataset.deity;
+            const info = deityIcons[key];
+            if (!info) return;
+            el.innerHTML = `
+                <img src="${info.img}" alt="${key}" class="deity-totem-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+                <span class="deity-totem-fallback" style="display:none;">${info.symbol}</span>
+            `;
+        });
+
+        // Base de datos con Jerarquías Goéticas Reales
         const goetiaSpirits = {
             bael: {
                 num: "I",
@@ -454,41 +581,43 @@
             }
         };
 
-        // Genera la filigrana geométrica persa exacta según el nombramiento feudal
+        // Geometría persa 100% centrada por SVG según el nombramiento feudal
         function getRankGeometryHTML(tier) {
             if (tier === 'king') {
-                // Rey: Estrella Shamseh de 8 puntas (dos cuadrados rotando en sentido inverso) + corona
+                // Rey: Estrella Shamseh de 8 puntas perfectamente concéntrica
                 return `
-                    <span class="geo-ring king-sq-a"></span>
-                    <span class="geo-ring king-sq-b"></span>
-                    <span class="geo-ring king-outer"></span>
+                    <svg class="geo-svg king-shamseh" viewBox="0 0 180 180" aria-hidden="true">
+                        <rect class="rot-cw" x="26" y="26" width="128" height="128" fill="none" stroke="currentColor" stroke-width="1"/>
+                        <rect class="rot-ccw" x="26" y="26" width="128" height="128" transform="rotate(45 90 90)" fill="none" stroke="currentColor" stroke-width="0.85"/>
+                        <circle cx="90" cy="90" r="86" fill="none" stroke="currentColor" stroke-width="0.9"/>
+                    </svg>
                 `;
             }
             if (tier === 'prince') {
-                // Gran Príncipe: Estrella estelar de 6 puntas (dos triángulos persas Khatam)
+                // Gran Príncipe: Estrella Khatam de 6 puntas
                 return `
-                    <svg class="geo-svg prince-star" viewBox="0 0 160 160" aria-hidden="true">
-                        <polygon points="80,6 144,117 16,117" fill="none" stroke="currentColor" stroke-width="0.9"/>
-                        <polygon points="80,154 144,43 16,43" fill="none" stroke="currentColor" stroke-width="0.9"/>
-                        <circle cx="80" cy="80" r="74" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 4"/>
+                    <svg class="geo-svg prince-star" viewBox="0 0 180 180" aria-hidden="true">
+                        <polygon points="90,8 161,131 19,131" fill="none" stroke="currentColor" stroke-width="0.9"/>
+                        <polygon points="90,172 161,49 19,49" fill="none" stroke="currentColor" stroke-width="0.9"/>
+                        <circle cx="90" cy="90" r="84" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 4"/>
                     </svg>
                 `;
             }
             if (tier === 'marquis') {
                 // Marqués: Octágono Rub el Hizb
                 return `
-                    <svg class="geo-svg marquis-oct" viewBox="0 0 160 160" aria-hidden="true">
-                        <polygon points="80,5 133,27 155,80 133,133 80,155 27,133 5,80 27,27" fill="none" stroke="currentColor" stroke-width="1"/>
-                        <polygon points="80,13 128,32 147,80 128,128 80,147 32,128 13,80 32,32" fill="none" stroke="currentColor" stroke-width="0.6"/>
+                    <svg class="geo-svg marquis-oct" viewBox="0 0 180 180" aria-hidden="true">
+                        <polygon points="90,6 149,31 174,90 149,149 90,174 31,149 6,90 31,31" fill="none" stroke="currentColor" stroke-width="1"/>
+                        <polygon points="90,15 144,36 165,90 144,144 90,165 36,144 15,90 36,36" fill="none" stroke="currentColor" stroke-width="0.6"/>
                     </svg>
                 `;
             }
-            // Gran Presidente: Astrolabio Cardinal de 4 ejes
+            // Gran Presidente: Astrolabio Cardinal
             return `
-                <svg class="geo-svg president-astrolabe" viewBox="0 0 160 160" aria-hidden="true">
-                    <circle cx="80" cy="80" r="73" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="6 3"/>
-                    <line x1="80" y1="2" x2="80" y2="158" stroke="currentColor" stroke-width="0.6"/>
-                    <line x1="2" y1="80" x2="158" y2="80" stroke="currentColor" stroke-width="0.6"/>
+                <svg class="geo-svg president-astrolabe" viewBox="0 0 180 180" aria-hidden="true">
+                    <circle cx="90" cy="90" r="82" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="6 3"/>
+                    <line x1="90" y1="4" x2="90" y2="176" stroke="currentColor" stroke-width="0.6"/>
+                    <line x1="4" y1="90" x2="176" y2="90" stroke="currentColor" stroke-width="0.6"/>
                 </svg>
             `;
         }
@@ -502,7 +631,7 @@
         const oracleWhisper = document.getElementById('oracleWhisper');
         const oracleCipher = document.getElementById('oracleCipher');
 
-        let activeFolio = null;
+        let activeNode = null;
 
         function clearFloatingSigils() {
             floatingStage.innerHTML = '';
@@ -525,14 +654,14 @@
         });
 
         const floatCoords = [
-            { top: '22%', left: '3%', delay: '0s' },
-            { top: '28%', right: '3%', delay: '1.1s' },
-            { top: '58%', left: '4%', delay: '2s' },
-            { top: '64%', right: '4%', delay: '0.6s' }
+            { top: '22%', left: '3.5%', delay: '0s' },
+            { top: '28%', right: '3.5%', delay: '1.1s' },
+            { top: '58%', left: '4.5%', delay: '2s' },
+            { top: '64%', right: '4.5%', delay: '0.6s' }
         ];
 
-        function summonSpiritsForFolio(folio) {
-            const keys = (folio.dataset.spirits || '').split(',').map(s => s.trim()).filter(Boolean);
+        function summonSpiritsForNode(node) {
+            const keys = (node.dataset.spirits || '').split(',').map(s => s.trim()).filter(Boolean);
             floatingStage.innerHTML = '';
 
             if (!keys.length) {
@@ -582,31 +711,31 @@
             }
         }
 
-        const folioCards = Array.from(document.querySelectorAll('.folio-card'));
-        folioCards.forEach(card => {
-            const toggleCard = () => {
-                const isSame = activeFolio === card;
-                folioCards.forEach(el => {
+        const astralNodes = Array.from(document.querySelectorAll('.astral-node'));
+        astralNodes.forEach(node => {
+            const toggleNode = () => {
+                const isSame = activeNode === node;
+                astralNodes.forEach(el => {
                     el.classList.remove('is-invoked');
                     el.setAttribute('aria-expanded', 'false');
                 });
 
                 if (isSame) {
-                    activeFolio = null;
+                    activeNode = null;
                     clearFloatingSigils();
                 } else {
-                    activeFolio = card;
-                    card.classList.add('is-invoked');
-                    card.setAttribute('aria-expanded', 'true');
-                    summonSpiritsForFolio(card);
+                    activeNode = node;
+                    node.classList.add('is-invoked');
+                    node.setAttribute('aria-expanded', 'true');
+                    summonSpiritsForNode(node);
                 }
             };
 
-            card.addEventListener('click', toggleCard);
-            card.addEventListener('keydown', (e) => {
+            node.addEventListener('click', toggleNode);
+            node.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    toggleCard();
+                    toggleNode();
                 }
             });
         });
@@ -620,20 +749,20 @@
 
         function applyArchiveFilters() {
             clearFloatingSigils();
-            activeFolio = null;
+            activeNode = null;
 
-            folioCards.forEach(card => {
-                card.classList.remove('is-invoked');
-                const years = (card.dataset.years || '').split(' ');
-                const cats = (card.dataset.cats || '').split(' ');
+            astralNodes.forEach(node => {
+                node.classList.remove('is-invoked');
+                const years = (node.dataset.years || '').split(' ');
+                const cats = (node.dataset.cats || '').split(' ');
 
                 const matchYear = selectedYear === 'all' || years.includes(selectedYear);
                 const matchCat = selectedCategory === 'all' || cats.includes(selectedCategory);
 
                 if (matchYear && matchCat) {
-                    card.classList.remove('is-hidden');
+                    node.classList.remove('is-hidden');
                 } else {
-                    card.classList.add('is-hidden');
+                    node.classList.add('is-hidden');
                 }
             });
         }
