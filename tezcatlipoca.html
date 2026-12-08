@@ -218,6 +218,30 @@
         lightbox.addEventListener('click', (e) => {
             if (e.target === lightbox) closeLightbox();
         });
+   // Auto-hide suave de la barra al bajar
+        (function() {
+            const navbar = document.querySelector('.navbar');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(() => {
+                        const currentScrollY = window.scrollY;
+                        if (Math.abs(currentScrollY - lastScrollY) > 10) {
+                            if (currentScrollY > 40 && currentScrollY > lastScrollY) {
+                                navbar.classList.add('nav-hidden');
+                            } else {
+                                navbar.classList.remove('nav-hidden');
+                            }
+                            lastScrollY = currentScrollY;
+                        }
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+        })();
     </script>
 </body>
 </html>
