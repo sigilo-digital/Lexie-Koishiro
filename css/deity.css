@@ -2,105 +2,35 @@
    UMBRAL DE PANTALLA ÚNICA — DEIDADES (css/deity.css)
    ========================================================= */
 
-.umbral-stage {
-    min-height: calc(100vh - 82px);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: radial-gradient(circle at 22% 48%, rgba(133, 9, 25, 0.34) 0%, #070001 68%);
-    padding: 2.2rem 2.5rem 1.8rem;
-}
-
 .umbral-grid {
-    max-width: 1320px;
+    max-width: 1260px;
     width: 100%;
     margin: auto;
     display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: 3.5rem;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 4rem;
     align-items: center;
 }
 
-/* --- COLUMNA IZQUIERDA: IDENTIDAD Y TÓTEM --- */
-.umbral-identity {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.umbral-kicker {
-    display: block;
-    font-size: 0.74rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 0.45rem;
-}
-
-.umbral-title {
-    font-family: var(--font-title);
-    font-size: clamp(2.8rem, 4.4vw, 4.1rem);
-    font-weight: 400;
-    line-height: 1;
-    color: var(--ivory);
-    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9), 0 0 22px rgba(216, 180, 103, 0.25);
-}
-
-.umbral-totem-box {
-    position: relative;
-    width: 100%;
-    height: 330px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 1.2rem 0;
-}
-
-.totem-aura {
-    position: absolute;
-    width: 240px;
-    height: 240px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(224, 25, 51, 0.42) 0%, rgba(216, 180, 103, 0.12) 55%, transparent 72%);
-    filter: blur(18px);
-}
-
-.totem-img {
-    position: relative;
-    z-index: 1;
-    height: 100%;
-    width: auto;
-    max-width: 100%;
-    object-fit: contain;
-    filter: contrast(1.14) drop-shadow(0 0 22px rgba(224, 25, 51, 0.55));
-    animation: deityFloat 6s ease-in-out infinite;
-}
-
-.umbral-thesis {
-    font-size: 0.95rem;
-    line-height: 1.68;
-    color: var(--text-muted);
-    border-left: 2px solid var(--cyber-red);
-    padding-left: 1rem;
-    max-width: 500px;
-}
-
-/* --- COLUMNA DERECHA: VISOR DE 3 REGISTROS --- */
+/* --- COLUMNA DERECHA: VISOR VERTICAL DE IMPACTO --- */
 .umbral-viewer {
-    background: linear-gradient(180deg, rgba(7, 0, 1, 0.92) 0%, rgba(28, 2, 5, 0.94) 100%);
-    border: 1px solid rgba(216, 180, 103, 0.42);
-    padding: 1.6rem 1.8rem 1.4rem;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 24px rgba(216, 180, 103, 0.12);
+    max-width: 470px;
+    width: 100%;
+    justify-self: center;
+    background: linear-gradient(180deg, rgba(7, 0, 1, 0.94) 0%, rgba(28, 2, 5, 0.96) 100%);
+    border: 1px solid rgba(216, 180, 103, 0.45);
+    padding: 1.25rem 1.35rem 1.1rem;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.9), 0 0 26px rgba(216, 180, 103, 0.14);
 }
 
 .viewer-topbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 0.85rem;
-    margin-bottom: 1.1rem;
+    padding-bottom: 0.7rem;
+    margin-bottom: 0.85rem;
     border-bottom: 1px solid rgba(216, 180, 103, 0.25);
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     letter-spacing: 2.6px;
 }
 
@@ -135,19 +65,16 @@
     flex: 0 0 100%;
     width: 100%;
     scroll-snap-align: start;
-    display: flex;
-    flex-direction: column;
-    gap: 1.1rem;
 }
 
 .work-photo {
     position: relative;
     width: 100%;
-    height: 310px;
+    height: 495px;
     margin: 0;
     overflow: hidden;
     background: #070001;
-    border: 1px solid rgba(216, 180, 103, 0.3);
+    border: 1px solid rgba(216, 180, 103, 0.35);
     cursor: zoom-in;
 }
 
@@ -155,8 +82,9 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center top;
     display: block;
-    transition: transform 0.5s ease, filter 0.4s ease;
+    transition: transform 0.6s ease, filter 0.4s ease;
 }
 
 .work-photo:hover img {
@@ -165,42 +93,55 @@
 
 .zoom-hint {
     position: absolute;
-    right: 0.8rem;
-    bottom: 0.8rem;
+    top: 0.85rem;
+    right: 0.85rem;
     padding: 0.3rem 0.7rem;
-    background: rgba(7, 0, 1, 0.88);
+    background: rgba(7, 0, 1, 0.85);
     border: 1px solid rgba(216, 180, 103, 0.5);
     color: var(--gold-bright);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     letter-spacing: 1.8px;
     text-transform: uppercase;
+    z-index: 2;
+}
+
+.work-caption-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 3.2rem 1.25rem 1.15rem;
+    background: linear-gradient(
+        to top,
+        rgba(7, 0, 1, 0.96) 0%,
+        rgba(7, 0, 1, 0.72) 55%,
+        transparent 100%
+    );
+    z-index: 2;
 }
 
 .work-meta {
-    font-size: 0.73rem;
-    letter-spacing: 2.2px;
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
     color: var(--cyber-red);
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.25rem;
 }
 
-.work-info h2 {
+.work-caption-overlay h2 {
     font-family: var(--font-title);
-    font-size: 1.65rem;
+    font-size: 1.7rem;
     font-weight: 400;
+    line-height: 1.15;
     color: var(--ivory);
-    margin-bottom: 0.45rem;
-}
-
-.work-info p {
-    font-size: 0.92rem;
-    line-height: 1.62;
-    color: var(--text-muted);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
 }
 
 /* --- CONTROLES DEL VISOR --- */
 .viewer-controls {
-    margin-top: 1.2rem;
-    padding-top: 0.9rem;
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
     border-top: 1px solid rgba(216, 180, 103, 0.22);
     display: flex;
     justify-content: space-between;
