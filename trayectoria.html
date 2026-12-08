@@ -6,32 +6,32 @@
     <title>Trayectoria — Lexie Koishiro</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Yuji+Syuku&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Yuji+Syuku&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/trayectoria.css">
 </head>
 <body class="trayectoria-page">
 
-   <!-- BARRA DE NAVEGACIÓN FIJA -->
+    <!-- BARRA DE NAVEGACIÓN IDÉNTICA A INDEX Y DEIDADES -->
     <header class="navbar" id="navbar">
-        <a href="index.html" class="logo-box">
-            <span class="logo-title">LEXIE KOISHIRO</span>
-            <span class="logo-sub">狐 ✦ 鏡</span>
-        </a>
+        <div class="nav-container">
+            <a href="index.html" class="brand-box">
+                <span class="brand-name">LEXIE KOISHIRO</span>
+                <span class="brand-symbol">狐 ✦ 鏡</span>
+            </a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">☰</button>
 
-        <nav class="nav-links" id="navLinks">
-            <a href="index.html#portafolio">EL ALTAR</a>
-            <a href="index.html#semblanza">SEMBLANZA</a>
-            <a href="trayectoria.html" class="active">TRAYECTORIA</a>
-            <a href="eventos.html">EVENTOS</a>
-            <a href="index.html#contacto">CONTACTO</a>
-        </nav>
+            <div class="nav-drawer" id="navDrawer">
+                <nav class="nav-links">
+                    <a href="index.html#portafolio">El Altar</a>
+                    <a href="index.html#semblanza">Semblanza</a>
+                    <a href="trayectoria.html" class="active">Trayectoria</a>
+                    <a href="eventos.html">Eventos</a>
+                    <a href="index.html#contacto">Contacto</a>
+                </nav>
+            </div>
+        </div>
     </header>
 
     <main class="trayectoria-main">
@@ -88,7 +88,7 @@
                             <span class="card-venue">CDMX • CABARET &amp; FORO INDEPENDIENTE</span>
                             <span class="card-tag tag-dionysos">UMBRAL: DIONISIO</span>
                         </div>
-                        <h2>Liturgia del Éxtasis y la Vid</h2>
+                        <h2>Endon Dyonison</h2>
                         <p class="card-discipline">Burlesque ritual • Danza trance y presencia escénica</p>
                         <p class="card-desc">
                             Pieza de cabaret oscuro centrada en el despojo de la máscara social, el goce disidente y la embriaguez mística como acto político sobre el escenario.
@@ -185,34 +185,34 @@
         </section>
     </main>
 
-    <!-- PIE DE PÁGINA -->
-    <footer class="ritual-footer">
-        <p>© 2026 Lexie Koishiro — Todos los derechos reservados.</p>
-        <div class="footer-links">
-            <a href="mailto:alemrh003@gmail.com">alemrh003@gmail.com</a>
-            <span>•</span>
-            <a href="https://www.instagram.com/lex.koishiro/" target="_blank" rel="noopener">https://www.instagram.com/lex.koishiro/</a>
+    <!-- PIE DE PÁGINA IDÉNTICO AL DE INDEX -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2026 Lexie Koishiro — Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="mailto:alemrh003@gmail.com">alemrh003@gmail.com</a>
+                <span>•</span>
+                <a href="https://www.instagram.com/lex.koishiro/" target="_blank" rel="noopener">https://www.instagram.com/lex.koishiro/</a>
+            </div>
         </div>
     </footer>
 
     <!-- SCRIPT DE MENÚ MÓVIL, AUTO-HIDE NAVBAR Y FILTROS -->
     <script>
-        // Menú móvil
-        const menuToggle = document.getElementById('menuToggle');
-        const navLinks = document.getElementById('navLinks');
-        if (menuToggle && navLinks) {
-            menuToggle.addEventListener('click', () => {
-                navLinks.classList.toggle('active');
-                menuToggle.classList.toggle('open');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navDrawer = document.getElementById('navDrawer');
+        if (mobileMenuBtn && navDrawer) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navDrawer.classList.toggle('open');
+                mobileMenuBtn.textContent = navDrawer.classList.contains('open') ? '✕' : '☰';
             });
         }
 
-        // Ocultar navbar al bajar y mostrar al subir
         const navbar = document.getElementById('navbar');
         let lastScrollY = window.scrollY;
         window.addEventListener('scroll', () => {
             const currentScrollY = window.scrollY;
-            if (navLinks && navLinks.classList.contains('active')) return;
+            if (navDrawer && navDrawer.classList.contains('open')) return;
             if (currentScrollY > 100 && currentScrollY > lastScrollY) {
                 navbar.classList.add('nav-hidden');
             } else {
@@ -221,7 +221,6 @@
             lastScrollY = currentScrollY;
         }, { passive: true });
 
-        // Filtros cronológicos
         const filterBtns = document.querySelectorAll('.filter-btn');
         const timelineItems = document.querySelectorAll('.timeline-item');
 
