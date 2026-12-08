@@ -2,24 +2,97 @@
    UMBRAL DE PANTALLA ÚNICA — DEIDADES (css/deity.css)
    ========================================================= */
 
+.umbral-stage {
+    min-height: calc(100vh - 82px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: radial-gradient(circle at 22% 48%, rgba(133, 9, 25, 0.34) 0%, #070001 68%);
+    padding: 2.2rem 2.5rem 1.8rem;
+}
+
 .umbral-grid {
-    max-width: 1260px;
+    max-width: 1320px;
     width: 100%;
     margin: auto;
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 4rem;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 3.5rem;
     align-items: center;
 }
 
-/* --- COLUMNA DERECHA: VISOR VERTICAL DE IMPACTO --- */
+/* --- COLUMNA IZQUIERDA (TAL COMO EN LA SEGUNDA CAPTURA) --- */
+.umbral-identity {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.umbral-kicker {
+    display: block;
+    font-size: 0.74rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.45rem;
+}
+
+.umbral-title {
+    font-family: var(--font-title);
+    font-size: clamp(2.8rem, 4.4vw, 4.1rem);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--ivory);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9), 0 0 22px rgba(216, 180, 103, 0.25);
+}
+
+.umbral-totem-box {
+    position: relative;
+    width: 100%;
+    height: 310px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1.1rem 0;
+}
+
+.totem-aura {
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(224, 25, 51, 0.42) 0%, rgba(216, 180, 103, 0.12) 55%, transparent 72%);
+    filter: blur(18px);
+}
+
+.totem-img {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    filter: contrast(1.14) drop-shadow(0 0 22px rgba(224, 25, 51, 0.55));
+    animation: deityFloat 6s ease-in-out infinite;
+}
+
+.umbral-thesis {
+    font-size: 0.95rem;
+    line-height: 1.68;
+    color: var(--text-muted);
+    border-left: 2px solid var(--cyber-red);
+    padding-left: 1rem;
+    max-width: 500px;
+}
+
+/* --- COLUMNA DERECHA: VISOR VERTICAL GRANDE Y MINIMALISTA --- */
 .umbral-viewer {
-    max-width: 470px;
+    max-width: 510px;
     width: 100%;
     justify-self: center;
     background: linear-gradient(180deg, rgba(7, 0, 1, 0.94) 0%, rgba(28, 2, 5, 0.96) 100%);
     border: 1px solid rgba(216, 180, 103, 0.45);
-    padding: 1.25rem 1.35rem 1.1rem;
+    padding: 1.25rem 1.4rem 1.1rem;
     box-shadow: 0 22px 55px rgba(0, 0, 0, 0.9), 0 0 26px rgba(216, 180, 103, 0.14);
 }
 
@@ -70,7 +143,7 @@
 .work-photo {
     position: relative;
     width: 100%;
-    height: 495px;
+    height: 520px;
     margin: 0;
     overflow: hidden;
     background: #070001;
@@ -131,7 +204,7 @@
 
 .work-caption-overlay h2 {
     font-family: var(--font-title);
-    font-size: 1.7rem;
+    font-size: 1.75rem;
     font-weight: 400;
     line-height: 1.15;
     color: var(--ivory);
@@ -285,11 +358,12 @@
     }
 
     .umbral-viewer {
+        max-width: 100%;
         padding: 1.2rem 1rem;
     }
 
     .work-photo {
-        height: 240px;
+        height: 410px;
     }
 
     .umbral-footer-nav {
