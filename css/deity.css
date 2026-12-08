@@ -12,11 +12,11 @@
 }
 
 .umbral-grid {
-    max-width: 1320px;
+    max-width: 1360px;
     width: 100%;
     margin: auto;
     display: grid;
-    grid-template-columns: 1fr 1.05fr;
+    grid-template-columns: 0.85fr 1.25fr;
     gap: 3.5rem;
     align-items: center;
 }
@@ -85,11 +85,11 @@
     max-width: 500px;
 }
 
-/* --- COLUMNA DERECHA: VISOR VERTICAL GRANDE Y MINIMALISTA --- */
+/* --- COLUMNA DERECHA: VISOR HORIZONTAL CINEMATOGRÁFICO --- */
 .umbral-viewer {
-    max-width: 510px;
+    max-width: 720px;
     width: 100%;
-    justify-self: center;
+    justify-self: stretch;
     background: linear-gradient(180deg, rgba(7, 0, 1, 0.94) 0%, rgba(28, 2, 5, 0.96) 100%);
     border: 1px solid rgba(216, 180, 103, 0.45);
     padding: 1.25rem 1.4rem 1.1rem;
@@ -143,7 +143,7 @@
 .work-photo {
     position: relative;
     width: 100%;
-    height: 520px;
+    height: 440px;
     margin: 0;
     overflow: hidden;
     background: #070001;
