@@ -364,6 +364,30 @@
         }
     </style>
 </head>
+    <!-- SCRIPT DEL MENÚ MÓVIL -->
+    <script>
+        (function() {
+            const menuBtn = document.getElementById('mobile-menu-toggle');
+            const navDrawer = document.getElementById('nav-drawer');
+
+            if (!menuBtn || !navDrawer) return;
+
+            menuBtn.addEventListener('click', () => {
+                const isOpen = navDrawer.classList.toggle('open');
+                menuBtn.textContent = isOpen ? '✕' : '☰';
+                menuBtn.setAttribute('aria-expanded', isOpen);
+            });
+
+            // Cierra el menú automáticamente al elegir una sección
+            navDrawer.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navDrawer.classList.remove('open');
+                    menuBtn.textContent = '☰';
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
+        })();
+    </script>
 <body>
 
     <!-- ENCABEZADO CYBER-PAGANO (MENÚ DEFINITIVO DE 5 ENLACES) -->
