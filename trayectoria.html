@@ -119,7 +119,7 @@
                 <button type="button" class="year-btn" data-year="2024">2024</button>
             </div>
 
-            <div class="category-select-wrap">
+         <div class="category-select-wrap">
                 <label for="categoryFilter" class="sr-only">Filtrar por tipo de práctica</label>
                 <!-- Select oculto para mantener compatibilidad con tu JS -->
                 <select id="categoryFilter" class="category-select sr-only" aria-hidden="true" tabindex="-1">
@@ -128,8 +128,6 @@
                     <option value="performance">Performance en vivo</option>
                     <option value="publicacion">Publicación académica</option>
                     <option value="colectivo">Dirección colectiva</option>
-                    <option value="tezcatlipoca">Umbral: Tezcatlipoca</option>
-                    <option value="ishtar">Umbral: Ishtar</option>
                 </select>
 
                 <!-- Píldoras rituales visibles -->
@@ -139,18 +137,16 @@
                     <button type="button" class="ritual-pill" data-value="performance">Performance</button>
                     <button type="button" class="ritual-pill" data-value="publicacion">Publicación</button>
                     <button type="button" class="ritual-pill" data-value="colectivo">Colectivo</button>
-                    <button type="button" class="ritual-pill" data-value="tezcatlipoca">⛩ Tezcatlipoca</button>
-                    <button type="button" class="ritual-pill" data-value="ishtar">⛩ Ishtar</button>
                 </div>
             </div>
         </section>
 
-        <!-- CRONOLOGÍA ESTELAR FLOTANTE (UNA COLUMNA LIMPIA, SIN CAJAS, CON HALOS Y FIGURITA DEL DIOS) -->
+        <!-- CRONOLOGÍA ESTELAR FLOTANTE -->
         <section class="astral-timeline" aria-label="Cronología estelar">
             <div class="astral-axis" aria-hidden="true"></div>
 
             <!-- 1. CURADURÍA 2026 -->
-            <article class="astral-node tone-curaduria" data-years="2026" data-cats="curaduria tezcatlipoca ishtar" data-spirits="bael,asmoday" tabindex="0" role="button" aria-expanded="false">
+            <article class="astral-node tone-curaduria" data-years="2026" data-cats="curaduria" data-spirits="bael,asmoday" tabindex="0" role="button" aria-expanded="false">
                 <div class="astral-halo" aria-hidden="true"></div>
                 <div class="astral-star-point" aria-hidden="true">✦</div>
 
@@ -167,14 +163,12 @@
                     </p>
                     <div class="astral-actions">
                         <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
-                        <a href="tezcatlipoca.html" class="umbral-portal-btn" onclick="event.stopPropagation()">⛩ UMBRAL: TEZCATLIPOCA ↗</a>
-                        <a href="ishtar.html" class="umbral-portal-btn" onclick="event.stopPropagation()">⛩ UMBRAL: ISHTAR ↗</a>
                     </div>
                 </div>
             </article>
 
             <!-- 2. PERFORMANCE 2026 -->
-            <article class="astral-node tone-performance" data-years="2026" data-cats="performance ishtar" data-spirits="asmoday,beleth,bael" tabindex="0" role="button" aria-expanded="false">
+            <article class="astral-node tone-performance" data-years="2026" data-cats="performance" data-spirits="asmoday,beleth,bael" tabindex="0" role="button" aria-expanded="false">
                 <div class="astral-halo" aria-hidden="true"></div>
                 <div class="astral-star-point" aria-hidden="true">✦</div>
 
@@ -191,13 +185,12 @@
                     </p>
                     <div class="astral-actions">
                         <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
-                        <a href="ishtar.html" class="umbral-portal-btn" onclick="event.stopPropagation()">⛩ UMBRAL: ISHTAR ↗</a>
                     </div>
                 </div>
             </article>
 
             <!-- 3. PERFORMANCE 2026 -->
-            <article class="astral-node tone-performance" data-years="2026" data-cats="performance tezcatlipoca" data-spirits="ose,bael" tabindex="0" role="button" aria-expanded="false">
+            <article class="astral-node tone-performance" data-years="2026" data-cats="performance" data-spirits="ose,bael" tabindex="0" role="button" aria-expanded="false">
                 <div class="astral-halo" aria-hidden="true"></div>
                 <div class="astral-star-point" aria-hidden="true">✦</div>
 
@@ -214,13 +207,12 @@
                     </p>
                     <div class="astral-actions">
                         <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
-                        <a href="tezcatlipoca.html" class="umbral-portal-btn" onclick="event.stopPropagation()">⛩ UMBRAL: TEZCATLIPOCA ↗</a>
                     </div>
                 </div>
             </article>
 
             <!-- 4. CURADURÍA EN MUSEO 2025 -->
-            <article class="astral-node tone-curaduria" data-years="2025" data-cats="curaduria tezcatlipoca" data-spirits="amon,forneus" tabindex="0" role="button" aria-expanded="false">
+            <article class="astral-node tone-curaduria" data-years="2025" data-cats="curaduria" data-spirits="amon,forneus" tabindex="0" role="button" aria-expanded="false">
                 <div class="astral-halo" aria-hidden="true"></div>
                 <div class="astral-star-point" aria-hidden="true">✦</div>
 
@@ -237,13 +229,12 @@
                     </p>
                     <div class="astral-actions">
                         <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
-                        <a href="tezcatlipoca.html" class="umbral-portal-btn" onclick="event.stopPropagation()">⛩ UMBRAL: TEZCATLIPOCA ↗</a>
                     </div>
                 </div>
             </article>
 
             <!-- 5. PERFORMANCE 2025 -->
-            <article class="astral-node tone-performance" data-years="2025" data-cats="performance ishtar" data-spirits="decarabia,amon" tabindex="0" role="button" aria-expanded="false">
+            <article class="astral-node tone-performance" data-years="2025" data-cats="performance" data-spirits="decarabia,amon" tabindex="0" role="button" aria-expanded="false">
                 <div class="astral-halo" aria-hidden="true"></div>
                 <div class="astral-star-point" aria-hidden="true">✦</div>
 
@@ -260,13 +251,12 @@
                     </p>
                     <div class="astral-actions">
                         <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
-                        <a href="ishtar.html" class="umbral-portal-btn" onclick="event.stopPropagation()">⛩ UMBRAL: ISHTAR ↗</a>
                     </div>
                 </div>
             </article>
 
             <!-- 6. COLECTIVO 2024 - ACTUAL -->
-            <article class="astral-node tone-editorial" data-years="2024 2025 2026" data-cats="colectivo tezcatlipoca" data-spirits="forneus,stolas" tabindex="0" role="button" aria-expanded="false">
+            <article class="astral-node tone-editorial" data-years="2024 2025 2026" data-cats="colectivo" data-spirits="forneus,stolas" tabindex="0" role="button" aria-expanded="false">
                 <div class="astral-halo" aria-hidden="true"></div>
                 <div class="astral-star-point" aria-hidden="true">✦</div>
 
@@ -283,13 +273,12 @@
                     </p>
                     <div class="astral-actions">
                         <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
-                        <a href="tezcatlipoca.html" class="umbral-portal-btn" onclick="event.stopPropagation()">⛩ UMBRAL: TEZCATLIPOCA ↗</a>
                     </div>
                 </div>
             </article>
 
             <!-- 7. PERFORMANCE EN MUSEO 2024 -->
-            <article class="astral-node tone-performance" data-years="2024" data-cats="performance tezcatlipoca" data-spirits="stolas" tabindex="0" role="button" aria-expanded="false">
+            <article class="astral-node tone-performance" data-years="2024" data-cats="performance" data-spirits="stolas" tabindex="0" role="button" aria-expanded="false">
                 <div class="astral-halo" aria-hidden="true"></div>
                 <div class="astral-star-point" aria-hidden="true">✦</div>
 
@@ -306,13 +295,12 @@
                     </p>
                     <div class="astral-actions">
                         <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
-                        <a href="tezcatlipoca.html" class="umbral-portal-btn" onclick="event.stopPropagation()">⛩ UMBRAL: TEZCATLIPOCA ↗</a>
                     </div>
                 </div>
             </article>
 
             <!-- 8. PUBLICACIÓN 2024 -->
-            <article class="astral-node tone-editorial" data-years="2024" data-cats="publicacion ishtar" data-spirits="stolas,orobas" tabindex="0" role="button" aria-expanded="false">
+            <article class="astral-node tone-editorial" data-years="2024" data-cats="publicacion" data-spirits="stolas,orobas" tabindex="0" role="button" aria-expanded="false">
                 <div class="astral-halo" aria-hidden="true"></div>
                 <div class="astral-star-point" aria-hidden="true">✦</div>
 
@@ -329,13 +317,12 @@
                     </p>
                     <div class="astral-actions">
                         <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
-                        <a href="ishtar.html" class="umbral-portal-btn" onclick="event.stopPropagation()">⛩ UMBRAL: ISHTAR ↗</a>
                     </div>
                 </div>
             </article>
 
             <!-- 9. REPERFORMANCE 2024 -->
-            <article class="astral-node tone-performance" data-years="2024" data-cats="performance tezcatlipoca" data-spirits="orobas" tabindex="0" role="button" aria-expanded="false">
+            <article class="astral-node tone-performance" data-years="2024" data-cats="performance" data-spirits="orobas" tabindex="0" role="button" aria-expanded="false">
                 <div class="astral-halo" aria-hidden="true"></div>
                 <div class="astral-star-point" aria-hidden="true">✦</div>
 
@@ -352,13 +339,12 @@
                     </p>
                     <div class="astral-actions">
                         <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
-                        <a href="tezcatlipoca.html" class="umbral-portal-btn" onclick="event.stopPropagation()">⛩ UMBRAL: TEZCATLIPOCA ↗</a>
                     </div>
                 </div>
             </article>
 
             <!-- 10. PERFORMANCE ORIGINAL 2024 -->
-            <article class="astral-node tone-performance" data-years="2024" data-cats="performance tezcatlipoca" data-spirits="orobas" tabindex="0" role="button" aria-expanded="false">
+            <article class="astral-node tone-performance" data-years="2024" data-cats="performance" data-spirits="orobas" tabindex="0" role="button" aria-expanded="false">
                 <div class="astral-halo" aria-hidden="true"></div>
                 <div class="astral-star-point" aria-hidden="true">✦</div>
 
@@ -375,7 +361,6 @@
                     </p>
                     <div class="astral-actions">
                         <span class="sigil-trigger">✦ CONVOCAR SELLOS</span>
-                        <a href="tezcatlipoca.html" class="umbral-portal-btn" onclick="event.stopPropagation()">⛩ UMBRAL: TEZCATLIPOCA ↗</a>
                     </div>
                 </div>
             </article>
