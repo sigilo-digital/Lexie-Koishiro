@@ -1,27 +1,27 @@
 /* ==========================================================================
-   ESTILOS DE EVENTOS & SANTUARIO DEL KITSUNE
+   ESTILOS DE EVENTOS — ZORRO IZQUIERDA (PNG GRANDE) + CAJA EVENTOS DERECHA
    ========================================================================== */
 
 body.eventos-page {
     background-color: #060001;
     background-image:
-        radial-gradient(circle at 50% 18%, rgba(122, 8, 22, 0.28) 0%, transparent 58%),
-        radial-gradient(circle at 50% 82%, rgba(216, 180, 103, 0.08) 0%, transparent 55%);
+        radial-gradient(circle at 28% 52%, rgba(122, 8, 22, 0.24) 0%, transparent 55%),
+        radial-gradient(circle at 75% 45%, rgba(216, 180, 103, 0.07) 0%, transparent 55%);
     color: var(--ivory);
     min-height: 100vh;
     padding-top: 86px;
 }
 
 .eventos-main {
-    max-width: 1040px;
+    max-width: 1140px;
     margin: 0 auto;
-    padding: 2.5rem 1.5rem 5rem;
+    padding: 2.2rem 1.5rem 5rem;
 }
 
-/* --- ENCABEZADO --- */
+/* --- ENCABEZADO MINIMALISTA --- */
 .eventos-hero {
     text-align: center;
-    margin-bottom: 3rem;
+    margin-bottom: 2.8rem;
 }
 
 .eventos-kicker {
@@ -29,90 +29,306 @@ body.eventos-page {
     letter-spacing: 3.5px;
     color: var(--gold-bright);
     text-transform: uppercase;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.6rem;
 }
 
 .eventos-title {
     font-family: var(--font-title);
-    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    font-size: clamp(2.4rem, 5.5vw, 3.6rem);
     font-weight: 400;
     letter-spacing: 4px;
     color: var(--ivory);
-    margin: 0 0 0.9rem;
+    margin: 0;
     text-shadow: 0 0 28px rgba(216, 180, 103, 0.22);
 }
 
-.eventos-subtitle {
-    max-width: 540px;
-    margin: 0 auto;
-    font-size: 0.92rem;
-    line-height: 1.65;
-    color: rgba(230, 211, 211, 0.72);
+/* --- REJILLA ASIMÉTRICA DE 2 COLUMNAS --- */
+.sanctuary-split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 3.2rem;
+    align-items: center;
 }
 
-/* --- ESCENARIO DE EVENTO ACTIVO (FAROL + PÓSTER) --- */
-.ritual-event-stage {
-    margin: 0 auto 4.5rem;
-    padding-bottom: 3.5rem;
-    border-bottom: 1px solid rgba(216, 180, 103, 0.2);
+/* ==========================================================================
+   COLUMNA IZQUIERDA: KITSUNE PNG GRANDE SIN CÍRCULO + BURBUJAS ANIME
+   ========================================================================== */
+.kitsune-column {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.farol-beacon-wrap {
+.kitsune-stage {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-bottom: 2.2rem;
-    position: relative;
 }
 
-.farol-aura {
+/* Capa donde flotan las burbujas de diálogo */
+.anime-bubbles-layer {
     position: absolute;
-    top: 10px;
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 215, 130, 0.38) 0%, rgba(185, 16, 38, 0.22) 50%, transparent 72%);
-    filter: blur(10px);
-    animation: lanternPulse 3.4s ease-in-out infinite;
+    inset: 0;
+    pointer-events: none;
+    z-index: 15;
+    overflow: visible;
+}
+
+/* Burbuja redondeada tipo anime/manga con colita */
+.anime-speech-bubble {
+    position: absolute;
+    transform: translate(-50%, 0);
+    padding: 0.55rem 1.05rem;
+    border-radius: 999px;
+    background: rgba(14, 2, 4, 0.94);
+    border: 1.5px solid var(--gold-bright);
+    color: var(--gold-bright);
+    font-family: var(--font-title);
+    font-size: 1.15rem;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.85), 0 0 16px rgba(216, 180, 103, 0.3);
+    animation: animeBubbleRise 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Colita triangular redondeada de la burbuja */
+.anime-speech-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 28%;
+    width: 10px;
+    height: 10px;
+    background: rgba(14, 2, 4, 0.94);
+    border-right: 1.5px solid var(--gold-bright);
+    border-bottom: 1.5px solid var(--gold-bright);
+    transform: rotate(45deg);
+}
+
+@keyframes animeBubbleRise {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 10px) scale(0.75);
+    }
+    18% {
+        opacity: 1;
+        transform: translate(-50%, -6px) scale(1.04);
+    }
+    75% {
+        opacity: 1;
+        transform: translate(-50%, -38px) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -62px) scale(0.92);
+    }
+}
+
+/* Figura del Kitsune libre (sin círculo ni marco) */
+.kitsune-figure-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    animation: kitsuneFloat 5.5s ease-in-out infinite;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.kitsune-figure-wrap.is-reacting {
+    animation: kitsuneHop 0.42s ease;
+}
+
+.kitsune-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 18px rgba(216, 180, 103, 0.16));
     pointer-events: none;
 }
 
-.farol-img {
-    width: 96px;
-    height: auto;
-    position: relative;
-    z-index: 2;
-    filter: drop-shadow(0 0 18px rgba(255, 215, 130, 0.55));
-    animation: lanternSway 4.8s ease-in-out infinite;
-}
-
-.farol-fallback {
-    font-size: 3rem;
-    position: relative;
-    z-index: 2;
-}
-
-.farol-caption {
-    margin-top: 0.65rem;
-    font-size: 0.62rem;
-    letter-spacing: 2.8px;
+.kitsune-fallback {
+    font-family: var(--font-title);
+    font-size: 7rem;
+    text-align: center;
     color: var(--gold-bright);
-    text-transform: uppercase;
+    padding: 3rem 0;
+    text-shadow: 0 0 28px rgba(216, 180, 103, 0.35);
 }
 
-.event-altar-grid {
-    display: grid;
-    grid-template-columns: minmax(260px, 380px) 1fr;
-    gap: 3rem;
+/* Zonas táctiles sobre el zorro */
+.kitsune-zone {
+    position: absolute;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 6;
+}
+
+.zone-head {
+    top: 45%;
+    left: 5%;
+    width: 45%;
+    height: 45%;
+}
+
+.zone-body {
+    top: 30%;
+    left: 35%;
+    width: 40%;
+    height: 45%;
+}
+
+.zone-tail {
+    top: 5%;
+    left: 45%;
+    width: 50%;
+    height: 45%;
+}
+
+/* Puntos discretos de las 9 colas */
+.nine-tails-meter {
+    display: flex;
     align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.8rem;
+}
+
+.tail-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    border: 1px solid rgba(216, 180, 103, 0.38);
+    background: transparent;
+    transition: all 0.35s ease;
+}
+
+.tail-dot.lit {
+    background: var(--gold-bright);
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 10px var(--gold-bright), 0 0 16px rgba(255, 36, 66, 0.65);
+    transform: scale(1.25);
+}
+
+.kitsune-hint {
+    font-size: 0.6rem;
+    letter-spacing: 2.5px;
+    color: rgba(230, 211, 211, 0.45);
+    margin: 0.4rem 0 0;
+}
+
+.kitsune-secret-scroll {
+    margin-top: 1rem;
+    padding: 0.8rem 1.1rem;
+    border: 1px solid rgba(216, 180, 103, 0.5);
+    background: rgba(14, 2, 4, 0.92);
+    text-align: center;
+}
+
+.secret-kicker {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 0.85rem;
+    color: var(--gold-bright);
+    margin-bottom: 0.25rem;
+}
+
+.secret-text {
+    font-size: 0.78rem;
+    color: var(--ivory);
+    margin: 0;
+}
+
+/* ==========================================================================
+   COLUMNA DERECHA: CAJA DE EVENTOS / SANTUARIO EN VIGILIA
+   ========================================================================== */
+.ritual-event-box {
+    border: 1px solid rgba(216, 180, 103, 0.28);
+    background: linear-gradient(160deg, rgba(22, 2, 6, 0.82) 0%, rgba(8, 0, 2, 0.94) 100%);
+    padding: 2.6rem 2.4rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 0 30px rgba(216, 180, 103, 0.04);
+    position: relative;
+}
+
+/* Estado en reposo */
+.dormant-altar-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 360px;
+    padding: 1.5rem 1rem;
+}
+
+.dormant-kanji {
+    font-family: var(--font-title);
+    font-size: 2.6rem;
+    color: rgba(216, 180, 103, 0.32);
+    margin-bottom: 1rem;
+}
+
+.dormant-kicker {
+    font-size: 0.64rem;
+    letter-spacing: 3px;
+    color: rgba(216, 180, 103, 0.65);
+    margin-bottom: 0.55rem;
+}
+
+.dormant-title {
+    font-family: var(--font-title);
+    font-size: 1.65rem;
+    font-weight: 400;
+    color: var(--ivory);
+    margin: 0 0 0.85rem;
+}
+
+.dormant-desc {
+    max-width: 390px;
+    font-size: 0.88rem;
+    line-height: 1.68;
+    color: rgba(230, 211, 211, 0.62);
+    margin: 0;
+}
+
+/* Estado activo (Farol + Póster + Datos) */
+.farol-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(216, 180, 103, 0.2);
+    position: relative;
+}
+
+.farol-img {
+    width: 46px;
+    height: auto;
+    filter: drop-shadow(0 0 14px rgba(255, 215, 130, 0.6));
+    animation: lanternSway 4.5s ease-in-out infinite;
+}
+
+.ev-kicker {
+    font-size: 0.66rem;
+    letter-spacing: 3px;
+    color: var(--gold-bright);
+}
+
+.active-event-content {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 1.8rem;
+    align-items: start;
 }
 
 .event-poster-frame {
-    position: relative;
     border: 1px solid rgba(216, 180, 103, 0.45);
-    padding: 0.6rem;
-    background: rgba(14, 1, 3, 0.85);
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75), 0 0 28px rgba(216, 180, 103, 0.14);
+    padding: 0.4rem;
+    background: #080001;
 }
 
 .event-poster-img {
@@ -123,353 +339,116 @@ body.eventos-page {
     object-fit: cover;
 }
 
-.ev-kicker {
-    display: inline-block;
-    font-size: 0.66rem;
-    letter-spacing: 3px;
-    color: var(--gold-bright);
-    margin-bottom: 0.6rem;
-}
-
 .ev-title {
     font-family: var(--font-title);
-    font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+    font-size: 1.55rem;
     font-weight: 400;
-    line-height: 1.22;
+    line-height: 1.25;
     color: var(--ivory);
-    margin: 0 0 1.4rem;
+    margin: 0 0 1rem;
 }
 
 .ev-meta-list {
     list-style: none;
     padding: 0;
-    margin: 0 0 1.5rem;
+    margin: 0 0 1.1rem;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    border-top: 1px solid rgba(216, 180, 103, 0.18);
-    border-bottom: 1px solid rgba(216, 180, 103, 0.18);
-    padding: 1.1rem 0;
+    gap: 0.55rem;
+    font-size: 0.82rem;
 }
 
 .ev-meta-list li {
     display: grid;
-    grid-template-columns: 95px 1fr;
-    gap: 0.75rem;
-    align-items: baseline;
-    font-size: 0.88rem;
+    grid-template-columns: 68px 1fr;
+    gap: 0.5rem;
 }
 
 .ev-meta-label {
-    font-size: 0.64rem;
-    letter-spacing: 2.2px;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
     color: var(--gold-bright);
-    opacity: 0.85;
-}
-
-.ev-meta-val {
-    color: var(--ivory);
 }
 
 .ev-meta-link {
     color: var(--ivory);
     text-decoration: none;
     border-bottom: 1px dotted rgba(216, 180, 103, 0.55);
-    transition: color 0.3s ease, border-color 0.3s ease;
-}
-
-.ev-meta-link:hover {
-    color: var(--gold-bright);
-    border-color: var(--gold-bright);
 }
 
 .ev-desc {
-    font-size: 0.94rem;
-    line-height: 1.7;
-    color: rgba(235, 222, 222, 0.82);
-    margin: 0 0 1.8rem;
+    font-size: 0.86rem;
+    line-height: 1.62;
+    color: rgba(235, 222, 222, 0.8);
+    margin: 0 0 1.4rem;
 }
 
 .ev-wa-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.85rem 1.5rem;
+    gap: 0.65rem;
+    padding: 0.75rem 1.25rem;
     border: 1px solid var(--gold-bright);
     background: linear-gradient(135deg, rgba(168, 12, 34, 0.55) 0%, rgba(16, 1, 4, 0.95) 100%);
     color: var(--gold-bright);
-    font-size: 0.72rem;
-    letter-spacing: 2.4px;
+    font-size: 0.68rem;
+    letter-spacing: 2.2px;
     text-decoration: none;
-    text-transform: uppercase;
-    transition: all 0.35s ease;
-    box-shadow: 0 0 20px rgba(216, 180, 103, 0.18);
+    transition: all 0.3s ease;
 }
 
 .ev-wa-btn:hover {
     color: #ffffff;
-    box-shadow: 0 0 28px rgba(216, 180, 103, 0.42);
-    transform: translateY(-2px);
-}
-
-/* --- SANTUARIO INTERACTIVO DEL KITSUNE --- */
-.kitsune-sanctuary {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 1rem 0 2rem;
-}
-
-.kitsune-stage {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    max-width: 420px;
-    width: 100%;
-}
-
-.kitsune-halo {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -55%);
-    width: 260px;
-    height: 260px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(216, 180, 103, 0.14) 0%, rgba(150, 10, 30, 0.12) 48%, transparent 72%);
-    pointer-events: none;
-}
-
-/* Burbuja flotante de hiragana */
-.kitsune-bubble {
-    position: absolute;
-    top: -1.6rem;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 0.65rem 1.15rem;
-    background: rgba(10, 1, 3, 0.94);
-    border: 1px solid rgba(216, 180, 103, 0.55);
-    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.8), 0 0 18px rgba(216, 180, 103, 0.22);
-    pointer-events: none;
-}
-
-.kitsune-bubble::after {
-    content: "";
-    position: absolute;
-    bottom: -6px;
-    left: 50%;
-    transform: translateX(-50%) rotate(45deg);
-    width: 10px;
-    height: 10px;
-    background: rgba(10, 1, 3, 0.94);
-    border-right: 1px solid rgba(216, 180, 103, 0.55);
-    border-bottom: 1px solid rgba(216, 180, 103, 0.55);
-}
-
-.kitsune-bubble.pop {
-    animation: bubbleFloatIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.bubble-hiragana {
-    font-family: var(--font-title);
-    font-size: 1.35rem;
-    letter-spacing: 4px;
-    color: var(--gold-bright);
-    text-shadow: 0 0 12px rgba(216, 180, 103, 0.45);
-}
-
-.bubble-meaning {
-    font-size: 0.72rem;
-    color: rgba(247, 241, 232, 0.82);
-    margin-top: 0.2rem;
-}
-
-/* Figura del Kitsune y sus 3 zonas táctiles */
-.kitsune-figure-wrap {
-    position: relative;
-    width: 260px;
-    max-width: 72vw;
-    margin: 2.2rem auto 1.2rem;
-    animation: kitsuneBreathe 5.5s ease-in-out infinite;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.kitsune-figure-wrap.is-reacting {
-    animation: kitsuneTwitch 0.45s ease;
-}
-
-.kitsune-img {
-    display: block;
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 14px rgba(216, 180, 103, 0.18));
-    pointer-events: none;
-}
-
-.kitsune-fallback {
-    width: 180px;
-    height: 180px;
-    margin: 0 auto;
-    border-radius: 50%;
-    border: 1px solid rgba(216, 180, 103, 0.4);
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-title);
-    font-size: 4rem;
-    color: var(--gold-bright);
-}
-
-.kitsune-zone {
-    position: absolute;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 0;
-    z-index: 5;
-}
-
-.zone-head {
-    top: 0%;
-    left: 15%;
-    width: 70%;
-    height: 34%;
-}
-
-.zone-body {
-    top: 34%;
-    left: 15%;
-    width: 70%;
-    height: 33%;
-}
-
-.zone-tail {
-    top: 67%;
-    left: 10%;
-    width: 80%;
-    height: 33%;
-}
-
-/* Contador de 9 colas */
-.nine-tails-meter {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    margin-bottom: 0.55rem;
-}
-
-.tail-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    border: 1px solid rgba(216, 180, 103, 0.42);
-    background: transparent;
-    transition: all 0.35s ease;
-}
-
-.tail-dot.lit {
-    background: var(--gold-bright);
-    border-color: var(--gold-bright);
-    box-shadow: 0 0 10px var(--gold-bright), 0 0 16px rgba(255, 36, 66, 0.6);
-    transform: scale(1.25);
-}
-
-.kitsune-hint {
-    font-size: 0.64rem;
-    letter-spacing: 2.2px;
-    text-transform: uppercase;
-    color: rgba(230, 211, 211, 0.58);
-    margin: 0;
-}
-
-/* Pergamino secreto al llegar a 9 colas */
-.kitsune-secret-scroll {
-    margin-top: 1.4rem;
-    padding: 1rem 1.3rem;
-    border: 1px solid rgba(216, 180, 103, 0.5);
-    background: linear-gradient(135deg, rgba(133, 9, 25, 0.32) 0%, rgba(10, 1, 3, 0.95) 100%);
-    text-align: center;
-    animation: bubbleFloatIn 0.5s ease;
-}
-
-.secret-kicker {
-    display: block;
-    font-size: 0.62rem;
-    letter-spacing: 2.6px;
-    color: var(--gold-bright);
-    margin-bottom: 0.4rem;
-}
-
-.secret-text {
-    font-size: 0.84rem;
-    line-height: 1.55;
-    color: var(--ivory);
-    margin: 0;
+    box-shadow: 0 0 22px rgba(216, 180, 103, 0.4);
 }
 
 /* --- ANIMACIONES --- */
-@keyframes kitsuneBreathe {
-    0%, 100% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-5px) scale(1.015); }
+@keyframes kitsuneFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
 }
 
-@keyframes kitsuneTwitch {
+@keyframes kitsuneHop {
     0% { transform: scale(1); }
-    35% { transform: scale(1.05) rotate(-1.5deg); }
-    70% { transform: scale(0.98) rotate(1deg); }
-    100% { transform: scale(1) rotate(0deg); }
-}
-
-@keyframes bubbleFloatIn {
-    0% { opacity: 0; transform: translateY(8px) scale(0.95); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
+    35% { transform: scale(1.04) translateY(-6px); }
+    100% { transform: scale(1) translateY(0); }
 }
 
 @keyframes lanternSway {
-    0%, 100% { transform: rotate(-2deg) translateY(0); }
-    50% { transform: rotate(2deg) translateY(-4px); }
-}
-
-@keyframes lanternPulse {
-    0%, 100% { opacity: 0.65; transform: scale(0.95); }
-    50% { opacity: 1; transform: scale(1.12); }
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
 }
 
 /* --- RESPONSIVE MÓVIL --- */
-@media (max-width: 850px) {
+@media (max-width: 900px) {
     body.eventos-page {
         padding-top: 72px;
     }
 
-    .eventos-main {
-        padding: 1.8rem 1.15rem 4rem;
+    .sanctuary-split-grid {
+        grid-template-columns: 1fr;
+        gap: 2.2rem;
     }
 
-    .event-altar-grid {
+    .kitsune-figure-wrap {
+        max-width: 280px;
+    }
+
+    .ritual-event-box {
+        padding: 1.8rem 1.35rem;
+    }
+
+    .active-event-content {
         grid-template-columns: 1fr;
-        gap: 1.8rem;
     }
 
     .event-poster-frame {
-        max-width: 320px;
+        max-width: 260px;
         margin: 0 auto;
-    }
-
-    .ev-meta-list li {
-        grid-template-columns: 78px 1fr;
-        font-size: 0.84rem;
     }
 
     .ev-wa-btn {
         width: 100%;
         justify-content: center;
-    }
-
-    .kitsune-figure-wrap {
-        width: 220px;
     }
 }
