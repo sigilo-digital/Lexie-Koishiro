@@ -51,40 +51,32 @@
                     <!-- Capa donde flotan los símbolos コンコン sin caja -->
                     <div class="konkon-particles-layer" id="konkonParticlesLayer" aria-hidden="true"></div>
 
-                    <!-- PNG grande del Kitsune + Abanico espectral de 8 colas extra al toque 9 -->
-                    <div class="kitsune-figure-wrap" id="kitsuneFigureWrap">
-                        <!-- Aura de fuego al despertar las 9 colas -->
-                        <div class="kyubi-fire-aura" aria-hidden="true"></div>
+                    <!-- PNG grande del Kitsune + 9 llamas fatuas (kitsunebi) progresivas -->
+<div class="kitsune-figure-wrap" id="kitsuneFigureWrap">
+    <!-- Aura de fuego al despertar las 9 llamas -->
+    <div class="kyubi-fire-aura" aria-hidden="true"></div>
 
-                        <!-- Abanico de 8 colas etéreas que aparecen detrás de su cola real -->
-                        <svg class="spectral-eight-tails" viewBox="0 0 400 400" aria-hidden="true">
-                            <defs>
-                                <linearGradient id="tailFlameGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                                    <stop offset="0%" stop-color="#ff2442" stop-opacity="0.15"/>
-                                    <stop offset="55%" stop-color="#ffb84d" stop-opacity="0.72"/>
-                                    <stop offset="100%" stop-color="#fff4cc" stop-opacity="0.95"/>
-                                </linearGradient>
-                            </defs>
-                            <!-- 4 colas izquierdas y 4 derechas en abanico alrededor de su cola principal -->
-                            <path class="spirit-tail t1" d="M235,235 Q165,160 155,48 Q195,125 245,220 Z" fill="url(#tailFlameGrad)"/>
-                            <path class="spirit-tail t2" d="M240,235 Q195,145 205,22 Q232,115 252,220 Z" fill="url(#tailFlameGrad)"/>
-                            <path class="spirit-tail t3" d="M248,232 Q225,135 255,10 Q268,110 260,218 Z" fill="url(#tailFlameGrad)"/>
-                            <path class="spirit-tail t4" d="M256,232 Q265,130 315,18 Q298,118 268,220 Z" fill="url(#tailFlameGrad)"/>
-                            <path class="spirit-tail t5" d="M262,235 Q305,145 362,48 Q325,138 274,224 Z" fill="url(#tailFlameGrad)"/>
-                            <path class="spirit-tail t6" d="M266,240 Q332,175 388,95 Q340,165 278,230 Z" fill="url(#tailFlameGrad)"/>
-                            <path class="spirit-tail t7" d="M268,248 Q345,205 395,152 Q342,195 280,238 Z" fill="url(#tailFlameGrad)"/>
-                            <path class="spirit-tail t8" d="M232,242 Q145,195 112,98 Q170,158 242,228 Z" fill="url(#tailFlameGrad)"/>
-                        </svg>
+    <!-- Anillo de 9 llamas fatuas (una por cada toque) -->
+    <div class="kitsunebi-ring" id="kitsunebiRing" aria-hidden="true">
+        <span class="kitsunebi-flame f1"></span>
+        <span class="kitsunebi-flame f2"></span>
+        <span class="kitsunebi-flame f3"></span>
+        <span class="kitsunebi-flame f4"></span>
+        <span class="kitsunebi-flame f5"></span>
+        <span class="kitsunebi-flame f6"></span>
+        <span class="kitsunebi-flame f7"></span>
+        <span class="kitsunebi-flame f8"></span>
+        <span class="kitsunebi-flame f9"></span>
+    </div>
 
-                        <img src="img/kitsune.png" alt="Kitsune guardián" class="kitsune-img" id="kitsuneImg" onerror="this.style.display='none'; document.getElementById('kitsuneFallback').style.display='block';">
-                        <div class="kitsune-fallback" id="kitsuneFallback" style="display:none;">狐</div>
+    <img src="img/kitsune.png" alt="Kitsune guardián" class="kitsune-img" id="kitsuneImg" onerror="this.style.display='none'; document.getElementById('kitsuneFallback').style.display='block';">
+    <div class="kitsune-fallback" id="kitsuneFallback" style="display:none;">狐</div>
 
-                        <!-- Zonas táctiles invisibles -->
-                        <button type="button" class="kitsune-zone zone-head" data-part="head" aria-label="Tocar cabeza del zorro"></button>
-                        <button type="button" class="kitsune-zone zone-body" data-part="body" aria-label="Tocar cuerpo del zorro"></button>
-                        <button type="button" class="kitsune-zone zone-tail" data-part="tail" aria-label="Tocar cola del zorro"></button>
-                    </div>
-
+    <!-- Zonas táctiles invisibles -->
+    <button type="button" class="kitsune-zone zone-head" data-part="head" aria-label="Tocar cabeza del zorro"></button>
+    <button type="button" class="kitsune-zone zone-body" data-part="body" aria-label="Tocar cuerpo del zorro"></button>
+    <button type="button" class="kitsune-zone zone-tail" data-part="tail" aria-label="Tocar cola del zorro"></button>
+</div>
                     <!-- Indicador minimalista de las 9 colas -->
                     <div class="nine-tails-meter" id="nineTailsMeter" title="Nueve colas">
                         <span class="tail-dot"></span>
