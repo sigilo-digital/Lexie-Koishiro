@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos &amp; Vigilia — Lexie Koishiro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Yuji+Syuku&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/eventos.css">
+</head>
+<body class="eventos-page">
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-box">
+                <span class="brand-name">LEXIE KOISHIRO</span>
+                <span class="brand-symbol">狐 ✦ 鏡</span>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">☰</button>
+
+            <div class="nav-drawer" id="navDrawer">
+                <nav class="nav-links">
+                    <a href="index.html#portafolio">El Altar</a>
+                    <a href="index.html#semblanza">Semblanza</a>
+                    <a href="trayectoria.html">Trayectoria</a>
+                    <a href="eventos.html" class="active">Eventos</a>
+                    <a href="index.html#contacto">Contacto</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="eventos-main">
+
+        <!-- ENCABEZADO MINIMALISTA -->
+        <section class="eventos-hero">
+            <p class="eventos-kicker" id="eventosStatusKicker">狐 &nbsp; SANTUARIO EN VIGILIA &nbsp; 狐</p>
+            <h1 class="eventos-title">Eventos</h1>
+            <p class="eventos-subtitle" id="eventosSubtitle">
+                El zorro custodia el umbral mientras se gesta la próxima invocación. Toca su silueta para despertar sus susurros.
+            </p>
+        </section>
+
+        <!-- ESCENARIO DEL EVENTO ACTIVO (FAROL + PÓSTER) — SE ENCIENDE SOLO SI activo: true -->
+        <section class="ritual-event-stage" id="ritualEventStage" hidden>
+            <div class="farol-beacon-wrap" aria-hidden="true">
+                <div class="farol-aura"></div>
+                <img src="img/farol.png" alt="Farol ritual" class="farol-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="farol-fallback" style="display:none;">🏮</div>
+                <span class="farol-caption">きつねび • FUEGO FATUO ENCENDIDO</span>
+            </div>
+
+            <div class="event-altar-grid">
+                <div class="event-poster-frame">
+                    <img id="evPosterImg" src="" alt="Cartel del evento" class="event-poster-img">
+                </div>
+
+                <div class="event-details-col">
+                    <span class="ev-kicker" id="evKicker">PRÓXIMA INVOCACIÓN</span>
+                    <h2 class="ev-title" id="evTitle"></h2>
+
+                    <ul class="ev-meta-list">
+                        <li>
+                            <span class="ev-meta-label">FECHA</span>
+                            <span class="ev-meta-val" id="evFecha"></span>
+                        </li>
+                        <li>
+                            <span class="ev-meta-label">SEDE</span>
+                            <a id="evSedeLink" href="#" target="_blank" rel="noopener noreferrer" class="ev-meta-link">
+                                <span id="evSede"></span> ↗
+                            </a>
+                        </li>
+                        <li>
+                            <span class="ev-meta-label">ACCESO</span>
+                            <span class="ev-meta-val" id="evAcceso"></span>
+                        </li>
+                    </ul>
+
+                    <p class="ev-desc" id="evDesc"></p>
+
+                    <div class="ev-cta-row">
+                        <a id="evWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="ev-wa-btn">
+                            <span>RESERVAR POR WHATSAPP</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SANTUARIO INTERACTIVO DEL KITSUNE (SIEMPRE PRESENTE) -->
+        <section class="kitsune-sanctuary" aria-label="Guardián Kitsune interactivo">
+            <div class="kitsune-stage" id="kitsuneStage">
+                <!-- Halo y fuego fatuo -->
+                <div class="kitsune-halo" aria-hidden="true"></div>
+
+                <!-- Burbuja de hiragana flotante -->
+                <div class="kitsune-bubble" id="kitsuneBubble" aria-live="polite" hidden>
+                    <span class="bubble-hiragana" id="bubbleHiragana">こんこん</span>
+                    <span class="bubble-meaning" id="bubbleMeaning">«El canto del zorro en la niebla»</span>
+                </div>
+
+                <!-- Imagen del Kitsune sin fondo -->
+                <div class="kitsune-figure-wrap" id="kitsuneFigureWrap">
+                    <img src="img/kitsune.png" alt="Kitsune guardián" class="kitsune-img" id="kitsuneImg" onerror="this.style.display='none'; document.getElementById('kitsuneFallback').style.display='flex';">
+                    <div class="kitsune-fallback" id="kitsuneFallback" style="display:none;">狐</div>
+
+                    <!-- Zonas táctiles invisibles (Cabeza, Cuerpo, Colas) -->
+                    <button type="button" class="kitsune-zone zone-head" data-part="head" aria-label="Acariciar cabeza del kitsune"></button>
+                    <button type="button" class="kitsune-zone zone-body" data-part="body" aria-label="Tocar lomo del kitsune"></button>
+                    <button type="button" class="kitsune-zone zone-tail" data-part="tail" aria-label="Tocar colas del kitsune"></button>
+                </div>
+
+                <!-- Indicador discreto de las 9 colas -->
+                <div class="nine-tails-meter" id="nineTailsMeter" title="Nueve colas del Kyūbi">
+                    <span class="tail-dot"></span>
+                    <span class="tail-dot"></span>
+                    <span class="tail-dot"></span>
+                    <span class="tail-dot"></span>
+                    <span class="tail-dot"></span>
+                    <span class="tail-dot"></span>
+                    <span class="tail-dot"></span>
+                    <span class="tail-dot"></span>
+                    <span class="tail-dot"></span>
+                </div>
+                <p class="kitsune-hint" id="kitsuneHint">Toca al zorro • 0 / 9 colas despiertas</p>
+
+                <!-- Revelación al completar los 9 toques -->
+                <div class="kitsune-secret-scroll" id="kitsuneSecretScroll" hidden>
+                    <span class="secret-kicker">九尾 • SECRETO DE LAS NUEVE COLAS</span>
+                    <p class="secret-text" id="kitsuneSecretText"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer" id="contacto">
+        <div class="footer-content">
+            <span class="footer-kicker">CONVOCATORIAS • RESIDENCIAS • CURADURÍA</span>
+            <div class="footer-signature">LEXIE KOISHIRO</div>
+
+            <div class="footer-links">
+                <a href="mailto:alemrh003@gmail.com" class="footer-pill" aria-label="Enviar correo a Lexie Koishiro">
+                    <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                    <span>alemrh003@gmail.com</span>
+                </a>
+
+                <a href="https://www.instagram.com/lex.koishiro/" target="_blank" rel="noopener noreferrer" class="footer-pill" aria-label="Instagram de Lexie Koishiro">
+                    <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                    </svg>
+                    <span>@lex.koishiro</span>
+                </a>
+            </div>
+
+            <p class="footer-copy">© 2026 Lexie Koishiro — Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- DATOS COMPARTIDOS DEL EVENTO -->
+    <script src="js/evento-data.js"></script>
+
+    <!-- LÓGICA DEL EVENTO + KITSUNE INTERACTIVO + SONIDO RITUAL -->
+    <script>
+        // 1. Menú móvil y Auto-Hide Navbar
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navDrawer = document.getElementById('navDrawer');
+        if (mobileMenuBtn && navDrawer) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navDrawer.classList.toggle('open');
+                mobileMenuBtn.textContent = navDrawer.classList.contains('open') ? '✕' : '☰';
+            });
+        }
+
+        const navbar = document.getElementById('navbar');
+        let lastScrollY = window.scrollY;
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+            if (navDrawer && navDrawer.classList.contains('open')) return;
+            if (currentScrollY > 100 && currentScrollY > lastScrollY) {
+                navbar.classList.add('nav-hidden');
+            } else {
+                navbar.classList.remove('nav-hidden');
+            }
+            lastScrollY = currentScrollY;
+        }, { passive: true });
+
+        // 2. Renderizado automático si hay evento vigente
+        const ev = window.EVENTO_RITUAL;
+        const vigente = window.isEventoVigente && window.isEventoVigente();
+
+        if (vigente && ev) {
+            document.body.classList.add('has-active-event');
+            document.getElementById('eventosStatusKicker').innerHTML = '🏮 &nbsp; FUEGO FATUO ENCENDIDO • RITO EN PUERTA &nbsp; 🏮';
+            document.getElementById('eventosSubtitle').textContent = 'El farol ilumina el próximo encuentro. Reserva tu lugar antes de que se cierre el umbral.';
+
+            const stage = document.getElementById('ritualEventStage');
+            stage.hidden = false;
+
+            document.getElementById('evPosterImg').src = ev.posterImg;
+            document.getElementById('evPosterImg').alt = ev.titulo;
+            document.getElementById('evKicker').textContent = ev.kicker;
+            document.getElementById('evTitle').textContent = ev.titulo;
+            document.getElementById('evFecha').textContent = ev.fechaTexto;
+            document.getElementById('evSede').textContent = ev.sede;
+            document.getElementById('evSedeLink').href = ev.mapaUrl;
+            document.getElementById('evAcceso').textContent = ev.acceso;
+            document.getElementById('evDesc').textContent = ev.descripcion;
+
+            const waUrl = `https://wa.me/${ev.whatsappNumero}?text=${encodeURIComponent(ev.whatsappTexto)}`;
+            document.getElementById('evWhatsappBtn').href = waUrl;
+        }
+
+        // 3. Sintetizador ritual japonés (Web Audio API — 0 archivos externos)
+        let audioCtx = null;
+        function playKitsuneSound(part) {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                if (part === 'head') {
+                    // Campanilla Suzu aguda y cristalina
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(1318.5, now); // Mi6
+                    osc.frequency.exponentialRampToValueAtTime(1760, now + 0.14); // La6
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.55);
+                } else if (part === 'body') {
+                    // Pulso suave de madera / taiko grave
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(190, now);
+                    osc.frequency.exponentialRampToValueAtTime(85, now + 0.25);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.32);
+                } else {
+                    // Susurro etéreo de fuego fatuo en las colas
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(659.25, now); // Mi5
+                    osc.frequency.exponentialRampToValueAtTime(987.77, now + 0.28); // Si5
+                    gain.gain.setValueAtTime(0.11, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.65);
+                }
+            } catch (e) {
+                // Silencio seguro si el navegador bloquea audio
+            }
+        }
+
+        // 4. Susurros en Hiragana por zona del Kitsune
+        const kitsunePhrases = {
+            head: [
+                { hira: "こんこん", meaning: "«Kon-kon… te escucho tras el velo»" },
+                { hira: "みているよ", meaning: "«Te observo desde el espejo»" },
+                { hira: "しずかに", meaning: "«Guarda silencio; la noche ya empezó»" }
+            ],
+            body: [
+                { hira: "まぼろし", meaning: "«Todo escenario es una ilusión viva»" },
+                { hira: "かがみ", meaning: "«El espejo devuelve lo que ocultas»" },
+                { hira: "ゆめうつつ", meaning: "«Entre el sueño y la vigilia»" }
+            ],
+            tail: [
+                { hira: "きつねび", meaning: "«Fuego fatuo guía tus pasos»" },
+                { hira: "かげ", meaning: "«Cada cola guarda una memoria»" },
+                { hira: "またあおう", meaning: "«Nos veremos cuando encienda el farol»" }
+            ]
+        };
+
+        let tailsAwakened = 0;
+        let bubbleTimer = null;
+
+        const bubbleEl = document.getElementById('kitsuneBubble');
+        const bubbleHira = document.getElementById('bubbleHiragana');
+        const bubbleMean = document.getElementById('bubbleMeaning');
+        const figureWrap = document.getElementById('kitsuneFigureWrap');
+        const tailDots = document.querySelectorAll('#nineTailsMeter .tail-dot');
+        const hintEl = document.getElementById('kitsuneHint');
+        const secretScroll = document.getElementById('kitsuneSecretScroll');
+        const secretText = document.getElementById('kitsuneSecretText');
+
+        document.querySelectorAll('.kitsune-zone').forEach(zone => {
+            zone.addEventListener('click', () => {
+                const part = zone.dataset.part;
+                playKitsuneSound(part);
+
+                // Elegir frase aleatoria de esa zona
+                const pool = kitsunePhrases[part] || kitsunePhrases.head;
+                const chosen = pool[Math.floor(Math.random() * pool.length)];
+
+                bubbleHira.textContent = chosen.hira;
+                bubbleMean.textContent = chosen.meaning;
+                bubbleEl.hidden = false;
+                bubbleEl.classList.remove('pop');
+                void bubbleEl.offsetWidth; // Reiniciar animación
+                bubbleEl.classList.add('pop');
+
+                // Animación sutil del zorro
+                figureWrap.classList.remove('is-reacting');
+                void figureWrap.offsetWidth;
+                figureWrap.classList.add('is-reacting');
+
+                clearTimeout(bubbleTimer);
+                bubbleTimer = setTimeout(() => {
+                    bubbleEl.hidden = true;
+                }, 3400);
+
+                // Despertar colas hasta llegar a 9
+                if (tailsAwakened < 9) {
+                    tailDots[tailsAwakened].classList.add('lit');
+                    tailsAwakened++;
+                    hintEl.textContent = `Toca al zorro • ${tailsAwakened} / 9 colas despiertas`;
+
+                    if (tailsAwakened === 9) {
+                        hintEl.textContent = '✦ LAS NUEVE COLAS HAN DESPERTADO ✦';
+                        secretText.textContent = (ev && ev.secretoKitsune)
+                            ? ev.secretoKitsune
+                            : '«Quien escucha al zorro en la penumbra ya forma parte del rito.»';
+                        secretScroll.hidden = false;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
