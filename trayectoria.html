@@ -12,13 +12,13 @@
 </head>
 <body class="trayectoria-page">
 
-    <!-- PANTALLA DE TOMA ABSOLUTA DEL REY PAIMON (SE ACTIVA AL CUMPLIRSE LOS 71 SELLOS) -->
+    <!-- PANTALLA DE TOMA ABSOLUTA DEL REY PAIMON (SE ACTIVA AL CUMPLIRSE LOS 72 SELLOS) -->
     <div class="paimon-takeover-screen" id="paimonTakeoverScreen" aria-hidden="true" hidden>
         <div class="glitch-noise-layer"></div>
         <img src="img/paimon_revelado.png
             " alt="Rey Paimon Revelado" class="paimon-revealed-full">
         <div class="paimon-revealed-caption">
-            <span>LXXI / LXXII • EL VELO HA CAÍDO</span>
+            <span>LXXII • EL VELO HA CAÍDO</span>
             <strong>REY PAIMON</strong>
         </div>
     </div>
@@ -74,10 +74,10 @@
                 </svg>
             </div>
 
-            <p class="trayectoria-kicker" id="sealsCounterLabel">۞ &nbsp; BITÁCORA DEL OESTE • 09 / 71 SELLOS &nbsp; ۞</p>
+            <p class="trayectoria-kicker" id="sealsCounterLabel">۞ &nbsp; BITÁCORA DEL OESTE • 09 / 72 SELLOS &nbsp; ۞</p>
 
             <!-- MEDALLÓN IMPERIAL DEL REY PAIMON -->
-            <div class="paimon-monument" id="paimonMonument" title="El trono aguarda los 71 sellos">
+            <div class="paimon-monument" id="paimonMonument" title="El trono aguarda los 72 sellos">
                 <svg class="paimon-shamseh-svg" viewBox="0 0 240 240" aria-hidden="true">
                     <rect class="sq-cw" x="35" y="35" width="170" height="170" fill="none" stroke="currentColor" stroke-width="1"/>
                     <rect class="sq-ccw" x="35" y="35" width="170" height="170" transform="rotate(45 120 120)" fill="none" stroke="currentColor" stroke-width="0.8"/>
@@ -421,10 +421,10 @@
 
         if (counterLabel) {
             const formatted = String(PAIMON_SEALS_COUNT).padStart(2, '0');
-            counterLabel.innerHTML = `۞ &nbsp; BITÁCORA DEL OESTE • ${formatted} / 71 SELLOS &nbsp; ۞`;
+            counterLabel.innerHTML = `۞ &nbsp; BITÁCORA DEL OESTE • ${formatted} / 72 SELLOS &nbsp; ۞`;
         }
 
-        if (PAIMON_SEALS_COUNT >= 71) {
+        if (PAIMON_SEALS_COUNT >= 72) {
             activatePaimonTakeover();
         }
 
