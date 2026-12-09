@@ -1,6 +1,5 @@
 /* =========================================================
    UMBRAL DE PANTALLA ÚNICA — DEIDADES (css/deity.css)
-   ESTÉTICA ABISAL, ESTELAR Y SIN MARCOS DUROS
    ========================================================= */
 
 .navbar {
@@ -18,38 +17,26 @@
     pointer-events: none;
 }
 
-/* --- ESCENARIO ABISAL BASE (TEZCATLIPOCA) --- */
 .umbral-stage {
     min-height: 100vh;
-    padding: calc(82px + 1.6rem) 2.5rem 1.8rem;
+    padding: calc(82px + 1.6rem) 2.5rem 1.4rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background-color: #040001;
-    background-image:
-        radial-gradient(circle at 22% 46%, rgba(152, 11, 30, 0.38) 0%, transparent 56%),
-        radial-gradient(ellipse at 74% 52%, rgba(110, 7, 21, 0.16) 0%, transparent 62%),
-        radial-gradient(1.2px 1.2px at 14% 24%, rgba(255, 232, 175, 0.6) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 86% 18%, rgba(255, 232, 175, 0.65) 50%, transparent 100%),
-        radial-gradient(1px 1px at 46% 16%, rgba(255, 232, 175, 0.45) 50%, transparent 100%),
-        radial-gradient(1.3px 1.3px at 90% 78%, rgba(255, 232, 175, 0.55) 50%, transparent 100%),
-        radial-gradient(1.2px 1.2px at 12% 82%, rgba(216, 180, 103, 0.48) 50%, transparent 100%),
-        url("data:image/svg+xml,%3Csvg width='110' height='110' viewBox='0 0 110 110' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d8b467' stroke-opacity='0.04' stroke-width='0.65'%3E%3Cpolygon points='55,5 105,55 55,105 5,55'/%3E%3Crect x='20' y='20' width='70' height='70'/%3E%3Ccircle cx='55' cy='55' r='20'/%3E%3Cpath d='M0,55 L20,55 M90,55 L110,55 M55,0 L55,20 M55,90 L55,110'/%3E%3C/g%3E%3C/svg%3E"),
-        radial-gradient(circle at 50% 50%, #0d0104 0%, #030001 100%);
-    background-attachment: fixed;
+    background: radial-gradient(circle at 22% 48%, rgba(133, 9, 25, 0.34) 0%, #070001 68%);
 }
 
 .umbral-grid {
-    max-width: 1440px;
+    max-width: 1480px;
     width: 100%;
     margin: auto;
     display: grid;
     grid-template-columns: 0.78fr 1.22fr;
-    gap: 3.4rem;
+    gap: 3rem;
     align-items: center;
 }
 
-/* --- COLUMNA IZQUIERDA --- */
+/* --- COLUMNA IZQUIERDA (ORIGINAL INTACTA) --- */
 .umbral-identity {
     display: flex;
     flex-direction: column;
@@ -58,11 +45,10 @@
 
 .umbral-kicker {
     display: block;
-    font-size: 0.72rem;
-    letter-spacing: 3.4px;
+    font-size: 0.74rem;
+    letter-spacing: 3px;
     text-transform: uppercase;
-    color: var(--gold-bright);
-    text-shadow: 0 0 14px rgba(232, 184, 88, 0.35);
+    color: var(--gold);
     margin-bottom: 0.45rem;
 }
 
@@ -72,26 +58,26 @@
     font-weight: 400;
     line-height: 1;
     color: var(--ivory);
-    text-shadow: 0 4px 22px rgba(0, 0, 0, 0.95), 0 0 26px rgba(232, 184, 88, 0.28);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9), 0 0 22px rgba(216, 180, 103, 0.25);
 }
 
 .umbral-totem-box {
     position: relative;
     width: 100%;
-    height: 315px;
+    height: 310px;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 1.15rem 0;
+    margin: 1.1rem 0;
 }
 
 .totem-aura {
     position: absolute;
-    width: 260px;
-    height: 260px;
+    width: 240px;
+    height: 240px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(224, 25, 51, 0.46) 0%, rgba(232, 184, 88, 0.14) 52%, transparent 74%);
-    filter: blur(22px);
+    background: radial-gradient(circle, rgba(224, 25, 51, 0.42) 0%, rgba(216, 180, 103, 0.12) 55%, transparent 72%);
+    filter: blur(18px);
 }
 
 .totem-img {
@@ -101,42 +87,20 @@
     width: auto;
     max-width: 100%;
     object-fit: contain;
-    /* Desvanece bordes rectangulares del fondo de la escultura */
-    -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 48%, rgba(0,0,0,0) 88%);
-    mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 48%, rgba(0,0,0,0) 88%);
-    mix-blend-mode: lighten;
-    filter: contrast(1.16) brightness(1.06) drop-shadow(0 0 24px rgba(224, 25, 51, 0.5));
+    filter: contrast(1.14) drop-shadow(0 0 22px rgba(224, 25, 51, 0.55));
     animation: deityFloat 6s ease-in-out infinite;
-}
-
-@keyframes deityFloat {
-    0%, 100% { transform: translateY(0px); }
-    50%      { transform: translateY(-9px); }
 }
 
 .umbral-thesis {
     font-size: 0.95rem;
-    line-height: 1.72;
+    line-height: 1.68;
     color: var(--text-muted);
-    font-weight: 300;
-    position: relative;
-    padding-left: 1.15rem;
+    border-left: 2px solid var(--cyber-red);
+    padding-left: 1rem;
     max-width: 500px;
 }
 
-/* Hilo de luz carmín-dorado en lugar de borde sólido duro */
-.umbral-thesis::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.25rem;
-    bottom: 0.25rem;
-    width: 1.5px;
-    background: linear-gradient(180deg, transparent 0%, var(--cyber-red) 30%, var(--gold-bright) 70%, transparent 100%);
-    box-shadow: 0 0 12px rgba(224, 25, 51, 0.6);
-}
-
-/* --- COLUMNA DERECHA: VISOR FLOTANTE SIN CAJA NI LÍNEAS DURAS --- */
+/* --- COLUMNA DERECHA: VISOR LIMPIO FLOTANTE --- */
 .umbral-viewer {
     position: relative;
     max-width: none;
@@ -148,7 +112,6 @@
     box-shadow: none;
 }
 
-/* Halo atmosférico detrás de la fotografía */
 .umbral-viewer::before {
     content: "";
     position: absolute;
@@ -292,7 +255,7 @@
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
 }
 
-/* --- CONTROLES DEL VISOR (FLOTANTES Y MINIMALISTAS) --- */
+/* --- CONTROLES DEL VISOR --- */
 .viewer-controls {
     position: relative;
     z-index: 1;
@@ -354,35 +317,33 @@
     transform: scale(1.35);
 }
 
-/* --- PORTAL DE TRÁNSITO INFERIOR --- */
+/* --- PORTAL DE TRÁNSITO INFERIOR (ORIGINAL INTACTO) --- */
 .umbral-footer-nav {
-    margin-top: 2rem;
-    padding-top: 1.2rem;
-    border-top: none;
+    margin-top: 1.8rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid rgba(216, 180, 103, 0.22);
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 1.3rem;
-    font-size: 0.74rem;
-    letter-spacing: 2.4px;
+    gap: 1.2rem;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
     text-transform: uppercase;
 }
 
 .umbral-footer-nav a {
     color: var(--gold);
-    opacity: 0.82;
     text-decoration: none;
-    transition: color 0.3s ease, opacity 0.3s ease, text-shadow 0.3s ease;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
 .umbral-footer-nav a:hover {
     color: var(--gold-bright);
-    opacity: 1;
-    text-shadow: 0 0 12px rgba(232, 184, 88, 0.45);
+    text-shadow: 0 0 10px var(--gold-glow);
 }
 
 .umbral-footer-nav span {
-    color: rgba(232, 184, 88, 0.32);
+    color: rgba(216, 180, 103, 0.35);
 }
 
 /* --- LIGHTBOX --- */
@@ -390,8 +351,7 @@
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: rgba(4, 0, 1, 0.96);
-    backdrop-filter: blur(8px);
+    background: rgba(7, 0, 1, 0.96);
     display: none;
     align-items: center;
     justify-content: center;
@@ -406,20 +366,13 @@
     position: absolute;
     top: 1.5rem;
     right: 1.8rem;
-    background: rgba(12, 1, 4, 0.7);
-    border: 1px solid rgba(232, 184, 88, 0.4);
-    border-radius: 50%;
+    background: none;
+    border: 1px solid var(--gold);
     color: var(--gold-bright);
     width: 42px;
     height: 42px;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.lightbox-close:hover {
-    border-color: var(--gold-bright);
-    box-shadow: 0 0 16px rgba(232, 184, 88, 0.4);
 }
 
 .lightbox-frame {
@@ -432,40 +385,33 @@
     max-width: 100%;
     max-height: 78vh;
     border-radius: 10px;
-    border: none;
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.98), 0 0 36px rgba(232, 184, 88, 0.16);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.95);
 }
 
 .lightbox-caption {
-    margin-top: 1rem;
-    font-size: 0.86rem;
+    margin-top: 0.9rem;
+    font-size: 0.88rem;
     color: var(--gold-bright);
-    letter-spacing: 1.4px;
+    letter-spacing: 1px;
 }
 
 /* =========================================================
    TEMA II: DIONISIO — VINO FESTIVO & ÉXTASIS COLECTIVO
    ========================================================= */
 .umbral-stage.theme-dionysos {
-    background-color: #060001;
-    background-image:
-        radial-gradient(circle at 22% 45%, rgba(168, 16, 46, 0.46) 0%, rgba(82, 6, 20, 0.28) 42%, transparent 76%),
-        radial-gradient(circle at 76% 52%, rgba(125, 10, 32, 0.22) 0%, transparent 64%),
-        radial-gradient(1.2px 1.2px at 14% 24%, rgba(255, 232, 175, 0.6) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 86% 18%, rgba(255, 232, 175, 0.65) 50%, transparent 100%),
-        radial-gradient(1.2px 1.2px at 12% 82%, rgba(216, 180, 103, 0.48) 50%, transparent 100%),
-        url("data:image/svg+xml,%3Csvg width='110' height='110' viewBox='0 0 110 110' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d8b467' stroke-opacity='0.04' stroke-width='0.65'%3E%3Cpolygon points='55,5 105,55 55,105 5,55'/%3E%3Crect x='20' y='20' width='70' height='70'/%3E%3Ccircle cx='55' cy='55' r='20'/%3E%3Cpath d='M0,55 L20,55 M90,55 L110,55 M55,0 L55,20 M55,90 L55,110'/%3E%3C/g%3E%3C/svg%3E"),
-        radial-gradient(circle at 50% 50%, #120105 0%, #050001 100%);
+    background:
+        radial-gradient(circle at 22% 45%, rgba(168, 16, 46, 0.52) 0%, rgba(82, 6, 20, 0.36) 42%, #090002 78%),
+        radial-gradient(circle at 78% 55%, rgba(125, 10, 32, 0.28) 0%, transparent 65%);
 }
 
 .theme-dionysos .totem-aura {
-    width: 280px;
-    height: 280px;
+    width: 270px;
+    height: 270px;
     background: radial-gradient(circle, rgba(224, 25, 51, 0.52) 0%, rgba(216, 180, 103, 0.22) 52%, transparent 74%);
 }
 
 .theme-dionysos .totem-img {
-    filter: contrast(1.14) brightness(1.06) drop-shadow(0 0 26px rgba(224, 25, 51, 0.62));
+    filter: contrast(1.12) brightness(1.04) drop-shadow(0 0 26px rgba(224, 25, 51, 0.65));
 }
 
 .theme-dionysos .umbral-viewer::before {
@@ -479,8 +425,8 @@
 .theme-dionysos .work-caption-overlay {
     background: linear-gradient(
         to top,
-        rgba(20, 1, 6, 0.96) 0%,
-        rgba(42, 3, 11, 0.68) 54%,
+        rgba(24, 2, 7, 0.96) 0%,
+        rgba(46, 4, 12, 0.72) 55%,
         transparent 100%
     );
 }
@@ -489,15 +435,14 @@
    TEMA III: ISHTAR — TERCIOPELO CARMESÍ & DESEO SAGRADO
    ========================================================= */
 .umbral-stage.theme-ishtar {
-    background-color: #0b0002;
-    background-image:
-        radial-gradient(ellipse at 24% 48%, rgba(168, 8, 32, 0.68) 0%, rgba(102, 4, 18, 0.55) 42%, transparent 78%),
-        radial-gradient(ellipse at 74% 50%, rgba(145, 8, 28, 0.28) 0%, transparent 65%),
-        radial-gradient(1.2px 1.2px at 14% 24%, rgba(255, 232, 175, 0.65) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 86% 18%, rgba(255, 232, 175, 0.7) 50%, transparent 100%),
-        radial-gradient(1.2px 1.2px at 12% 82%, rgba(216, 180, 103, 0.52) 50%, transparent 100%),
-        url("data:image/svg+xml,%3Csvg width='110' height='110' viewBox='0 0 110 110' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d8b467' stroke-opacity='0.045' stroke-width='0.65'%3E%3Cpolygon points='55,5 105,55 55,105 5,55'/%3E%3Crect x='20' y='20' width='70' height='70'/%3E%3Ccircle cx='55' cy='55' r='20'/%3E%3Cpath d='M0,55 L20,55 M90,55 L110,55 M55,0 L55,20 M55,90 L55,110'/%3E%3C/g%3E%3C/svg%3E"),
-        radial-gradient(circle at 50% 50%, #260107 0%, #090002 100%);
+    background:
+        radial-gradient(
+            ellipse at 24% 48%,
+            rgba(168, 8, 32, 0.92) 0%,
+            rgba(112, 4, 20, 0.95) 44%,
+            rgba(46, 2, 9, 0.98) 76%,
+            #160104 100%
+        );
 }
 
 .theme-ishtar .totem-aura {
@@ -505,25 +450,22 @@
     height: 310px;
     background: radial-gradient(
         circle,
-        rgba(242, 208, 132, 0.52) 0%,
-        rgba(255, 36, 74, 0.42) 48%,
+        rgba(242, 208, 132, 0.55) 0%,
+        rgba(255, 36, 74, 0.45) 48%,
         transparent 74%
     );
     filter: blur(24px);
 }
 
 .theme-ishtar .totem-img {
-    filter: contrast(1.15) brightness(1.06)
-            drop-shadow(0 0 18px rgba(242, 208, 132, 0.55))
-            drop-shadow(0 0 36px rgba(255, 30, 68, 0.6));
+    filter: contrast(1.13) brightness(1.05)
+            drop-shadow(0 0 18px rgba(242, 208, 132, 0.58))
+            drop-shadow(0 0 36px rgba(255, 30, 68, 0.65));
 }
 
 .theme-ishtar .umbral-thesis {
+    border-left-color: #d8b467;
     color: #efe2e4;
-}
-
-.theme-ishtar .umbral-thesis::before {
-    background: linear-gradient(180deg, transparent 0%, #d8b467 30%, #ff244a 70%, transparent 100%);
 }
 
 .theme-ishtar .umbral-viewer::before {
@@ -535,14 +477,14 @@
 }
 
 .theme-ishtar .work-meta {
-    color: #ff4766;
+    color: #e01933;
 }
 
 .theme-ishtar .work-caption-overlay {
     background: linear-gradient(
         to top,
-        rgba(22, 1, 5, 0.97) 0%,
-        rgba(52, 2, 11, 0.72) 54%,
+        rgba(26, 1, 6, 0.97) 0%,
+        rgba(58, 3, 13, 0.76) 55%,
         transparent 100%
     );
 }
@@ -607,7 +549,7 @@
         text-align: left;
         font-size: 0.88rem;
         line-height: 1.65;
-        padding-left: 0.95rem;
+        padding-left: 0.85rem;
     }
 
     .umbral-viewer {
@@ -677,8 +619,8 @@
     }
 
     .umbral-footer-nav {
-        margin-top: 1.6rem;
-        padding-top: 1rem;
+        margin-top: 1.5rem;
+        padding-top: 1.15rem;
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 0.65rem;
@@ -696,15 +638,14 @@
         justify-content: center;
         text-align: center;
         padding: 0.75rem 0.6rem;
-        border: 1px solid rgba(216, 180, 103, 0.28);
-        border-radius: 8px;
-        background: rgba(14, 1, 4, 0.72);
+        border: 1px solid rgba(216, 180, 103, 0.32);
+        background: rgba(14, 1, 4, 0.75);
         line-height: 1.35;
     }
 
     .umbral-footer-nav a:first-child {
         grid-column: 1 / -1;
-        border-color: rgba(216, 180, 103, 0.55);
+        border-color: rgba(216, 180, 103, 0.58);
         color: var(--gold-bright);
     }
 
