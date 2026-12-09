@@ -121,15 +121,27 @@
 
             <div class="category-select-wrap">
                 <label for="categoryFilter" class="sr-only">Filtrar por tipo de práctica</label>
-                <select id="categoryFilter" class="category-select">
-                    <option value="all">۞ &nbsp; TODO EL ARCHIVO</option>
-                    <option value="curaduria">CURADURÍA Y DIRECCIÓN</option>
-                    <option value="performance">PERFORMANCE EN VIVO</option>
-                    <option value="publicacion">PUBLICACIÓN ACADÉMICA</option>
-                    <option value="colectivo">DIRECCIÓN COLECTIVA</option>
-                    <option value="tezcatlipoca">UMBRAL: TEZCATLIPOCA</option>
-                    <option value="ishtar">UMBRAL: ISHTAR</option>
+                <!-- Select oculto para mantener compatibilidad con tu JS -->
+                <select id="categoryFilter" class="category-select sr-only" aria-hidden="true" tabindex="-1">
+                    <option value="all">Todo el archivo</option>
+                    <option value="curaduria">Curaduría y dirección</option>
+                    <option value="performance">Performance en vivo</option>
+                    <option value="publicacion">Publicación académica</option>
+                    <option value="colectivo">Dirección colectiva</option>
+                    <option value="tezcatlipoca">Umbral: Tezcatlipoca</option>
+                    <option value="ishtar">Umbral: Ishtar</option>
                 </select>
+
+                <!-- Píldoras rituales visibles -->
+                <div class="ritual-filter-pills" id="ritual-filter-pills" role="tablist" aria-label="Filtrar archivo">
+                    <button type="button" class="ritual-pill active" data-value="all">✦ Todo</button>
+                    <button type="button" class="ritual-pill" data-value="curaduria">Curaduría</button>
+                    <button type="button" class="ritual-pill" data-value="performance">Performance</button>
+                    <button type="button" class="ritual-pill" data-value="publicacion">Publicación</button>
+                    <button type="button" class="ritual-pill" data-value="colectivo">Colectivo</button>
+                    <button type="button" class="ritual-pill" data-value="tezcatlipoca">⛩ Tezcatlipoca</button>
+                    <button type="button" class="ritual-pill" data-value="ishtar">⛩ Ishtar</button>
+                </div>
             </div>
         </section>
 
@@ -773,6 +785,22 @@
             selectedCategory = e.target.value;
             applyArchiveFilters();
         });
+    </script>
+<script>
+        (function() {
+            const selectEl = document.getElementById('categoryFilter');
+            const pills = document.querySelectorAll('#ritual-filter-pills .ritual-pill');
+            if (!selectEl || !pills.length) return;
+
+            pills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    pills.forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    selectEl.value = pill.dataset.value;
+                    selectEl.dispatchEvent(new Event('change'));
+                });
+            });
+        })();
     </script>
 </body>
 </html>
