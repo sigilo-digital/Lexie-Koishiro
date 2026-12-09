@@ -991,5 +991,30 @@
             });
         })();
     </script>
+    <!-- SINCRONIZACIÓN AUTOMÁTICA DEL INDICADOR DE EVENTO -->
+    <script src="js/evento-data.js"></script>
+    <script>
+        (function () {
+            const beacon = document.querySelector('.ritual-star-beacon');
+            if (!beacon || !window.EVENTO_RITUAL || !window.isEventoVigente) return;
+
+            const kickerEl = beacon.querySelector('.star-kicker');
+            const titleEl = beacon.querySelector('.star-title');
+
+            if (window.isEventoVigente()) {
+                const ev = window.EVENTO_RITUAL;
+                beacon.classList.remove('is-dormant');
+                beacon.setAttribute('href', 'eventos.html');
+                if (kickerEl) kickerEl.textContent = ev.kicker || 'PRÓXIMA INVOCACIÓN';
+                if (titleEl) titleEl.textContent = `${ev.titulo} • ${ev.fechaTexto.split('•')[0].trim()}`;
+            } else {
+                beacon.classList.add('is-dormant');
+                beacon.removeAttribute('href');
+                if (kickerEl) kickerEl.textContent = 'ALTAR EN REPOSO';
+                if (titleEl) titleEl.textContent = 'Sin invocación programada';
+            }
+        })();
+    </script>
+</body>
 </body>
 </html>
