@@ -480,32 +480,80 @@ body.paimon-crowned-lock .spirit-oracle-modal {
     margin-bottom: 0.45rem;
 }
 
-.deity-totem {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    border: 1px solid rgba(232, 184, 88, 0.52);
-    background: rgba(7, 0, 1, 0.88);
-    box-shadow: 0 0 10px rgba(232, 184, 88, 0.2);
-    overflow: hidden;
-    flex-shrink: 0;
+./* =========================================================
+   FIGURA TUTELAR DEL DIOS FLOTANDO SIN MARCO A UN COSTADO
+   ========================================================= */
+.astral-content {
+    position: relative;
+    z-index: 1;
+    padding-right: 4.6rem; /* Espacio reservado para que el dios flote libre a la derecha */
 }
 
-.deity-totem-img {
+.deity-floating-figure {
+    position: absolute;
+    right: 0.4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.72;
+    transition: opacity 0.4s ease, transform 0.4s ease, filter 0.4s ease;
+    animation: deityHover 5.5s ease-in-out infinite;
+}
+
+.astral-node:nth-child(even) .deity-floating-figure {
+    animation-delay: 2.1s;
+}
+
+@keyframes deityHover {
+    0%, 100% { transform: translateY(-50%); }
+    50%      { transform: translateY(calc(-50% - 7px)); }
+}
+
+.deity-figure-img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    filter: sepia(0.35) contrast(1.1);
+    object-fit: contain;
+    filter: drop-shadow(0 0 12px rgba(232, 184, 88, 0.32));
 }
 
-.deity-totem-fallback {
-    font-size: 0.68rem;
-    color: var(--gold-bright);
+.deity-ishtar .deity-figure-img {
+    filter: drop-shadow(0 0 14px rgba(224, 25, 51, 0.38));
+}
+
+.deity-figure-fallback {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    color: rgba(232, 184, 88, 0.55);
+    text-shadow: 0 0 14px rgba(232, 184, 88, 0.4);
     align-items: center;
     justify-content: center;
+}
+
+.astral-node:hover .deity-floating-figure,
+.astral-node.is-invoked .deity-floating-figure {
+    opacity: 1;
+    filter: drop-shadow(0 0 18px rgba(255, 226, 148, 0.65));
+}
+
+@media (max-width: 850px) {
+    .astral-content {
+        padding-right: 3.2rem;
+    }
+
+    .deity-floating-figure {
+        width: 44px;
+        height: 44px;
+        top: 1.35rem;
+        right: 0.2rem;
+        transform: none;
+        animation: none;
+    }
 }
 
 .astral-year {
