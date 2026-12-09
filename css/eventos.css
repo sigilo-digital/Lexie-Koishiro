@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ESTILOS DE EVENTOS — ZORRO IZQUIERDA (PNG GRANDE) + CAJA EVENTOS DERECHA
+   ESTILOS DE EVENTOS — KITSUNE + ONOMATOPEYAS BRILLANTES + FUEGO 9 COLAS
    ========================================================================== */
 
 body.eventos-page {
@@ -51,7 +51,7 @@ body.eventos-page {
 }
 
 /* ==========================================================================
-   COLUMNA IZQUIERDA: KITSUNE PNG GRANDE SIN CÍRCULO + BURBUJAS ANIME
+   COLUMNA IZQUIERDA: KITSUNE + SÍMBOLOS コンコン + FUEGO KYŪBI (9 COLAS)
    ========================================================================== */
 .kitsune-column {
     display: flex;
@@ -68,8 +68,8 @@ body.eventos-page {
     align-items: center;
 }
 
-/* Capa donde flotan las burbujas de diálogo */
-.anime-bubbles-layer {
+/* Capa donde flotan los símbolos コンコン sin caja */
+.konkon-particles-layer {
     position: absolute;
     inset: 0;
     pointer-events: none;
@@ -77,57 +77,43 @@ body.eventos-page {
     overflow: visible;
 }
 
-/* Burbuja redondeada tipo anime/manga con colita */
-.anime-speech-bubble {
+.konkon-floating-glyph {
     position: absolute;
-    transform: translate(-50%, 0);
-    padding: 0.55rem 1.05rem;
-    border-radius: 999px;
-    background: rgba(14, 2, 4, 0.94);
-    border: 1.5px solid var(--gold-bright);
-    color: var(--gold-bright);
     font-family: var(--font-title);
-    font-size: 1.15rem;
-    letter-spacing: 2px;
+    font-size: 1.45rem;
+    letter-spacing: 3px;
+    color: #fff3cc;
     white-space: nowrap;
-    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.85), 0 0 16px rgba(216, 180, 103, 0.3);
-    animation: animeBubbleRise 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    text-shadow:
+        0 0 8px var(--gold-bright),
+        0 0 18px rgba(255, 196, 77, 0.85),
+        0 0 32px rgba(255, 36, 66, 0.75);
+    animation: konkonFloatFade 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Colita triangular redondeada de la burbuja */
-.anime-speech-bubble::after {
-    content: "";
-    position: absolute;
-    bottom: -6px;
-    left: 28%;
-    width: 10px;
-    height: 10px;
-    background: rgba(14, 2, 4, 0.94);
-    border-right: 1.5px solid var(--gold-bright);
-    border-bottom: 1.5px solid var(--gold-bright);
-    transform: rotate(45deg);
-}
-
-@keyframes animeBubbleRise {
+@keyframes konkonFloatFade {
     0% {
         opacity: 0;
-        transform: translate(-50%, 10px) scale(0.75);
+        transform: translate(-50%, 8px) scale(0.82) rotate(var(--rot, 0deg));
+        filter: brightness(1.4);
     }
-    18% {
+    20% {
         opacity: 1;
-        transform: translate(-50%, -6px) scale(1.04);
+        transform: translate(-50%, -8px) scale(1.06) rotate(var(--rot, 0deg));
+        filter: brightness(1.2);
     }
     75% {
-        opacity: 1;
-        transform: translate(-50%, -38px) scale(1);
+        opacity: 0.92;
+        transform: translate(-50%, -44px) scale(1) rotate(var(--rot, 0deg));
     }
     100% {
         opacity: 0;
-        transform: translate(-50%, -62px) scale(0.92);
+        transform: translate(-50%, -72px) scale(0.94) rotate(var(--rot, 0deg));
+        filter: blur(1px);
     }
 }
 
-/* Figura del Kitsune libre (sin círculo ni marco) */
+/* Figura del Kitsune libre */
 .kitsune-figure-wrap {
     position: relative;
     width: 100%;
@@ -142,11 +128,71 @@ body.eventos-page {
 }
 
 .kitsune-img {
+    position: relative;
+    z-index: 3;
     display: block;
     width: 100%;
     height: auto;
-    filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 18px rgba(216, 180, 103, 0.16));
+    filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 16px rgba(216, 180, 103, 0.16));
+    transition: filter 0.6s ease;
     pointer-events: none;
+}
+
+/* --- TRANSFORMACIÓN EN FUEGO AL LLEGAR A 9 TOQUES --- */
+.kyubi-fire-aura {
+    position: absolute;
+    inset: -12%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 200, 90, 0.36) 0%, rgba(220, 24, 52, 0.28) 45%, transparent 72%);
+    filter: blur(18px);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.spectral-eight-tails {
+    position: absolute;
+    inset: -14%;
+    width: 128%;
+    height: 128%;
+    z-index: 2;
+    opacity: 0;
+    transform: scale(0.75);
+    transform-origin: 62% 58%;
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    filter: drop-shadow(0 0 12px rgba(255, 210, 110, 0.85)) drop-shadow(0 0 24px rgba(255, 36, 66, 0.7));
+}
+
+.kitsune-figure-wrap.is-kyubi-ablaze .kyubi-fire-aura {
+    opacity: 1;
+    transform: scale(1.08);
+    animation: kyubiAuraFlicker 2.2s ease-in-out infinite alternate;
+}
+
+.kitsune-figure-wrap.is-kyubi-ablaze .spectral-eight-tails {
+    opacity: 1;
+    transform: scale(1);
+    animation: tailsFanSway 3.8s ease-in-out infinite alternate;
+}
+
+.kitsune-figure-wrap.is-kyubi-ablaze .kitsune-img {
+    filter:
+        drop-shadow(0 0 14px rgba(255, 232, 165, 0.85))
+        drop-shadow(0 0 32px rgba(255, 140, 40, 0.65))
+        drop-shadow(0 0 52px rgba(220, 20, 48, 0.75));
+}
+
+@keyframes kyubiAuraFlicker {
+    0% { opacity: 0.78; transform: scale(1.04); }
+    100% { opacity: 1; transform: scale(1.14); }
+}
+
+@keyframes tailsFanSway {
+    0% { transform: scale(1) rotate(-2deg); }
+    100% { transform: scale(1.03) rotate(2.5deg); }
 }
 
 .kitsune-fallback {
@@ -220,28 +266,6 @@ body.eventos-page {
     margin: 0.4rem 0 0;
 }
 
-.kitsune-secret-scroll {
-    margin-top: 1rem;
-    padding: 0.8rem 1.1rem;
-    border: 1px solid rgba(216, 180, 103, 0.5);
-    background: rgba(14, 2, 4, 0.92);
-    text-align: center;
-}
-
-.secret-kicker {
-    display: block;
-    font-family: var(--font-title);
-    font-size: 0.85rem;
-    color: var(--gold-bright);
-    margin-bottom: 0.25rem;
-}
-
-.secret-text {
-    font-size: 0.78rem;
-    color: var(--ivory);
-    margin: 0;
-}
-
 /* ==========================================================================
    COLUMNA DERECHA: CAJA DE EVENTOS / SANTUARIO EN VIGILIA
    ========================================================================== */
@@ -253,7 +277,6 @@ body.eventos-page {
     position: relative;
 }
 
-/* Estado en reposo */
 .dormant-altar-state {
     display: flex;
     flex-direction: column;
@@ -302,7 +325,6 @@ body.eventos-page {
     margin-bottom: 1.5rem;
     padding-bottom: 1rem;
     border-bottom: 1px solid rgba(216, 180, 103, 0.2);
-    position: relative;
 }
 
 .farol-img {
