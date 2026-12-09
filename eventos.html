@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Yuji+Syuku&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/eventos.css?v=2">
+    <link rel="stylesheet" href="css/eventos.css?v=3">
 </head>
 <body class="eventos-page">
 
@@ -45,14 +45,37 @@
         <!-- REJILLA ASIMÉTRICA: ZORRO A LA IZQUIERDA | CAJA DE EVENTOS A LA DERECHA -->
         <section class="sanctuary-split-grid">
 
-            <!-- COLUMNA IZQUIERDA: KITSUNE GRANDE SIN CÍRCULO -->
+            <!-- COLUMNA IZQUIERDA: KITSUNE GRANDE + ONOMATOPEYA FLOTANTE + 9 COLAS -->
             <div class="kitsune-column">
                 <div class="kitsune-stage" id="kitsuneStage">
-                    <!-- Contenedor donde nacen, suben y desaparecen las burbujas tipo anime -->
-                    <div class="anime-bubbles-layer" id="animeBubblesLayer" aria-hidden="true"></div>
+                    <!-- Capa donde flotan los símbolos コンコン sin caja -->
+                    <div class="konkon-particles-layer" id="konkonParticlesLayer" aria-hidden="true"></div>
 
-                    <!-- PNG grande del Kitsune sin marco ni círculo -->
+                    <!-- PNG grande del Kitsune + Abanico espectral de 8 colas extra al toque 9 -->
                     <div class="kitsune-figure-wrap" id="kitsuneFigureWrap">
+                        <!-- Aura de fuego al despertar las 9 colas -->
+                        <div class="kyubi-fire-aura" aria-hidden="true"></div>
+
+                        <!-- Abanico de 8 colas etéreas que aparecen detrás de su cola real -->
+                        <svg class="spectral-eight-tails" viewBox="0 0 400 400" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="tailFlameGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#ff2442" stop-opacity="0.15"/>
+                                    <stop offset="55%" stop-color="#ffb84d" stop-opacity="0.72"/>
+                                    <stop offset="100%" stop-color="#fff4cc" stop-opacity="0.95"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- 4 colas izquierdas y 4 derechas en abanico alrededor de su cola principal -->
+                            <path class="spirit-tail t1" d="M235,235 Q165,160 155,48 Q195,125 245,220 Z" fill="url(#tailFlameGrad)"/>
+                            <path class="spirit-tail t2" d="M240,235 Q195,145 205,22 Q232,115 252,220 Z" fill="url(#tailFlameGrad)"/>
+                            <path class="spirit-tail t3" d="M248,232 Q225,135 255,10 Q268,110 260,218 Z" fill="url(#tailFlameGrad)"/>
+                            <path class="spirit-tail t4" d="M256,232 Q265,130 315,18 Q298,118 268,220 Z" fill="url(#tailFlameGrad)"/>
+                            <path class="spirit-tail t5" d="M262,235 Q305,145 362,48 Q325,138 274,224 Z" fill="url(#tailFlameGrad)"/>
+                            <path class="spirit-tail t6" d="M266,240 Q332,175 388,95 Q340,165 278,230 Z" fill="url(#tailFlameGrad)"/>
+                            <path class="spirit-tail t7" d="M268,248 Q345,205 395,152 Q342,195 280,238 Z" fill="url(#tailFlameGrad)"/>
+                            <path class="spirit-tail t8" d="M232,242 Q145,195 112,98 Q170,158 242,228 Z" fill="url(#tailFlameGrad)"/>
+                        </svg>
+
                         <img src="img/kitsune.png" alt="Kitsune guardián" class="kitsune-img" id="kitsuneImg" onerror="this.style.display='none'; document.getElementById('kitsuneFallback').style.display='block';">
                         <div class="kitsune-fallback" id="kitsuneFallback" style="display:none;">狐</div>
 
@@ -75,16 +98,10 @@
                         <span class="tail-dot"></span>
                     </div>
                     <p class="kitsune-hint" id="kitsuneHint">0 / 9</p>
-
-                    <!-- Secreto desbloqueado al toque 9 -->
-                    <div class="kitsune-secret-scroll" id="kitsuneSecretScroll" hidden>
-                        <span class="secret-kicker">九尾</span>
-                        <p class="secret-text" id="kitsuneSecretText"></p>
-                    </div>
                 </div>
             </div>
 
-            <!-- COLUMNA DERECHA: CAJA DE EVENTOS / VIGILIA -->
+            <!-- COLUMNA DERECHA: CAJA DE EVENTOS / SANTUARIO EN VIGILIA -->
             <div class="event-box-column">
                 <div class="ritual-event-box" id="ritualEventBox">
 
@@ -101,7 +118,6 @@
                     <!-- ESTADO 2: EVENTO ACTIVO (FAROL + PÓSTER + WHATSAPP) -->
                     <div class="active-altar-state" id="activeAltarState" hidden>
                         <div class="farol-header">
-                            <div class="farol-aura" aria-hidden="true"></div>
                             <img src="img/farol.png" alt="Farol encendido" class="farol-img" onerror="this.style.display='none';">
                             <span class="ev-kicker" id="evKicker">PRÓXIMA INVOCACIÓN</span>
                         </div>
@@ -180,7 +196,7 @@
     <!-- DATOS COMPARTIDOS DEL EVENTO -->
     <script src="js/evento-data.js"></script>
 
-    <!-- LÓGICA DE EVENTO + BURBUJAS ANIME FLOTANTES + SONIDOS -->
+    <!-- LÓGICA DE EVENTO + SÍMBOLOS コンコン FLOTANTES + FUEGO DE 9 COLAS -->
     <script>
         // 1. Menú móvil y Auto-Hide Navbar
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -231,7 +247,7 @@
 
         // 3. Sintetizador de sonidos cortos del Kitsune
         let audioCtx = null;
-        function playKitsuneSound(part) {
+        function playKitsuneSound(part, isNineTails = false) {
             try {
                 if (!audioCtx) {
                     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -244,117 +260,111 @@
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
 
+                if (isNineTails) {
+                    // Acorde ascendente de fuego al despertar las 9 colas
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.exponentialRampToValueAtTime(1567.98, now + 0.55);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.9);
+                    return;
+                }
+
                 if (part === 'head') {
-                    // Chillido agudo / campanilla suzu ("kon!")
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(1180, now);
                     osc.frequency.exponentialRampToValueAtTime(1680, now + 0.11);
                     gain.gain.setValueAtTime(0.14, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.38);
                 } else if (part === 'body') {
-                    // Ronroneo / tambor suave ("goro")
                     osc.type = 'triangle';
                     osc.frequency.setValueAtTime(210, now);
                     osc.frequency.exponentialRampToValueAtTime(95, now + 0.22);
                     gain.gain.setValueAtTime(0.18, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.28);
                 } else {
-                    // Destello en la cola ("pyon / shhh")
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(740, now);
                     osc.frequency.exponentialRampToValueAtTime(1120, now + 0.18);
                     gain.gain.setValueAtTime(0.12, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.45);
                 }
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.45);
             } catch (e) {}
         }
 
-        // 4. Onomatopeyas japonesas puras (sin traducción) en burbujas flotantes
-        const onomatopoeias = {
-            head: ["こんこん！", "きゃん！", "くぅ〜ん", "みゃお？", "しーっ…"],
-            body: ["ふふっ", "ごろごろ…", "じーっ…", "ぽかぽか", "むにゃ…"],
-            tail: ["ぴょん！", "ふわっ", "きらきら✦", "すっ…", "くるん！"]
-        };
-
+        // 4. Símbolos コンコン brillantes sin caja que suben y desaparecen
         let tailsAwakened = 0;
-        const bubblesLayer = document.getElementById('animeBubblesLayer');
+        const particlesLayer = document.getElementById('konkonParticlesLayer');
         const figureWrap = document.getElementById('kitsuneFigureWrap');
         const tailDots = document.querySelectorAll('#nineTailsMeter .tail-dot');
         const hintEl = document.getElementById('kitsuneHint');
-        const secretScroll = document.getElementById('kitsuneSecretScroll');
-        const secretText = document.getElementById('kitsuneSecretText');
 
-        function spawnAnimeBubble(part) {
-            const pool = onomatopoeias[part] || onomatopoeias.head;
-            const text = pool[Math.floor(Math.random() * pool.length)];
+        function spawnKonKon(part) {
+            const glyph = document.createElement('span');
+            glyph.className = 'konkon-floating-glyph';
+            glyph.textContent = 'コンコン';
 
-            const bubble = document.createElement('span');
-            bubble.className = 'anime-speech-bubble';
-            bubble.textContent = text;
-
-            // Posición inicial según la parte tocada + ligera variación horizontal
-            const jitterX = Math.floor(Math.random() * 44) - 22;
-            let baseTop = '12%';
-            let baseLeft = '52%';
+            const jitterX = Math.floor(Math.random() * 54) - 27;
+            const rot = Math.floor(Math.random() * 18) - 9;
+            let baseTop = '35%';
+            let baseLeft = '35%';
 
             if (part === 'head') {
-                baseTop = '8%';
-                baseLeft = '45%';
+                baseTop = '44%';
+                baseLeft = '22%';
             } else if (part === 'body') {
-                baseTop = '38%';
-                baseLeft = '55%';
-            } else {
-                baseTop = '62%';
+                baseTop = '34%';
                 baseLeft = '48%';
+            } else {
+                baseTop = '14%';
+                baseLeft = '62%';
             }
 
-            bubble.style.top = baseTop;
-            bubble.style.left = `calc(${baseLeft} + ${jitterX}px)`;
+            glyph.style.top = baseTop;
+            glyph.style.left = `calc(${baseLeft} + ${jitterX}px)`;
+            glyph.style.setProperty('--rot', `${rot}deg`);
 
-            bubblesLayer.appendChild(bubble);
+            particlesLayer.appendChild(glyph);
 
-            // Se elimina sola tras subir y desvanecerse
             setTimeout(() => {
-                bubble.remove();
-            }, 1650);
+                glyph.remove();
+            }, 1550);
         }
 
         document.querySelectorAll('.kitsune-zone').forEach(zone => {
             zone.addEventListener('click', () => {
                 const part = zone.dataset.part;
-                playKitsuneSound(part);
-                spawnAnimeBubble(part);
+                spawnKonKon(part);
 
-                // Reacción corporal del zorro
                 figureWrap.classList.remove('is-reacting');
                 void figureWrap.offsetWidth;
                 figureWrap.classList.add('is-reacting');
 
-                // Progreso de las 9 colas
                 if (tailsAwakened < 9) {
                     tailDots[tailsAwakened].classList.add('lit');
                     tailsAwakened++;
                     hintEl.textContent = `${tailsAwakened} / 9`;
 
                     if (tailsAwakened === 9) {
+                        playKitsuneSound(part, true);
+                        figureWrap.classList.add('is-kyubi-ablaze');
                         hintEl.textContent = '✦ 九尾 ✦';
-                        secretText.textContent = (ev && ev.secretoKitsune)
-                            ? ev.secretoKitsune
-                            : '«KITSUNE-IX»';
-                        secretScroll.hidden = false;
+                        // Lluvia extra de コンコン al despertar el fuego de las 9 colas
+                        setTimeout(() => spawnKonKon('head'), 120);
+                        setTimeout(() => spawnKonKon('tail'), 280);
+                    } else {
+                        playKitsuneSound(part, false);
                     }
+                } else {
+                    playKitsuneSound(part, false);
                 }
             });
         });
