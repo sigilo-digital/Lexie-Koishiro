@@ -1550,3 +1550,176 @@ section[id] {
         height: 162px;
     }
 }
+/* --- SEMBLANZA & COLECTIVO ZORROS Y NAHUALES --- */
+        .semblanza-split-grid {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.15fr auto 0.95fr;
+            align-items: center;
+            gap: 3rem;
+            padding: 1rem 2rem;
+        }
+
+        .semblanza-left.bio-container {
+            text-align: left;
+            margin: 0;
+            max-width: 100%;
+        }
+
+        .semblanza-kicker {
+            display: block;
+            font-size: 0.65rem;
+            letter-spacing: 3.5px;
+            color: var(--gold);
+            margin-bottom: 0.65rem;
+        }
+
+        .semblanza-left p {
+            margin-left: 0;
+            margin-right: 0;
+            max-width: 54ch;
+            margin-bottom: 2rem;
+        }
+
+        .semblanza-divider {
+            width: 1px;
+            height: 230px;
+            background: linear-gradient(180deg, transparent, rgba(216, 180, 103, 0.45), transparent);
+            position: relative;
+        }
+
+        .semblanza-divider::after {
+            content: "✦";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--gold-bright);
+            font-size: 0.78rem;
+        }
+
+        .semblanza-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .colectivo-altar-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            text-decoration: none !important;
+            color: var(--ivory);
+            padding: 0.8rem 1rem;
+            transition: transform 0.4s ease;
+        }
+
+        .colectivo-altar-link:hover {
+            transform: translateY(-4px);
+        }
+
+        .colectivo-role {
+            display: block;
+            font-size: 0.66rem;
+            letter-spacing: 2.6px;
+            color: var(--gold-bright);
+            margin-bottom: 1.15rem;
+            text-decoration: none !important;
+        }
+
+        .colectivo-logo-aura {
+            position: relative;
+            width: 215px;
+            height: 215px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(232, 184, 88, 0.16) 0%, transparent 70%);
+        }
+
+        .colectivo-logo-img {
+            width: 185px !important;
+            height: 185px !important;
+            max-width: 185px !important;
+            max-height: 185px !important;
+            border-radius: 50%;
+            border: 1px solid rgba(216, 180, 103, 0.55);
+            object-fit: cover;
+            display: block;
+            animation: colectivoPulseGlow 4.2s ease-in-out infinite;
+            transition: transform 0.45s ease, filter 0.45s ease;
+        }
+
+        @keyframes colectivoPulseGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 14px rgba(232, 184, 88, 0.45)) drop-shadow(0 8px 20px rgba(0, 0, 0, 0.85));
+            }
+            50% {
+                filter: drop-shadow(0 0 26px rgba(255, 226, 148, 0.85)) drop-shadow(0 8px 22px rgba(0, 0, 0, 0.9));
+            }
+        }
+
+        .colectivo-altar-link:hover .colectivo-logo-img {
+            transform: scale(1.06);
+            filter: drop-shadow(0 0 32px rgba(255, 236, 175, 0.98)) brightness(1.08);
+        }
+
+        .colectivo-title {
+            font-family: var(--font-title);
+            font-size: 1.6rem;
+            color: var(--ivory);
+            letter-spacing: 1.8px;
+            margin-bottom: 0.35rem;
+        }
+
+        .colectivo-cta {
+            font-size: 0.64rem;
+            letter-spacing: 2.2px;
+            color: var(--gold);
+            border-bottom: 1px solid rgba(216, 180, 103, 0.42);
+            padding-bottom: 0.15rem;
+        }
+
+        @media (max-width: 850px) {
+            .semblanza-split-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 0.5rem 1.2rem;
+            }
+
+            .semblanza-left.bio-container {
+                text-align: center;
+            }
+
+            .semblanza-left p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .semblanza-divider {
+                width: 170px;
+                height: 1px;
+                margin: 0 auto;
+                background: linear-gradient(90deg, transparent, rgba(216, 180, 103, 0.45), transparent);
+            }
+
+            .colectivo-logo-aura {
+                width: 165px;
+                height: 165px;
+            }
+
+            .colectivo-logo-img {
+                width: 145px !important;
+                height: 145px !important;
+                max-width: 145px !important;
+                max-height: 145px !important;
+            }
+
+            .colectivo-title {
+                font-size: 1.4rem;
+            }
+        }
