@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Yuji+Syuku&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/eventos.css">
+    <link rel="stylesheet" href="css/eventos.css?v=2">
 </head>
 <body class="eventos-page">
 
@@ -40,101 +40,110 @@
         <section class="eventos-hero">
             <p class="eventos-kicker" id="eventosStatusKicker">狐 &nbsp; SANTUARIO EN VIGILIA &nbsp; 狐</p>
             <h1 class="eventos-title">Eventos</h1>
-            <p class="eventos-subtitle" id="eventosSubtitle">
-                El zorro custodia el umbral mientras se gesta la próxima invocación. Toca su silueta para despertar sus susurros.
-            </p>
         </section>
 
-        <!-- ESCENARIO DEL EVENTO ACTIVO (FAROL + PÓSTER) — SE ENCIENDE SOLO SI activo: true -->
-        <section class="ritual-event-stage" id="ritualEventStage" hidden>
-            <div class="farol-beacon-wrap" aria-hidden="true">
-                <div class="farol-aura"></div>
-                <img src="img/farol.png" alt="Farol ritual" class="farol-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="farol-fallback" style="display:none;">🏮</div>
-                <span class="farol-caption">きつねび • FUEGO FATUO ENCENDIDO</span>
-            </div>
+        <!-- REJILLA ASIMÉTRICA: ZORRO A LA IZQUIERDA | CAJA DE EVENTOS A LA DERECHA -->
+        <section class="sanctuary-split-grid">
 
-            <div class="event-altar-grid">
-                <div class="event-poster-frame">
-                    <img id="evPosterImg" src="" alt="Cartel del evento" class="event-poster-img">
-                </div>
+            <!-- COLUMNA IZQUIERDA: KITSUNE GRANDE SIN CÍRCULO -->
+            <div class="kitsune-column">
+                <div class="kitsune-stage" id="kitsuneStage">
+                    <!-- Contenedor donde nacen, suben y desaparecen las burbujas tipo anime -->
+                    <div class="anime-bubbles-layer" id="animeBubblesLayer" aria-hidden="true"></div>
 
-                <div class="event-details-col">
-                    <span class="ev-kicker" id="evKicker">PRÓXIMA INVOCACIÓN</span>
-                    <h2 class="ev-title" id="evTitle"></h2>
+                    <!-- PNG grande del Kitsune sin marco ni círculo -->
+                    <div class="kitsune-figure-wrap" id="kitsuneFigureWrap">
+                        <img src="img/kitsune.png" alt="Kitsune guardián" class="kitsune-img" id="kitsuneImg" onerror="this.style.display='none'; document.getElementById('kitsuneFallback').style.display='block';">
+                        <div class="kitsune-fallback" id="kitsuneFallback" style="display:none;">狐</div>
 
-                    <ul class="ev-meta-list">
-                        <li>
-                            <span class="ev-meta-label">FECHA</span>
-                            <span class="ev-meta-val" id="evFecha"></span>
-                        </li>
-                        <li>
-                            <span class="ev-meta-label">SEDE</span>
-                            <a id="evSedeLink" href="#" target="_blank" rel="noopener noreferrer" class="ev-meta-link">
-                                <span id="evSede"></span> ↗
-                            </a>
-                        </li>
-                        <li>
-                            <span class="ev-meta-label">ACCESO</span>
-                            <span class="ev-meta-val" id="evAcceso"></span>
-                        </li>
-                    </ul>
+                        <!-- Zonas táctiles invisibles -->
+                        <button type="button" class="kitsune-zone zone-head" data-part="head" aria-label="Tocar cabeza del zorro"></button>
+                        <button type="button" class="kitsune-zone zone-body" data-part="body" aria-label="Tocar cuerpo del zorro"></button>
+                        <button type="button" class="kitsune-zone zone-tail" data-part="tail" aria-label="Tocar cola del zorro"></button>
+                    </div>
 
-                    <p class="ev-desc" id="evDesc"></p>
+                    <!-- Indicador minimalista de las 9 colas -->
+                    <div class="nine-tails-meter" id="nineTailsMeter" title="Nueve colas">
+                        <span class="tail-dot"></span>
+                        <span class="tail-dot"></span>
+                        <span class="tail-dot"></span>
+                        <span class="tail-dot"></span>
+                        <span class="tail-dot"></span>
+                        <span class="tail-dot"></span>
+                        <span class="tail-dot"></span>
+                        <span class="tail-dot"></span>
+                        <span class="tail-dot"></span>
+                    </div>
+                    <p class="kitsune-hint" id="kitsuneHint">0 / 9</p>
 
-                    <div class="ev-cta-row">
-                        <a id="evWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="ev-wa-btn">
-                            <span>RESERVAR POR WHATSAPP</span>
-                            <span aria-hidden="true">↗</span>
-                        </a>
+                    <!-- Secreto desbloqueado al toque 9 -->
+                    <div class="kitsune-secret-scroll" id="kitsuneSecretScroll" hidden>
+                        <span class="secret-kicker">九尾</span>
+                        <p class="secret-text" id="kitsuneSecretText"></p>
                     </div>
                 </div>
             </div>
-        </section>
 
-        <!-- SANTUARIO INTERACTIVO DEL KITSUNE (SIEMPRE PRESENTE) -->
-        <section class="kitsune-sanctuary" aria-label="Guardián Kitsune interactivo">
-            <div class="kitsune-stage" id="kitsuneStage">
-                <!-- Halo y fuego fatuo -->
-                <div class="kitsune-halo" aria-hidden="true"></div>
+            <!-- COLUMNA DERECHA: CAJA DE EVENTOS / VIGILIA -->
+            <div class="event-box-column">
+                <div class="ritual-event-box" id="ritualEventBox">
 
-                <!-- Burbuja de hiragana flotante -->
-                <div class="kitsune-bubble" id="kitsuneBubble" aria-live="polite" hidden>
-                    <span class="bubble-hiragana" id="bubbleHiragana">こんこん</span>
-                    <span class="bubble-meaning" id="bubbleMeaning">«El canto del zorro en la niebla»</span>
-                </div>
+                    <!-- ESTADO 1: SIN EVENTO ACTIVO (VIGILIA) -->
+                    <div class="dormant-altar-state" id="dormantAltarState">
+                        <span class="dormant-kanji" aria-hidden="true">鏡</span>
+                        <span class="dormant-kicker">ALTAR EN REPOSO</span>
+                        <h2 class="dormant-title">Sin invocación programada</h2>
+                        <p class="dormant-desc">
+                            El santuario permanece en silencio mientras se gesta el próximo encuentro escénico. Cuando se encienda el farol, aquí aparecerá el cartel y el acceso.
+                        </p>
+                    </div>
 
-                <!-- Imagen del Kitsune sin fondo -->
-                <div class="kitsune-figure-wrap" id="kitsuneFigureWrap">
-                    <img src="img/kitsune.png" alt="Kitsune guardián" class="kitsune-img" id="kitsuneImg" onerror="this.style.display='none'; document.getElementById('kitsuneFallback').style.display='flex';">
-                    <div class="kitsune-fallback" id="kitsuneFallback" style="display:none;">狐</div>
+                    <!-- ESTADO 2: EVENTO ACTIVO (FAROL + PÓSTER + WHATSAPP) -->
+                    <div class="active-altar-state" id="activeAltarState" hidden>
+                        <div class="farol-header">
+                            <div class="farol-aura" aria-hidden="true"></div>
+                            <img src="img/farol.png" alt="Farol encendido" class="farol-img" onerror="this.style.display='none';">
+                            <span class="ev-kicker" id="evKicker">PRÓXIMA INVOCACIÓN</span>
+                        </div>
 
-                    <!-- Zonas táctiles invisibles (Cabeza, Cuerpo, Colas) -->
-                    <button type="button" class="kitsune-zone zone-head" data-part="head" aria-label="Acariciar cabeza del kitsune"></button>
-                    <button type="button" class="kitsune-zone zone-body" data-part="body" aria-label="Tocar lomo del kitsune"></button>
-                    <button type="button" class="kitsune-zone zone-tail" data-part="tail" aria-label="Tocar colas del kitsune"></button>
-                </div>
+                        <div class="active-event-content">
+                            <div class="event-poster-frame">
+                                <img id="evPosterImg" src="" alt="Cartel del evento" class="event-poster-img">
+                            </div>
 
-                <!-- Indicador discreto de las 9 colas -->
-                <div class="nine-tails-meter" id="nineTailsMeter" title="Nueve colas del Kyūbi">
-                    <span class="tail-dot"></span>
-                    <span class="tail-dot"></span>
-                    <span class="tail-dot"></span>
-                    <span class="tail-dot"></span>
-                    <span class="tail-dot"></span>
-                    <span class="tail-dot"></span>
-                    <span class="tail-dot"></span>
-                    <span class="tail-dot"></span>
-                    <span class="tail-dot"></span>
-                </div>
-                <p class="kitsune-hint" id="kitsuneHint">Toca al zorro • 0 / 9 colas despiertas</p>
+                            <div class="event-details">
+                                <h2 class="ev-title" id="evTitle"></h2>
 
-                <!-- Revelación al completar los 9 toques -->
-                <div class="kitsune-secret-scroll" id="kitsuneSecretScroll" hidden>
-                    <span class="secret-kicker">九尾 • SECRETO DE LAS NUEVE COLAS</span>
-                    <p class="secret-text" id="kitsuneSecretText"></p>
+                                <ul class="ev-meta-list">
+                                    <li>
+                                        <span class="ev-meta-label">FECHA</span>
+                                        <span class="ev-meta-val" id="evFecha"></span>
+                                    </li>
+                                    <li>
+                                        <span class="ev-meta-label">SEDE</span>
+                                        <a id="evSedeLink" href="#" target="_blank" rel="noopener noreferrer" class="ev-meta-link">
+                                            <span id="evSede"></span> ↗
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <span class="ev-meta-label">ACCESO</span>
+                                        <span class="ev-meta-val" id="evAcceso"></span>
+                                    </li>
+                                </ul>
+
+                                <p class="ev-desc" id="evDesc"></p>
+
+                                <a id="evWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="ev-wa-btn">
+                                    <span>RESERVAR POR WHATSAPP</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
+
         </section>
 
     </main>
@@ -171,7 +180,7 @@
     <!-- DATOS COMPARTIDOS DEL EVENTO -->
     <script src="js/evento-data.js"></script>
 
-    <!-- LÓGICA DEL EVENTO + KITSUNE INTERACTIVO + SONIDO RITUAL -->
+    <!-- LÓGICA DE EVENTO + BURBUJAS ANIME FLOTANTES + SONIDOS -->
     <script>
         // 1. Menú móvil y Auto-Hide Navbar
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -196,17 +205,15 @@
             lastScrollY = currentScrollY;
         }, { passive: true });
 
-        // 2. Renderizado automático si hay evento vigente
+        // 2. Activar caja de evento si hay fecha vigente
         const ev = window.EVENTO_RITUAL;
         const vigente = window.isEventoVigente && window.isEventoVigente();
 
         if (vigente && ev) {
             document.body.classList.add('has-active-event');
             document.getElementById('eventosStatusKicker').innerHTML = '🏮 &nbsp; FUEGO FATUO ENCENDIDO • RITO EN PUERTA &nbsp; 🏮';
-            document.getElementById('eventosSubtitle').textContent = 'El farol ilumina el próximo encuentro. Reserva tu lugar antes de que se cierre el umbral.';
-
-            const stage = document.getElementById('ritualEventStage');
-            stage.hidden = false;
+            document.getElementById('dormantAltarState').hidden = true;
+            document.getElementById('activeAltarState').hidden = false;
 
             document.getElementById('evPosterImg').src = ev.posterImg;
             document.getElementById('evPosterImg').alt = ev.titulo;
@@ -222,7 +229,7 @@
             document.getElementById('evWhatsappBtn').href = waUrl;
         }
 
-        // 3. Sintetizador ritual japonés (Web Audio API — 0 archivos externos)
+        // 3. Sintetizador de sonidos cortos del Kitsune
         let audioCtx = null;
         function playKitsuneSound(part) {
             try {
@@ -238,112 +245,114 @@
                 const gain = audioCtx.createGain();
 
                 if (part === 'head') {
-                    // Campanilla Suzu aguda y cristalina
+                    // Chillido agudo / campanilla suzu ("kon!")
                     osc.type = 'sine';
-                    osc.frequency.setValueAtTime(1318.5, now); // Mi6
-                    osc.frequency.exponentialRampToValueAtTime(1760, now + 0.14); // La6
+                    osc.frequency.setValueAtTime(1180, now);
+                    osc.frequency.exponentialRampToValueAtTime(1680, now + 0.11);
                     gain.gain.setValueAtTime(0.14, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
                     osc.connect(gain);
                     gain.connect(audioCtx.destination);
                     osc.start(now);
-                    osc.stop(now + 0.55);
+                    osc.stop(now + 0.38);
                 } else if (part === 'body') {
-                    // Pulso suave de madera / taiko grave
+                    // Ronroneo / tambor suave ("goro")
                     osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(190, now);
-                    osc.frequency.exponentialRampToValueAtTime(85, now + 0.25);
-                    gain.gain.setValueAtTime(0.2, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+                    osc.frequency.setValueAtTime(210, now);
+                    osc.frequency.exponentialRampToValueAtTime(95, now + 0.22);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
                     osc.connect(gain);
                     gain.connect(audioCtx.destination);
                     osc.start(now);
-                    osc.stop(now + 0.32);
+                    osc.stop(now + 0.28);
                 } else {
-                    // Susurro etéreo de fuego fatuo en las colas
+                    // Destello en la cola ("pyon / shhh")
                     osc.type = 'sine';
-                    osc.frequency.setValueAtTime(659.25, now); // Mi5
-                    osc.frequency.exponentialRampToValueAtTime(987.77, now + 0.28); // Si5
-                    gain.gain.setValueAtTime(0.11, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+                    osc.frequency.setValueAtTime(740, now);
+                    osc.frequency.exponentialRampToValueAtTime(1120, now + 0.18);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
                     osc.connect(gain);
                     gain.connect(audioCtx.destination);
                     osc.start(now);
-                    osc.stop(now + 0.65);
+                    osc.stop(now + 0.45);
                 }
-            } catch (e) {
-                // Silencio seguro si el navegador bloquea audio
-            }
+            } catch (e) {}
         }
 
-        // 4. Susurros en Hiragana por zona del Kitsune
-        const kitsunePhrases = {
-            head: [
-                { hira: "こんこん", meaning: "«Kon-kon… te escucho tras el velo»" },
-                { hira: "みているよ", meaning: "«Te observo desde el espejo»" },
-                { hira: "しずかに", meaning: "«Guarda silencio; la noche ya empezó»" }
-            ],
-            body: [
-                { hira: "まぼろし", meaning: "«Todo escenario es una ilusión viva»" },
-                { hira: "かがみ", meaning: "«El espejo devuelve lo que ocultas»" },
-                { hira: "ゆめうつつ", meaning: "«Entre el sueño y la vigilia»" }
-            ],
-            tail: [
-                { hira: "きつねび", meaning: "«Fuego fatuo guía tus pasos»" },
-                { hira: "かげ", meaning: "«Cada cola guarda una memoria»" },
-                { hira: "またあおう", meaning: "«Nos veremos cuando encienda el farol»" }
-            ]
+        // 4. Onomatopeyas japonesas puras (sin traducción) en burbujas flotantes
+        const onomatopoeias = {
+            head: ["こんこん！", "きゃん！", "くぅ〜ん", "みゃお？", "しーっ…"],
+            body: ["ふふっ", "ごろごろ…", "じーっ…", "ぽかぽか", "むにゃ…"],
+            tail: ["ぴょん！", "ふわっ", "きらきら✦", "すっ…", "くるん！"]
         };
 
         let tailsAwakened = 0;
-        let bubbleTimer = null;
-
-        const bubbleEl = document.getElementById('kitsuneBubble');
-        const bubbleHira = document.getElementById('bubbleHiragana');
-        const bubbleMean = document.getElementById('bubbleMeaning');
+        const bubblesLayer = document.getElementById('animeBubblesLayer');
         const figureWrap = document.getElementById('kitsuneFigureWrap');
         const tailDots = document.querySelectorAll('#nineTailsMeter .tail-dot');
         const hintEl = document.getElementById('kitsuneHint');
         const secretScroll = document.getElementById('kitsuneSecretScroll');
         const secretText = document.getElementById('kitsuneSecretText');
 
+        function spawnAnimeBubble(part) {
+            const pool = onomatopoeias[part] || onomatopoeias.head;
+            const text = pool[Math.floor(Math.random() * pool.length)];
+
+            const bubble = document.createElement('span');
+            bubble.className = 'anime-speech-bubble';
+            bubble.textContent = text;
+
+            // Posición inicial según la parte tocada + ligera variación horizontal
+            const jitterX = Math.floor(Math.random() * 44) - 22;
+            let baseTop = '12%';
+            let baseLeft = '52%';
+
+            if (part === 'head') {
+                baseTop = '8%';
+                baseLeft = '45%';
+            } else if (part === 'body') {
+                baseTop = '38%';
+                baseLeft = '55%';
+            } else {
+                baseTop = '62%';
+                baseLeft = '48%';
+            }
+
+            bubble.style.top = baseTop;
+            bubble.style.left = `calc(${baseLeft} + ${jitterX}px)`;
+
+            bubblesLayer.appendChild(bubble);
+
+            // Se elimina sola tras subir y desvanecerse
+            setTimeout(() => {
+                bubble.remove();
+            }, 1650);
+        }
+
         document.querySelectorAll('.kitsune-zone').forEach(zone => {
             zone.addEventListener('click', () => {
                 const part = zone.dataset.part;
                 playKitsuneSound(part);
+                spawnAnimeBubble(part);
 
-                // Elegir frase aleatoria de esa zona
-                const pool = kitsunePhrases[part] || kitsunePhrases.head;
-                const chosen = pool[Math.floor(Math.random() * pool.length)];
-
-                bubbleHira.textContent = chosen.hira;
-                bubbleMean.textContent = chosen.meaning;
-                bubbleEl.hidden = false;
-                bubbleEl.classList.remove('pop');
-                void bubbleEl.offsetWidth; // Reiniciar animación
-                bubbleEl.classList.add('pop');
-
-                // Animación sutil del zorro
+                // Reacción corporal del zorro
                 figureWrap.classList.remove('is-reacting');
                 void figureWrap.offsetWidth;
                 figureWrap.classList.add('is-reacting');
 
-                clearTimeout(bubbleTimer);
-                bubbleTimer = setTimeout(() => {
-                    bubbleEl.hidden = true;
-                }, 3400);
-
-                // Despertar colas hasta llegar a 9
+                // Progreso de las 9 colas
                 if (tailsAwakened < 9) {
                     tailDots[tailsAwakened].classList.add('lit');
                     tailsAwakened++;
-                    hintEl.textContent = `Toca al zorro • ${tailsAwakened} / 9 colas despiertas`;
+                    hintEl.textContent = `${tailsAwakened} / 9`;
 
                     if (tailsAwakened === 9) {
-                        hintEl.textContent = '✦ LAS NUEVE COLAS HAN DESPERTADO ✦';
+                        hintEl.textContent = '✦ 九尾 ✦';
                         secretText.textContent = (ev && ev.secretoKitsune)
                             ? ev.secretoKitsune
-                            : '«Quien escucha al zorro en la penumbra ya forma parte del rito.»';
+                            : '«KITSUNE-IX»';
                         secretScroll.hidden = false;
                     }
                 }
