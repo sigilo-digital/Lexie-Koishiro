@@ -351,6 +351,140 @@
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
         }
 
+        /* --- SEMBLANZA & COLECTIVO ZORROS Y NAHUALES --- */
+        .semblanza-split-grid {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.15fr auto 0.95fr;
+            align-items: center;
+            gap: 3rem;
+            padding: 1rem 2rem;
+        }
+
+        .semblanza-left.bio-container {
+            text-align: left;
+            margin: 0;
+            max-width: 100%;
+        }
+
+        .semblanza-kicker {
+            display: block;
+            font-size: 0.65rem;
+            letter-spacing: 3.5px;
+            color: var(--gold);
+            margin-bottom: 0.65rem;
+        }
+
+        .semblanza-left p {
+            margin-left: 0;
+            margin-right: 0;
+            max-width: 54ch;
+            margin-bottom: 2rem;
+        }
+
+        .semblanza-divider {
+            width: 1px;
+            height: 230px;
+            background: linear-gradient(180deg, transparent, rgba(216, 180, 103, 0.45), transparent);
+            position: relative;
+        }
+
+        .semblanza-divider::after {
+            content: "✦";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--gold-bright);
+            font-size: 0.78rem;
+        }
+
+        .semblanza-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .colectivo-altar-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            text-decoration: none !important;
+            color: var(--ivory);
+            padding: 0.8rem 1rem;
+            transition: transform 0.4s ease;
+        }
+
+        .colectivo-altar-link:hover {
+            transform: translateY(-4px);
+        }
+
+        .colectivo-role {
+            display: block;
+            font-size: 0.66rem;
+            letter-spacing: 2.6px;
+            color: var(--gold-bright);
+            margin-bottom: 1.15rem;
+            text-decoration: none !important;
+        }
+
+        .colectivo-logo-aura {
+            position: relative;
+            width: 215px;
+            height: 215px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(232, 184, 88, 0.16) 0%, transparent 70%);
+        }
+
+        .colectivo-logo-img {
+            width: 185px !important;
+            height: 185px !important;
+            max-width: 185px !important;
+            max-height: 185px !important;
+            border-radius: 50%;
+            border: 1px solid rgba(216, 180, 103, 0.55);
+            object-fit: cover;
+            display: block;
+            animation: colectivoPulseGlow 4.2s ease-in-out infinite;
+            transition: transform 0.45s ease, filter 0.45s ease;
+        }
+
+        @keyframes colectivoPulseGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 14px rgba(232, 184, 88, 0.45)) drop-shadow(0 8px 20px rgba(0, 0, 0, 0.85));
+            }
+            50% {
+                filter: drop-shadow(0 0 26px rgba(255, 226, 148, 0.85)) drop-shadow(0 8px 22px rgba(0, 0, 0, 0.9));
+            }
+        }
+
+        .colectivo-altar-link:hover .colectivo-logo-img {
+            transform: scale(1.06);
+            filter: drop-shadow(0 0 32px rgba(255, 236, 175, 0.98)) brightness(1.08);
+        }
+
+        .colectivo-title {
+            font-family: var(--font-title);
+            font-size: 1.6rem;
+            color: var(--ivory);
+            letter-spacing: 1.8px;
+            margin-bottom: 0.35rem;
+        }
+
+        .colectivo-cta {
+            font-size: 0.64rem;
+            letter-spacing: 2.2px;
+            color: var(--gold);
+            border-bottom: 1px solid rgba(216, 180, 103, 0.42);
+            padding-bottom: 0.15rem;
+        }
+
         @media (max-width: 850px) {
             .ritual-star-beacon {
                 padding: 0.4rem 0.8rem 0.4rem 0.65rem;
@@ -361,33 +495,47 @@
             .star-title {
                 font-size: 0.76rem;
             }
+
+            .semblanza-split-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 0.5rem 1.2rem;
+            }
+
+            .semblanza-left.bio-container {
+                text-align: center;
+            }
+
+            .semblanza-left p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .semblanza-divider {
+                width: 170px;
+                height: 1px;
+                margin: 0 auto;
+                background: linear-gradient(90deg, transparent, rgba(216, 180, 103, 0.45), transparent);
+            }
+
+            .colectivo-logo-aura {
+                width: 165px;
+                height: 165px;
+            }
+
+            .colectivo-logo-img {
+                width: 145px !important;
+                height: 145px !important;
+                max-width: 145px !important;
+                max-height: 145px !important;
+            }
+
+            .colectivo-title {
+                font-size: 1.4rem;
+            }
         }
     </style>
 </head>
-    <!-- SCRIPT DEL MENÚ MÓVIL -->
-    <script>
-        (function() {
-            const menuBtn = document.getElementById('mobile-menu-toggle');
-            const navDrawer = document.getElementById('nav-drawer');
-
-            if (!menuBtn || !navDrawer) return;
-
-            menuBtn.addEventListener('click', () => {
-                const isOpen = navDrawer.classList.toggle('open');
-                menuBtn.textContent = isOpen ? '✕' : '☰';
-                menuBtn.setAttribute('aria-expanded', isOpen);
-            });
-
-            // Cierra el menú automáticamente al elegir una sección
-            navDrawer.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    navDrawer.classList.remove('open');
-                    menuBtn.textContent = '☰';
-                    menuBtn.setAttribute('aria-expanded', 'false');
-                });
-            });
-        })();
-    </script>
 <body>
 
     <!-- ENCABEZADO CYBER-PAGANO (MENÚ DEFINITIVO DE 5 ENLACES) -->
@@ -398,7 +546,7 @@
                 <span class="brand-symbol">⛩ ✦ ⛩</span>
             </a>
 
-            <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Abrir menú">☰</button>
+            <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
 
             <div class="nav-drawer" id="nav-drawer">
                <nav class="nav-links">
@@ -569,33 +717,34 @@
     </main>
 
     <!-- PIE DE PÁGINA -->
-   <footer class="footer" id="contacto">
-    <div class="footer-content">
-        <span class="footer-kicker">CONVOCATORIAS • RESIDENCIAS • CURADURÍA</span>
-        <div class="footer-signature">LEXIE KOISHIRO</div>
+    <footer class="footer" id="contacto">
+        <div class="footer-content">
+            <span class="footer-kicker">CONVOCATORIAS • RESIDENCIAS • CURADURÍA</span>
+            <div class="footer-signature">LEXIE KOISHIRO</div>
 
-        <div class="footer-links">
-            <a href="mailto:alemrh003@gmail.com" class="footer-pill" aria-label="Enviar correo a Lexie Koishiro">
-                <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2" y="4" width="20" height="16" rx="2"/>
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-                </svg>
-                <span>alemrh003@gmail.com</span>
-            </a>
+            <div class="footer-links">
+                <a href="mailto:alemrh003@gmail.com" class="footer-pill" aria-label="Enviar correo a Lexie Koishiro">
+                    <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                    <span>alemrh003@gmail.com</span>
+                </a>
 
-            <a href="https://www.instagram.com/lex.koishiro/" target="_blank" rel="noopener noreferrer" class="footer-pill" aria-label="Instagram de Lexie Koishiro">
-                <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-                </svg>
-                <span>@lex.koishiro</span>
-            </a>
+                <a href="https://www.instagram.com/lex.koishiro/" target="_blank" rel="noopener noreferrer" class="footer-pill" aria-label="Instagram de Lexie Koishiro">
+                    <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                    </svg>
+                    <span>@lex.koishiro</span>
+                </a>
+            </div>
+
+            <p class="footer-copy">© 2026 Lexie Koishiro — Todos los derechos reservados.</p>
         </div>
+    </footer>
 
-        <p class="footer-copy">© 2026 Lexie Koishiro — Todos los derechos reservados.</p>
-    </div>
-</footer>
     <!-- UMBRAL SECRETO (INVISIBLE HASTA TRIPLE TOQUE EN EL OFUDA) -->
     <div class="secret-overlay" id="secret-gate-overlay" aria-hidden="true">
         <div class="secret-gate-box">
@@ -627,7 +776,7 @@
     <script>
         (function() {
             const RITUAL_EVENT = {
-                active: false, // Cambia a false para apagar la estrella cuando no haya evento próximo
+                active: false, // Cambia a true para encender la estrella cuando haya evento próximo
                 kicker: "Próximo Rito en Puerta",
                 title: "Invocación Nocturna · 18 Dic · CDMX →"
             };
@@ -815,6 +964,31 @@
             closeGateBtn.addEventListener('click', closeAllSecret);
             closeSanctuaryBtn.addEventListener('click', closeAllSecret);
             closeXBtn.addEventListener('click', closeAllSecret);
+        })();
+    </script>
+
+    <!-- SCRIPT DEL MENÚ MÓVIL -->
+    <script>
+        (function() {
+            const menuBtn = document.getElementById('mobile-menu-toggle');
+            const navDrawer = document.getElementById('nav-drawer');
+
+            if (!menuBtn || !navDrawer) return;
+
+            menuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = navDrawer.classList.toggle('open');
+                menuBtn.textContent = isOpen ? '✕' : '☰';
+                menuBtn.setAttribute('aria-expanded', isOpen);
+            });
+
+            navDrawer.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navDrawer.classList.remove('open');
+                    menuBtn.textContent = '☰';
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
         })();
     </script>
 </body>
