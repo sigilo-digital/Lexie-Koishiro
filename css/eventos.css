@@ -1,0 +1,475 @@
+/* ==========================================================================
+   ESTILOS DE EVENTOS & SANTUARIO DEL KITSUNE
+   ========================================================================== */
+
+body.eventos-page {
+    background-color: #060001;
+    background-image:
+        radial-gradient(circle at 50% 18%, rgba(122, 8, 22, 0.28) 0%, transparent 58%),
+        radial-gradient(circle at 50% 82%, rgba(216, 180, 103, 0.08) 0%, transparent 55%);
+    color: var(--ivory);
+    min-height: 100vh;
+    padding-top: 86px;
+}
+
+.eventos-main {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 5rem;
+}
+
+/* --- ENCABEZADO --- */
+.eventos-hero {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.eventos-kicker {
+    font-size: 0.68rem;
+    letter-spacing: 3.5px;
+    color: var(--gold-bright);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+}
+
+.eventos-title {
+    font-family: var(--font-title);
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    font-weight: 400;
+    letter-spacing: 4px;
+    color: var(--ivory);
+    margin: 0 0 0.9rem;
+    text-shadow: 0 0 28px rgba(216, 180, 103, 0.22);
+}
+
+.eventos-subtitle {
+    max-width: 540px;
+    margin: 0 auto;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: rgba(230, 211, 211, 0.72);
+}
+
+/* --- ESCENARIO DE EVENTO ACTIVO (FAROL + PÓSTER) --- */
+.ritual-event-stage {
+    margin: 0 auto 4.5rem;
+    padding-bottom: 3.5rem;
+    border-bottom: 1px solid rgba(216, 180, 103, 0.2);
+}
+
+.farol-beacon-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2.2rem;
+    position: relative;
+}
+
+.farol-aura {
+    position: absolute;
+    top: 10px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 215, 130, 0.38) 0%, rgba(185, 16, 38, 0.22) 50%, transparent 72%);
+    filter: blur(10px);
+    animation: lanternPulse 3.4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.farol-img {
+    width: 96px;
+    height: auto;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 0 18px rgba(255, 215, 130, 0.55));
+    animation: lanternSway 4.8s ease-in-out infinite;
+}
+
+.farol-fallback {
+    font-size: 3rem;
+    position: relative;
+    z-index: 2;
+}
+
+.farol-caption {
+    margin-top: 0.65rem;
+    font-size: 0.62rem;
+    letter-spacing: 2.8px;
+    color: var(--gold-bright);
+    text-transform: uppercase;
+}
+
+.event-altar-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 380px) 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.event-poster-frame {
+    position: relative;
+    border: 1px solid rgba(216, 180, 103, 0.45);
+    padding: 0.6rem;
+    background: rgba(14, 1, 3, 0.85);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75), 0 0 28px rgba(216, 180, 103, 0.14);
+}
+
+.event-poster-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+.ev-kicker {
+    display: inline-block;
+    font-size: 0.66rem;
+    letter-spacing: 3px;
+    color: var(--gold-bright);
+    margin-bottom: 0.6rem;
+}
+
+.ev-title {
+    font-family: var(--font-title);
+    font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.22;
+    color: var(--ivory);
+    margin: 0 0 1.4rem;
+}
+
+.ev-meta-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border-top: 1px solid rgba(216, 180, 103, 0.18);
+    border-bottom: 1px solid rgba(216, 180, 103, 0.18);
+    padding: 1.1rem 0;
+}
+
+.ev-meta-list li {
+    display: grid;
+    grid-template-columns: 95px 1fr;
+    gap: 0.75rem;
+    align-items: baseline;
+    font-size: 0.88rem;
+}
+
+.ev-meta-label {
+    font-size: 0.64rem;
+    letter-spacing: 2.2px;
+    color: var(--gold-bright);
+    opacity: 0.85;
+}
+
+.ev-meta-val {
+    color: var(--ivory);
+}
+
+.ev-meta-link {
+    color: var(--ivory);
+    text-decoration: none;
+    border-bottom: 1px dotted rgba(216, 180, 103, 0.55);
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.ev-meta-link:hover {
+    color: var(--gold-bright);
+    border-color: var(--gold-bright);
+}
+
+.ev-desc {
+    font-size: 0.94rem;
+    line-height: 1.7;
+    color: rgba(235, 222, 222, 0.82);
+    margin: 0 0 1.8rem;
+}
+
+.ev-wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.5rem;
+    border: 1px solid var(--gold-bright);
+    background: linear-gradient(135deg, rgba(168, 12, 34, 0.55) 0%, rgba(16, 1, 4, 0.95) 100%);
+    color: var(--gold-bright);
+    font-size: 0.72rem;
+    letter-spacing: 2.4px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.35s ease;
+    box-shadow: 0 0 20px rgba(216, 180, 103, 0.18);
+}
+
+.ev-wa-btn:hover {
+    color: #ffffff;
+    box-shadow: 0 0 28px rgba(216, 180, 103, 0.42);
+    transform: translateY(-2px);
+}
+
+/* --- SANTUARIO INTERACTIVO DEL KITSUNE --- */
+.kitsune-sanctuary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem 0 2rem;
+}
+
+.kitsune-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 420px;
+    width: 100%;
+}
+
+.kitsune-halo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -55%);
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(216, 180, 103, 0.14) 0%, rgba(150, 10, 30, 0.12) 48%, transparent 72%);
+    pointer-events: none;
+}
+
+/* Burbuja flotante de hiragana */
+.kitsune-bubble {
+    position: absolute;
+    top: -1.6rem;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0.65rem 1.15rem;
+    background: rgba(10, 1, 3, 0.94);
+    border: 1px solid rgba(216, 180, 103, 0.55);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.8), 0 0 18px rgba(216, 180, 103, 0.22);
+    pointer-events: none;
+}
+
+.kitsune-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 10px;
+    height: 10px;
+    background: rgba(10, 1, 3, 0.94);
+    border-right: 1px solid rgba(216, 180, 103, 0.55);
+    border-bottom: 1px solid rgba(216, 180, 103, 0.55);
+}
+
+.kitsune-bubble.pop {
+    animation: bubbleFloatIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bubble-hiragana {
+    font-family: var(--font-title);
+    font-size: 1.35rem;
+    letter-spacing: 4px;
+    color: var(--gold-bright);
+    text-shadow: 0 0 12px rgba(216, 180, 103, 0.45);
+}
+
+.bubble-meaning {
+    font-size: 0.72rem;
+    color: rgba(247, 241, 232, 0.82);
+    margin-top: 0.2rem;
+}
+
+/* Figura del Kitsune y sus 3 zonas táctiles */
+.kitsune-figure-wrap {
+    position: relative;
+    width: 260px;
+    max-width: 72vw;
+    margin: 2.2rem auto 1.2rem;
+    animation: kitsuneBreathe 5.5s ease-in-out infinite;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.kitsune-figure-wrap.is-reacting {
+    animation: kitsuneTwitch 0.45s ease;
+}
+
+.kitsune-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 14px rgba(216, 180, 103, 0.18));
+    pointer-events: none;
+}
+
+.kitsune-fallback {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 1px solid rgba(216, 180, 103, 0.4);
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-title);
+    font-size: 4rem;
+    color: var(--gold-bright);
+}
+
+.kitsune-zone {
+    position: absolute;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 5;
+}
+
+.zone-head {
+    top: 0%;
+    left: 15%;
+    width: 70%;
+    height: 34%;
+}
+
+.zone-body {
+    top: 34%;
+    left: 15%;
+    width: 70%;
+    height: 33%;
+}
+
+.zone-tail {
+    top: 67%;
+    left: 10%;
+    width: 80%;
+    height: 33%;
+}
+
+/* Contador de 9 colas */
+.nine-tails-meter {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.55rem;
+}
+
+.tail-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1px solid rgba(216, 180, 103, 0.42);
+    background: transparent;
+    transition: all 0.35s ease;
+}
+
+.tail-dot.lit {
+    background: var(--gold-bright);
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 10px var(--gold-bright), 0 0 16px rgba(255, 36, 66, 0.6);
+    transform: scale(1.25);
+}
+
+.kitsune-hint {
+    font-size: 0.64rem;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: rgba(230, 211, 211, 0.58);
+    margin: 0;
+}
+
+/* Pergamino secreto al llegar a 9 colas */
+.kitsune-secret-scroll {
+    margin-top: 1.4rem;
+    padding: 1rem 1.3rem;
+    border: 1px solid rgba(216, 180, 103, 0.5);
+    background: linear-gradient(135deg, rgba(133, 9, 25, 0.32) 0%, rgba(10, 1, 3, 0.95) 100%);
+    text-align: center;
+    animation: bubbleFloatIn 0.5s ease;
+}
+
+.secret-kicker {
+    display: block;
+    font-size: 0.62rem;
+    letter-spacing: 2.6px;
+    color: var(--gold-bright);
+    margin-bottom: 0.4rem;
+}
+
+.secret-text {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--ivory);
+    margin: 0;
+}
+
+/* --- ANIMACIONES --- */
+@keyframes kitsuneBreathe {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-5px) scale(1.015); }
+}
+
+@keyframes kitsuneTwitch {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.05) rotate(-1.5deg); }
+    70% { transform: scale(0.98) rotate(1deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes bubbleFloatIn {
+    0% { opacity: 0; transform: translateY(8px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes lanternSway {
+    0%, 100% { transform: rotate(-2deg) translateY(0); }
+    50% { transform: rotate(2deg) translateY(-4px); }
+}
+
+@keyframes lanternPulse {
+    0%, 100% { opacity: 0.65; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1.12); }
+}
+
+/* --- RESPONSIVE MÓVIL --- */
+@media (max-width: 850px) {
+    body.eventos-page {
+        padding-top: 72px;
+    }
+
+    .eventos-main {
+        padding: 1.8rem 1.15rem 4rem;
+    }
+
+    .event-altar-grid {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+    }
+
+    .event-poster-frame {
+        max-width: 320px;
+        margin: 0 auto;
+    }
+
+    .ev-meta-list li {
+        grid-template-columns: 78px 1fr;
+        font-size: 0.84rem;
+    }
+
+    .ev-wa-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .kitsune-figure-wrap {
+        width: 220px;
+    }
+}
