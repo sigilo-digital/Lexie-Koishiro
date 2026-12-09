@@ -4,7 +4,7 @@
    ritual en index.html. Cuando pase fechaISO, volverá solo a reposo.
    ========================================================================== */
 window.EVENTO_RITUAL = {
-    activo: true, // <--- Cámbialo a true para probarlo (y regrésalo a false cuando termines la prueba)
+    activo: false, // <--- Cámbialo a true para probarlo (y regrésalo a false cuando termines la prueba)
     fechaISO: "2026-12-20",
     kicker: "PRÓXIMA INVOCACIÓN",
     titulo: "Ritual de Invierno: El Espejo de Obsidiana",
@@ -13,7 +13,7 @@ window.EVENTO_RITUAL = {
     mapaUrl: "https://maps.google.com/?q=Nezahualcoyotl+Estado+de+Mexico",
     acceso: "Cooperación consciente • Cupo limitado",
     descripcion: "Acción escénica y ritual sonoro sobre el umbral entre el cuerpo y la sombra. Una invocación íntima antes del cierre de ciclo.",
-    posterImg: "img/paimon_revelado.png", // <--- Imagen de prueba que ya existe en tu carpeta img/
+    posterImg: "img/", // <--- Imagen de prueba que ya existe en tu carpeta img/
     whatsappNumero: "5215500000000",
     whatsappTexto: "Hola Lexie, quisiera reservar lugar para el próximo evento."
 };
