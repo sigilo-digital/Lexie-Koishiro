@@ -1237,17 +1237,34 @@ section[id] {
     pointer-events: none;
 }
 /* =========================================================
-   FOOTER RITUAL UNIFICADO (GLOBAL)
+   FOOTER RITUAL — SELLO DE CONTACTO Y CIERRE EDITORIAL
    ========================================================= */
 .footer,
 .ritual-footer {
     width: 100%;
-    padding: 3rem 1.5rem 2.6rem;
-    background: linear-gradient(180deg, rgba(5, 0, 1, 0.4) 0%, #030001 100%);
-    border-top: 1px solid rgba(216, 180, 103, 0.16);
+    padding: 4.2rem 1.5rem 3.2rem;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(168, 12, 34, 0.22) 0%, transparent 65%),
+        linear-gradient(180deg, #060001 0%, #020001 100%);
+    border-top: 1px solid rgba(216, 180, 103, 0.24);
     text-align: center;
     position: relative;
     z-index: 5;
+}
+
+/* Estrella central posada justo sobre la línea divisoria */
+.footer::before,
+.ritual-footer::before {
+    content: "✦";
+    position: absolute;
+    top: -0.62rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #050001;
+    padding: 0 0.9rem;
+    color: var(--gold-bright, #e8b858);
+    font-size: 0.85rem;
+    text-shadow: 0 0 14px rgba(232, 184, 88, 0.7);
 }
 
 .footer-content {
@@ -1256,15 +1273,23 @@ section[id] {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 1.05rem;
+    gap: 1.15rem;
 }
 
-.footer-ornament {
-    font-size: 0.85rem;
-    color: var(--gold-bright, #e8b858);
-    text-shadow: 0 0 12px rgba(232, 184, 88, 0.55);
-    line-height: 1;
+.footer-kicker {
+    font-size: 0.64rem;
+    letter-spacing: 3.4px;
+    color: var(--gold, #d8b467);
+    opacity: 0.82;
+}
+
+.footer-signature {
+    font-family: var(--font-title, serif);
+    font-size: 1.65rem;
+    letter-spacing: 5px;
+    color: var(--ivory, #f7f1e8);
+    text-shadow: 0 0 22px rgba(232, 184, 88, 0.28);
+    margin-bottom: 0.2rem;
 }
 
 .footer-links {
@@ -1272,62 +1297,55 @@ section[id] {
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 1.15rem;
+    gap: 1.1rem;
 }
 
-.footer-contact-link {
+.footer-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.52rem;
-    color: var(--gold, #d8b467);
-    text-decoration: none;
-    font-family: var(--font-body, sans-serif);
-    font-size: 0.86rem;
-    letter-spacing: 1.4px;
-    padding: 0.35rem 0.65rem;
+    gap: 0.65rem;
+    padding: 0.68rem 1.45rem;
     border-radius: 999px;
-    transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+    background: rgba(14, 1, 4, 0.75);
+    border: 1px solid rgba(216, 180, 103, 0.34);
+    color: var(--gold-bright, #e8b858);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 1.4px;
+    transition: all 0.32s ease;
 }
 
-.footer-contact-link:hover {
-    color: #fff6dc;
-    text-shadow: 0 0 14px rgba(232, 184, 88, 0.65);
-    transform: translateY(-1px);
+.footer-pill:hover {
+    color: #fffaf0;
+    border-color: var(--gold-bright, #e8b858);
+    background: rgba(133, 9, 25, 0.42);
+    box-shadow: 0 0 24px rgba(232, 184, 88, 0.26);
+    transform: translateY(-2px);
 }
 
 .footer-icon {
-    width: 16px;
-    height: 16px;
+    width: 17px;
+    height: 17px;
     color: var(--gold-bright, #e8b858);
     flex-shrink: 0;
-    transition: transform 0.3s ease, filter 0.3s ease;
-}
-
-.footer-contact-link:hover .footer-icon {
-    transform: scale(1.12);
-    filter: drop-shadow(0 0 6px rgba(232, 184, 88, 0.8));
-}
-
-.footer-sep {
-    color: rgba(216, 180, 103, 0.35);
-    font-size: 0.8rem;
 }
 
 .footer-copy {
-    margin: 0;
-    font-size: 0.76rem;
+    margin-top: 0.8rem;
+    font-size: 0.72rem;
     letter-spacing: 1.6px;
-    color: rgba(247, 241, 232, 0.52);
+    color: rgba(247, 241, 232, 0.44);
     font-weight: 300;
 }
 
 @media (max-width: 600px) {
     .footer-links {
         flex-direction: column;
-        gap: 0.55rem;
+        width: 100%;
     }
 
-    .footer-sep {
-        display: none;
+    .footer-pill {
+        width: min(290px, 100%);
+        justify-content: center;
     }
 }
