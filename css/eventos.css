@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ESTILOS DE EVENTOS — KITSUNE + ONOMATOPEYAS BRILLANTES + FUEGO 9 COLAS
+   ESTILOS DE EVENTOS — KITSUNE + ONOMATOPEYAS BRILLANTES + 9 LLAMAS FATUAS
    ========================================================================== */
 
 body.eventos-page {
@@ -51,7 +51,7 @@ body.eventos-page {
 }
 
 /* ==========================================================================
-   COLUMNA IZQUIERDA: KITSUNE + SÍMBOLOS コンコン + FUEGO KYŪBI (9 COLAS)
+   COLUMNA IZQUIERDA: KITSUNE + SÍMBOLOS コンコン + 9 LLAMAS FATUAS (KITSUNEBI)
    ========================================================================== */
 .kitsune-column {
     display: flex;
@@ -138,7 +138,7 @@ body.eventos-page {
     pointer-events: none;
 }
 
-/* --- TRANSFORMACIÓN EN FUEGO AL LLEGAR A 9 TOQUES --- */
+/* --- AURA DE FUEGO AL COMPLETAR LOS 9 TOQUES --- */
 .kyubi-fire-aura {
     position: absolute;
     inset: -12%;
@@ -152,30 +152,10 @@ body.eventos-page {
     z-index: 1;
 }
 
-.spectral-eight-tails {
-    position: absolute;
-    inset: -14%;
-    width: 128%;
-    height: 128%;
-    z-index: 2;
-    opacity: 0;
-    transform: scale(0.75);
-    transform-origin: 62% 58%;
-    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
-    filter: drop-shadow(0 0 12px rgba(255, 210, 110, 0.85)) drop-shadow(0 0 24px rgba(255, 36, 66, 0.7));
-}
-
 .kitsune-figure-wrap.is-kyubi-ablaze .kyubi-fire-aura {
     opacity: 1;
     transform: scale(1.08);
     animation: kyubiAuraFlicker 2.2s ease-in-out infinite alternate;
-}
-
-.kitsune-figure-wrap.is-kyubi-ablaze .spectral-eight-tails {
-    opacity: 1;
-    transform: scale(1);
-    animation: tailsFanSway 3.8s ease-in-out infinite alternate;
 }
 
 .kitsune-figure-wrap.is-kyubi-ablaze .kitsune-img {
@@ -190,9 +170,83 @@ body.eventos-page {
     100% { opacity: 1; transform: scale(1.14); }
 }
 
-@keyframes tailsFanSway {
-    0% { transform: scale(1) rotate(-2deg); }
-    100% { transform: scale(1.03) rotate(2.5deg); }
+/* --- ANILLO DE 9 LLAMAS FATUAS (KITSUNEBI) --- */
+.kitsunebi-ring {
+    position: absolute;
+    inset: -6%;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.kitsunebi-flame {
+    position: absolute;
+    width: 14px;
+    height: 22px;
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    background: radial-gradient(circle at 50% 65%, #fff8dc 0%, #ffbe4d 45%, #ff2442 85%, transparent 100%);
+    box-shadow:
+        0 0 12px #ffd275,
+        0 0 24px rgba(255, 165, 50, 0.8),
+        0 0 36px rgba(255, 36, 66, 0.65);
+    opacity: 0;
+    transform: scale(0.2) translateY(8px);
+    transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kitsunebi-flame::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 240, 190, 0.85);
+    filter: blur(2px);
+}
+
+.kitsunebi-flame.lit {
+    opacity: 0.92;
+    transform: scale(1) translateY(0);
+    animation: kitsunebiDance 2.6s ease-in-out infinite alternate;
+}
+
+/* Posiciones orgánicas alrededor de la silueta diagonal del zorro */
+.f1 { top: 68%; left: 6%;  animation-delay: 0.0s; }
+.f2 { top: 44%; left: 4%;  animation-delay: 0.3s; }
+.f3 { top: 24%; left: 16%; animation-delay: 0.6s; }
+.f4 { top: 10%; left: 36%; animation-delay: 0.2s; }
+.f5 { top: 4%;  left: 60%; animation-delay: 0.5s; }
+.f6 { top: 16%; left: 82%; animation-delay: 0.8s; }
+.f7 { top: 42%; left: 88%; animation-delay: 0.4s; }
+.f8 { top: 68%; left: 76%; animation-delay: 0.7s; }
+.f9 { top: 86%; left: 46%; animation-delay: 0.1s; }
+
+/* Órbita lenta y brillo intenso al completar las 9 llamas */
+.kitsune-figure-wrap.is-kyubi-ablaze .kitsunebi-ring {
+    animation: ringSlowDrift 14s linear infinite;
+}
+
+.kitsune-figure-wrap.is-kyubi-ablaze .kitsunebi-flame.lit {
+    transform: scale(1.28);
+    filter: brightness(1.25);
+}
+
+@keyframes kitsunebiDance {
+    0% {
+        transform: translateY(0) scale(0.95) rotate(-4deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-9px) scale(1.12) rotate(4deg);
+        opacity: 1;
+    }
+}
+
+@keyframes ringSlowDrift {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
 
 .kitsune-fallback {
@@ -275,6 +329,12 @@ body.eventos-page {
     padding: 2.6rem 2.4rem;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 0 30px rgba(216, 180, 103, 0.04);
     position: relative;
+}
+
+/* Asegura que el atributo hidden siempre oculte el estado inactivo */
+.dormant-altar-state[hidden],
+.active-altar-state[hidden] {
+    display: none !important;
 }
 
 .dormant-altar-state {
@@ -473,9 +533,4 @@ body.eventos-page {
         width: 100%;
         justify-content: center;
     }
-}
-/* Asegura que el atributo hidden siempre oculte el estado inactivo */
-.dormant-altar-state[hidden],
-.active-altar-state[hidden] {
-    display: none !important;
 }
