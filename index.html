@@ -516,7 +516,7 @@
                 <p>
                     Consulta y descarga el documento curatorial completo con mi semblanza profesional, declaración artística (<em>artist statement</em>) y currículum vitae actualizado para programadores, festivales y residencias.
                 </p>
-                <a href="docs/Semblanza_Lexie_Koishiro.pdf" download="Semblanza_Lexie_Koishiro.pdf" class="btn-gold">Leer Semblanza, Statement & CV</a>
+                <a href="docs/Portafolio%20Lexie.pdf" download="Portafolio_Lexie_Koishiro.pdf" class="btn-gold">Leer Semblanza, Statement & CV</a>
             </div>
         </section>
     </main>
@@ -768,61 +768,6 @@
             closeGateBtn.addEventListener('click', closeAllSecret);
             closeSanctuaryBtn.addEventListener('click', closeAllSecret);
             closeXBtn.addEventListener('click', closeAllSecret);
-        })();
-    </script>
-
-    <!-- SCRIPT PARA OCULTAR LA BARRA AL BAJAR AL ALTAR -->
-    <script>
-        (function() {
-            const navbar = document.querySelector('.navbar');
-            let lastScrollY = window.scrollY;
-
-            window.addEventListener('scroll', () => {
-                const currentScrollY = window.scrollY;
-
-                if (currentScrollY > 120 && currentScrollY > lastScrollY) {
-                    navbar.classList.add('nav-hidden');
-                } else {
-                    navbar.classList.remove('nav-hidden');
-                }
-
-                lastScrollY = currentScrollY;
-            }, { passive: true });
-        })();
-    </script>
-
-    <!-- SCRIPT MENÚ MÓVIL -->
-    <script>
-        (function() {
-            const menuBtn = document.getElementById('mobile-menu-toggle');
-            const navDrawer = document.getElementById('nav-drawer');
-            if (menuBtn && navDrawer) {
-                menuBtn.addEventListener('click', () => {
-                    const isOpen = navDrawer.classList.toggle('open');
-                    menuBtn.textContent = isOpen ? '✕' : '☰';
-                });
-                navDrawer.querySelectorAll('a').forEach(link => {
-                    link.addEventListener('click', () => {
-                        navDrawer.classList.remove('open');
-                        menuBtn.textContent = '☰';
-                    });
-                });
-            }
-        })();
-  // Auto-hide de la barra al bajar
-        (function() {
-            const navbar = document.querySelector('.navbar');
-            let lastScrollY = window.scrollY;
-
-            window.addEventListener('scroll', () => {
-                const currentScrollY = window.scrollY;
-                if (currentScrollY > 20 && currentScrollY > lastScrollY) {
-                    navbar.classList.add('nav-hidden');
-                } else if (currentScrollY < lastScrollY || currentScrollY <= 20) {
-                    navbar.classList.remove('nav-hidden');
-                }
-                lastScrollY = currentScrollY;
-            }, { passive: true });
         })();
     </script>
 </body>
