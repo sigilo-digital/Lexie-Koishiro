@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Yuji+Syuku&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/eventos.css?v=4">
+    <link rel="stylesheet" href="css/eventos.css?v=5">
 </head>
 <body class="eventos-page">
 
@@ -42,31 +42,30 @@
             <h1 class="eventos-title">Eventos</h1>
         </section>
 
-        <!-- REJILLA ASIMÉTRICA: ZORRO A LA IZQUIERDA | CAJA DE EVENTOS A LA DERECHA -->
+        <!-- REJILLA ASIMÉTRICA: ZORRO A LA IZQUIERDA | VISOR DE EVENTOS A LA DERECHA -->
         <section class="sanctuary-split-grid">
 
-            <!-- COLUMNA IZQUIERDA: KITSUNE GRANDE + ONOMATOPEYA FLOTANTE + 9 LLAMAS FATUAS -->
+            <!-- COLUMNA IZQUIERDA: KITSUNE + ONOMATOPEYAS + CÍRCULO DE 9 LLAMAS -->
             <div class="kitsune-column">
                 <div class="kitsune-stage" id="kitsuneStage">
                     <!-- Capa donde flotan los símbolos コンコン sin caja -->
                     <div class="konkon-particles-layer" id="konkonParticlesLayer" aria-hidden="true"></div>
 
-                    <!-- PNG grande del Kitsune + 9 llamas fatuas (kitsunebi) progresivas -->
+                    <!-- PNG grande del Kitsune + Círculo perfecto de 9 llamas fatuas -->
                     <div class="kitsune-figure-wrap" id="kitsuneFigureWrap">
-                        <!-- Aura de fuego al despertar las 9 llamas -->
                         <div class="kyubi-fire-aura" aria-hidden="true"></div>
 
-                        <!-- Anillo de 9 llamas fatuas (una por cada toque) -->
+                        <!-- Círculo ritual de 9 llamas (40° cada una) -->
                         <div class="kitsunebi-ring" id="kitsunebiRing" aria-hidden="true">
-                            <span class="kitsunebi-flame f1"></span>
-                            <span class="kitsunebi-flame f2"></span>
-                            <span class="kitsunebi-flame f3"></span>
-                            <span class="kitsunebi-flame f4"></span>
-                            <span class="kitsunebi-flame f5"></span>
-                            <span class="kitsunebi-flame f6"></span>
-                            <span class="kitsunebi-flame f7"></span>
-                            <span class="kitsunebi-flame f8"></span>
-                            <span class="kitsunebi-flame f9"></span>
+                            <span class="kitsunebi-flame" style="--angle: 0deg;"></span>
+                            <span class="kitsunebi-flame" style="--angle: 40deg;"></span>
+                            <span class="kitsunebi-flame" style="--angle: 80deg;"></span>
+                            <span class="kitsunebi-flame" style="--angle: 120deg;"></span>
+                            <span class="kitsunebi-flame" style="--angle: 160deg;"></span>
+                            <span class="kitsunebi-flame" style="--angle: 200deg;"></span>
+                            <span class="kitsunebi-flame" style="--angle: 240deg;"></span>
+                            <span class="kitsunebi-flame" style="--angle: 280deg;"></span>
+                            <span class="kitsunebi-flame" style="--angle: 320deg;"></span>
                         </div>
 
                         <img src="img/kitsune.png" alt="Kitsune guardián" class="kitsune-img" id="kitsuneImg" onerror="this.style.display='none'; document.getElementById('kitsuneFallback').style.display='block';">
@@ -78,8 +77,8 @@
                         <button type="button" class="kitsune-zone zone-tail" data-part="tail" aria-label="Tocar cola del zorro"></button>
                     </div>
 
-                    <!-- Indicador minimalista de las 9 colas / llamas -->
-                    <div class="nine-tails-meter" id="nineTailsMeter" title="Nueve llamas fatuas">
+                    <!-- Indicador minimalista de las 9 llamas -->
+                    <div class="nine-tails-meter" id="nineTailsMeter" title="Círculo de nueve llamas">
                         <span class="tail-dot"></span>
                         <span class="tail-dot"></span>
                         <span class="tail-dot"></span>
@@ -94,7 +93,7 @@
                 </div>
             </div>
 
-            <!-- COLUMNA DERECHA: CAJA DE EVENTOS / SANTUARIO EN VIGILIA -->
+            <!-- COLUMNA DERECHA: VISOR DE EVENTOS / SANTUARIO EN VIGILIA -->
             <div class="event-box-column">
                 <div class="ritual-event-box" id="ritualEventBox">
 
@@ -104,49 +103,55 @@
                         <span class="dormant-kicker">ALTAR EN REPOSO</span>
                         <h2 class="dormant-title">Sin invocación programada</h2>
                         <p class="dormant-desc">
-                            El santuario permanece en silencio mientras se gesta el próximo encuentro escénico. Cuando se encienda el farol, aquí aparecerá el cartel y el acceso.
+                            El santuario permanece en silencio mientras se gesta el próximo encuentro escénico. Cuando se encienda el círculo de fuego, aquí aparecerá el cartel y el acceso.
                         </p>
                     </div>
 
-                    <!-- ESTADO 2: EVENTO ACTIVO (FAROL + PÓSTER + WHATSAPP) -->
+                    <!-- ESTADO 2: EVENTO ACTIVO (CARTEL GRANDE + CORTINA DESPLEGABLE) -->
                     <div class="active-altar-state" id="activeAltarState" hidden>
-                        <div class="farol-header">
-                            <img src="img/farol.png" alt="Farol encendido" class="farol-img" onerror="this.style.display='none';">
-                            <span class="ev-kicker" id="evKicker">PRÓXIMA INVOCACIÓN</span>
-                        </div>
-
-                        <div class="active-event-content">
-                            <div class="event-poster-frame">
+                        <div class="poster-showcase-card" id="posterShowcaseCard">
+                            <!-- Cartel en gran formato -->
+                            <div class="poster-stage">
                                 <img id="evPosterImg" src="" alt="Cartel del evento" class="event-poster-img">
-                            </div>
 
-                            <div class="event-details">
-                                <h2 class="ev-title" id="evTitle"></h2>
+                                <!-- Cortina deslizable que sube para cubrir el cartel -->
+                                <div class="poster-info-drawer" id="posterInfoDrawer" aria-hidden="true">
+                                    <div class="drawer-inner">
+                                        <span class="ev-kicker" id="evKicker">PRÓXIMA INVOCACIÓN</span>
+                                        <h2 class="ev-title" id="evTitle"></h2>
 
-                                <ul class="ev-meta-list">
-                                    <li>
-                                        <span class="ev-meta-label">FECHA</span>
-                                        <span class="ev-meta-val" id="evFecha"></span>
-                                    </li>
-                                    <li>
-                                        <span class="ev-meta-label">SEDE</span>
-                                        <a id="evSedeLink" href="#" target="_blank" rel="noopener noreferrer" class="ev-meta-link">
-                                            <span id="evSede"></span> ↗
+                                        <ul class="ev-meta-list">
+                                            <li>
+                                                <span class="ev-meta-label">FECHA</span>
+                                                <span class="ev-meta-val" id="evFecha"></span>
+                                            </li>
+                                            <li>
+                                                <span class="ev-meta-label">SEDE</span>
+                                                <a id="evSedeLink" href="#" target="_blank" rel="noopener noreferrer" class="ev-meta-link">
+                                                    <span id="evSede"></span> ↗
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <span class="ev-meta-label">ACCESO</span>
+                                                <span class="ev-meta-val" id="evAcceso"></span>
+                                            </li>
+                                        </ul>
+
+                                        <p class="ev-desc" id="evDesc"></p>
+
+                                        <a id="evWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="ev-wa-btn">
+                                            <span>RESERVAR POR WHATSAPP</span>
+                                            <span aria-hidden="true">↗</span>
                                         </a>
-                                    </li>
-                                    <li>
-                                        <span class="ev-meta-label">ACCESO</span>
-                                        <span class="ev-meta-val" id="evAcceso"></span>
-                                    </li>
-                                </ul>
-
-                                <p class="ev-desc" id="evDesc"></p>
-
-                                <a id="evWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="ev-wa-btn">
-                                    <span>RESERVAR POR WHATSAPP</span>
-                                    <span aria-hidden="true">↗</span>
-                                </a>
+                                    </div>
+                                </div>
                             </div>
+
+                            <!-- Botón inferior para subir/bajar la información -->
+                            <button type="button" class="poster-toggle-btn" id="posterToggleBtn" aria-expanded="false">
+                                <span id="posterToggleLabel">MÁS INFORMACIÓN</span>
+                                <span class="toggle-arrow" id="posterToggleArrow">↑</span>
+                            </button>
                         </div>
                     </div>
 
@@ -189,7 +194,7 @@
     <!-- DATOS COMPARTIDOS DEL EVENTO -->
     <script src="js/evento-data.js"></script>
 
-    <!-- LÓGICA DE EVENTO + SÍMBOLOS コンコン FLOTANTES + 9 LLAMAS FATUAS -->
+    <!-- LÓGICA DE EVENTO + CÍRCULO DE FUEGO + CORTINA DESPLEGABLE -->
     <script>
         // 1. Menú móvil y Auto-Hide Navbar
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -214,16 +219,30 @@
             lastScrollY = currentScrollY;
         }, { passive: true });
 
-        // 2. Activar caja de evento si hay fecha vigente
+        // 2. Referencias principales
         const ev = window.EVENTO_RITUAL;
         const vigente = window.isEventoVigente && window.isEventoVigente();
+        const figureWrap = document.getElementById('kitsuneFigureWrap');
+        const tailDots = document.querySelectorAll('#nineTailsMeter .tail-dot');
+        const flames = document.querySelectorAll('#kitsunebiRing .kitsunebi-flame');
+        const hintEl = document.getElementById('kitsuneHint');
+        let tailsAwakened = 0;
 
+        // 3. Si hay evento vigente: enciende automáticamente el círculo de 9 fuegos y el cartel
         if (vigente && ev) {
             document.body.classList.add('has-active-event');
-            document.getElementById('eventosStatusKicker').innerHTML = '🏮 &nbsp; FUEGO FATUO ENCENDIDO • RITO EN PUERTA &nbsp; 🏮';
+            document.getElementById('eventosStatusKicker').innerHTML = '狐 &nbsp; CÍRCULO ENCENDIDO • RITO EN PUERTA &nbsp; 狐';
             document.getElementById('dormantAltarState').hidden = true;
             document.getElementById('activeAltarState').hidden = false;
 
+            // Enciende las 9 llamas y el aura del zorro automáticamente sin necesidad de clics
+            tailsAwakened = 9;
+            tailDots.forEach(dot => dot.classList.add('lit'));
+            flames.forEach(flame => flame.classList.add('lit'));
+            figureWrap.classList.add('is-kyubi-ablaze');
+            hintEl.textContent = '✦ 九尾 ✦';
+
+            // Carga datos del cartel y cortina de información
             document.getElementById('evPosterImg').src = ev.posterImg;
             document.getElementById('evPosterImg').alt = ev.titulo;
             document.getElementById('evKicker').textContent = ev.kicker;
@@ -238,7 +257,24 @@
             document.getElementById('evWhatsappBtn').href = waUrl;
         }
 
-        // 3. Sintetizador de sonidos cortos del Kitsune
+        // 4. Botón desplegable para subir/bajar la información sobre el cartel
+        const posterToggleBtn = document.getElementById('posterToggleBtn');
+        const posterShowcaseCard = document.getElementById('posterShowcaseCard');
+        const posterInfoDrawer = document.getElementById('posterInfoDrawer');
+        const posterToggleLabel = document.getElementById('posterToggleLabel');
+        const posterToggleArrow = document.getElementById('posterToggleArrow');
+
+        if (posterToggleBtn && posterShowcaseCard) {
+            posterToggleBtn.addEventListener('click', () => {
+                const isOpen = posterShowcaseCard.classList.toggle('is-info-open');
+                posterToggleBtn.setAttribute('aria-expanded', String(isOpen));
+                posterInfoDrawer.setAttribute('aria-hidden', String(!isOpen));
+                posterToggleLabel.textContent = isOpen ? 'VER CARTEL' : 'MÁS INFORMACIÓN';
+                posterToggleArrow.textContent = isOpen ? '↓' : '↑';
+            });
+        }
+
+        // 5. Sintetizador de sonidos cortos del Kitsune
         let audioCtx = null;
         function playKitsuneSound(part, isNineTails = false) {
             try {
@@ -292,13 +328,8 @@
             } catch (e) {}
         }
 
-        // 4. Símbolos コンコン brillantes sin caja + 9 llamas fatuas progresivas
-        let tailsAwakened = 0;
+        // 6. Símbolos コンコン brillantes sin caja + sonido al tocar al zorro
         const particlesLayer = document.getElementById('konkonParticlesLayer');
-        const figureWrap = document.getElementById('kitsuneFigureWrap');
-        const tailDots = document.querySelectorAll('#nineTailsMeter .tail-dot');
-        const flames = document.querySelectorAll('#kitsunebiRing .kitsunebi-flame');
-        const hintEl = document.getElementById('kitsuneHint');
 
         function spawnKonKon(part) {
             const glyph = document.createElement('span');
