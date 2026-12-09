@@ -474,3 +474,8 @@ body.eventos-page {
         justify-content: center;
     }
 }
+/* Asegura que el atributo hidden siempre oculte el estado inactivo */
+.dormant-altar-state[hidden],
+.active-altar-state[hidden] {
+    display: none !important;
+}
