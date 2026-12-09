@@ -481,20 +481,25 @@
             lastScrollY = currentScrollY;
         }, { passive: true });
 
-        // Figuritas de los dioses del umbral (ajusta aquí el nombre de archivo si en img/ se llaman distinto)
+        // Figuras tutelares flotantes sin marco al costado de cada hito
         const deityIcons = {
             tezcatlipoca: { img: "img/tezcatlipoca.png", symbol: "鏡" },
             ishtar:       { img: "img/ishtar.png",       symbol: "۞" }
         };
 
-        document.querySelectorAll('.deity-totem').forEach(el => {
-            const key = el.dataset.deity;
+        document.querySelectorAll('.astral-node').forEach(node => {
+            const totem = node.querySelector('.deity-totem');
+            if (!totem) return;
+            const key = totem.dataset.deity;
             const info = deityIcons[key];
             if (!info) return;
-            el.innerHTML = `
-                <img src="${info.img}" alt="${key}" class="deity-totem-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
-                <span class="deity-totem-fallback" style="display:none;">${info.symbol}</span>
+
+            totem.className = `deity-floating-figure deity-${key}`;
+            totem.innerHTML = `
+                <img src="${info.img}" alt="${key}" class="deity-figure-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <span class="deity-figure-fallback" style="display:none;">${info.symbol}</span>
             `;
+            node.appendChild(totem);
         });
 
         // Base de datos con Jerarquías Goéticas Reales
