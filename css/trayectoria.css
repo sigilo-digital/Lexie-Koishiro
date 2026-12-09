@@ -1241,3 +1241,65 @@ body.paimon-crowned-lock .spirit-oracle-modal {
         flex-shrink: 0;
     }
 }
+/* --- FIX MÓVIL DEFINITIVO (SOBRESCRIBE REGLAS ANTERIORES) --- */
+@media (max-width: 850px) {
+    /* Evita que el navbar tape el contador de sellos */
+    .persian-sanctuary {
+        padding-top: 6.2rem !important;
+    }
+
+    .archive-controls {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 0.75rem 1.2rem !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Centra y ajusta los 4 años para que quepan completos sin cortarse */
+    .year-buttons {
+        display: flex !important;
+        width: 100% !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 0.9rem !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        flex-wrap: nowrap !important;
+    }
+
+    .year-btn {
+        font-size: 0.82rem !important;
+        letter-spacing: 1.8px !important;
+        padding: 0.25rem 0.15rem !important;
+        margin: 0 !important;
+    }
+
+    /* Barra de categorías deslizable */
+    .ritual-filter-pills {
+        display: flex !important;
+        justify-content: flex-start !important;
+        overflow-x: auto !important;
+        width: 100% !important;
+        padding: 0.35rem 0.5rem 0.65rem !important;
+        margin: 0 !important;
+        gap: 0.1rem !important;
+        box-sizing: border-box !important;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 92%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 92%, transparent 100%);
+    }
+
+    .ritual-filter-pills::-webkit-scrollbar {
+        display: none;
+    }
+
+    .ritual-pill {
+        font-size: 0.64rem !important;
+        letter-spacing: 1.6px !important;
+        padding: 0.4rem 0.65rem !important;
+        flex-shrink: 0 !important;
+    }
+}
